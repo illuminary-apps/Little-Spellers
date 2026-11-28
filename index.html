@@ -7284,7 +7284,7 @@ let PP_FLOAT_MS = 11500;
 let PP_SPAWN_GAP_MS = 2100;
 const PP_LEVELS = 36, PP_PASS = 8;
 let ppLvlIdx = 0;
-const PP_LEAD_IN_COUNT = 3; // silent decoys already floating before the first word is spoken
+const PP_LEAD_IN_COUNT = 1; // silent decoys already floating before the first word is spoken
 let ppSpawnIndex = 0;
 let ppCaught = 0;
 let ppActiveStars = 0;
@@ -7437,6 +7437,10 @@ function openPlanetPatrol(level) {
 function ppRunIntro(myGame, done) {
   const playArea = document.getElementById('pp-play-area');
   if (!playArea) { done(); return; }
+  // The "how to play" talk only plays the very first time; after that go straight to the countdown.
+  { const _p = getProgress(); _p.planetPatrol = _p.planetPatrol || { totalCaught: 0, perfectRounds: 0, worldsPlayed: [], bestByWorld: {} };
+    if (_p.planetPatrol.introSeen) { done(); return; }
+    _p.planetPatrol.introSeen = true; saveProgress(_p); }
   const livesWord = ppMaxLives === 5 ? 'five' : 'three';
   const hearts = '🩷'.repeat(ppMaxLives);
 
@@ -7457,6 +7461,7 @@ function ppRunIntro(myGame, done) {
     <div class="pp-intro-row" data-i="1"><span class="pp-intro-ico">🪐</span><span>Watch out for the sneaky planets!</span></div>
     <div class="pp-intro-row" data-i="2"><span class="pp-intro-ico">🩷</span><span>A wrong tap costs a life<br><b>${hearts}${'<span class="pp-spare-mini">🩷✨</span>'.repeat(ppSpare)}</b></span></div>`;
   playArea.appendChild(card);
+  card.addEventListener('click', () => { try { synth.cancel(); } catch (e) { } finish(); });
   const rows = card.querySelectorAll('.pp-intro-row');
 
   const lines = [
@@ -7531,23 +7536,21 @@ const PP_MIN_SIZE = 72, PP_MAX_SIZE = 190;
 // word, gives bigger planets extra time, and waits for at least 2 other planets
 // to be actively drifting (from whatever directions they happened to enter) so
 // there's a real field to search, not just "the one that just showed up."
+/* Say a planet's word at normal speed (the app-wide slow mode is 0.6, far too
+   slow for catching planets). Words are queued so two planets never cut each
+   other off, and each word is repeated every few seconds while its planet is
+   still floating, so a child is never left without hearing the name. */
+let ppSpeechFreeAt = 0;
+function ppSayWord(w) { try { _origSpeak(w, null, 1.05); } catch (e) { } ppSpeechFreeAt = Date.now() + 1300; }
 function ppScheduleSpeak(star, wordObj, size) {
-  const sizeRatio = Math.max(0, Math.min(1, (size - PP_MIN_SIZE) / (PP_MAX_SIZE - PP_MIN_SIZE)));
-  const baseDelay = 1800 + Math.random() * 3400; // 1.8s–5.2s, different every time
-  const sizeBonus = sizeRatio * 1400;             // up to +1.4s more for the biggest planets
-  const startedAt = Date.now();
-  const maxWait = 9000; // don't withhold forever if the screen stays sparse near round's end
-
+  const first = 700 + Math.random() * 900; // short wait; just long enough to feel natural
   const trySpeak = () => {
     if (!sceneAlive(star)) return;
-    const othersFloating = ppActiveStars - 1;
-    if (othersFloating < 2 && Date.now() - startedAt < maxWait) {
-      setTimeout(trySpeak, 350);
-      return;
-    }
-    speak(wordObj.word, null, 0.85);
+    if (Date.now() < ppSpeechFreeAt) { setTimeout(trySpeak, 250); return; }
+    ppSayWord(wordObj.word);
+    setTimeout(trySpeak, 5200);
   };
-  setTimeout(trySpeak, baseDelay + sizeBonus);
+  setTimeout(trySpeak, first);
 }
 
 function ppSpawnStar() {
@@ -7780,6 +7783,14 @@ function ppShowResults() {
   againBtn.textContent = ppPassed && ppLvlIdx < PP_LEVELS - 1 ? 'Next level →' : 'Play again →';
   againBtn.addEventListener('click', () => openPlanetPatrol(ppAutoLevel()));
   body.appendChild(againBtn);
+  // Cleared the level? Roll straight into the next one after a short celebration.
+  if (ppPassed && ppLvlIdx < PP_LEVELS - 1) {
+    const _tok = ppGameToken;
+    setTimeout(() => {
+      const scr = document.getElementById('planetpatrol-screen');
+      if (_tok === ppGameToken && wrap.isConnected && scr && scr.classList.contains('active')) openPlanetPatrol(ppAutoLevel());
+    }, 5500);
+  }
   // No separate "Back to Games"/"My Achievements" buttons — the header's own
   // back arrow already exits to Games, and badges are just a passing
   // celebration now, not somewhere a kid navigates to from here.
@@ -8802,7 +8813,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 118;
+const APP_VERSION = 119;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
