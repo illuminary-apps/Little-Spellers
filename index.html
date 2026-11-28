@@ -3345,7 +3345,7 @@ function sumByLessonRange(entries) {
 }
 
 function updateHomeProgress() {
-  try { const t = document.querySelector('.ht-eval'); if (t) t.classList.toggle('ev-pulse', evalAnyPending()); } catch (e) {}
+  try { const t = document.querySelector('.ht-eval'); if (t) t.classList.remove('ev-pulse'); } catch (e) {}
   if (typeof applyStartGlow === 'function') applyStartGlow();
   LEVELS.forEach(level => {
     const total    = level.lessons.length;
@@ -7221,7 +7221,7 @@ function renderComplete(body) {
   // "My Achievements" shortcut and the badge-earned callout box below.
   if (evalPendingFor(l.id).length) {
     const evBtn = document.createElement('button');
-    evBtn.className = 'quiz-submit-btn ev-pulse';
+    evBtn.className = 'quiz-submit-btn';
     evBtn.style.marginBottom = '12px';
     evBtn.textContent = '🎯 Check what I learned';
     evBtn.addEventListener('click', openEvaluate);
@@ -8842,7 +8842,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 125;
+const APP_VERSION = 126;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -9420,6 +9420,7 @@ function chRenderLevelList() {
   const spare = pdShared('bank');
   tot.textContent = '⭐ ' + pdShared('pts') + ' points' + (spare ? ' · ❤️ ' + spare + ' spare heart' + (spare === 1 ? '' : 's') : '');
   body.appendChild(tot);
+  const playCards = [];
 
   const ppCard = document.createElement('div');
   ppCard.className = 'ch-level-card';
@@ -9431,7 +9432,7 @@ function chRenderLevelList() {
     </div>
     <span class="ch-level-arrow">›</span>`;
   ppCard.addEventListener('click', () => openPlanetPatrol(ppAutoLevel()));
-  body.appendChild(ppCard);
+  playCards.push(ppCard);
 
 
   [['🔗','Word Link','Word Chain, Word Trail and Word Connect','games/word_link.html'],
@@ -9446,8 +9447,11 @@ function chRenderLevelList() {
     c.className = 'ch-level-card';
     c.innerHTML = `<span class="ch-level-icon">${g[0]}</span><div class="ch-level-info"><div class="ch-level-name">${g[1]}</div><div class="ch-level-sub">${g[2]}</div></div><span class="ch-level-arrow">›</span>`;
     c.addEventListener('click', () => wgOpen(g[3], g[0] + ' ' + g[1]));
-    body.appendChild(c);
+    playCards.push(c);
   });
+  // Shuffle every time Play opens, so a child keeps meeting a different game first.
+  for (let i = playCards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [playCards[i], playCards[j]] = [playCards[j], playCards[i]]; }
+  playCards.forEach(c => body.appendChild(c));
 }
 
 
