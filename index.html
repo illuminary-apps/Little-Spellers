@@ -828,8 +828,8 @@ html, body {
   0%   { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
   100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.25); opacity: 0; }
 }
-.pp-hearts { position:absolute; top:8px; right:10px; z-index:20; display:flex; align-items:center; gap:4px; pointer-events:none; padding:3px 8px; border-radius:14px; background:rgba(10,14,39,.45); }
-.pp-pts { position:absolute; top:8px; left:10px; z-index:20; display:flex; align-items:baseline; gap:6px; pointer-events:none; padding:3px 10px; border-radius:14px; background:rgba(10,14,39,.45); }
+.pp-hearts { position:absolute; top:8px; right:8px; z-index:20; display:flex; align-items:center; gap:1px; white-space:nowrap; pointer-events:none; padding:3px 8px; border-radius:14px; background:rgba(10,14,39,.45); }
+.pp-pts { position:absolute; top:8px; left:10px; max-width:34%; z-index:20; white-space:nowrap; display:flex; align-items:baseline; gap:6px; pointer-events:none; padding:3px 10px; border-radius:14px; background:rgba(10,14,39,.45); }
 .pp-pts b { font-family:var(--ff-head); font-weight:400; font-size:1.1rem; color:var(--gold); }
 .pp-pts.bump b { animation: pp-heart-pop .5s ease-out; }
 .pp-hintbtn { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:20; width:56px; height:56px; border-radius:50%; border:2px solid rgba(255,209,102,.7); background:rgba(26,42,96,.85); font-size:1.5rem; cursor:pointer; padding:0; }
@@ -848,7 +848,7 @@ html, body {
 @keyframes pp-celein { from{opacity:0} to{opacity:1} }
 @keyframes pp-cheer { 0%,100%{transform:scale(1) rotate(0)} 30%{transform:scale(1.12) rotate(-6deg)} 60%{transform:scale(1.12) rotate(6deg)} }
 .pp-lives-label { font-family:var(--ff-head); font-size:.7rem; letter-spacing:.06em; color:#ffc2d6; margin-right:3px; text-transform:uppercase; }
-.pp-heart { position:relative; font-size:1.25rem; line-height:1; display:inline-block; animation: pp-throb 1.1s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,140,180,.6)); }
+.pp-heart { position:relative; font-size:1.05rem; line-height:1; display:inline-block; animation: pp-throb 1.1s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,140,180,.6)); }
 .pp-heart:nth-child(2n) { animation-delay: .18s; } .pp-heart:nth-child(3n) { animation-delay: .36s; }
 .pp-heart.lost { animation:none; opacity:.45; filter:none; }
 .pp-heart.pop { animation: pp-heart-pop .38s ease-out forwards; }
@@ -7449,7 +7449,7 @@ function openPlanetPatrol(level) {
   showScreen('planetpatrol-screen');
   const body = document.getElementById('pp-body');
   body.classList.remove('ch-grid');
-  body.innerHTML = '<div class="pp-play-area" id="pp-play-area"><div class="pp-pts" id="pp-pts"><span class="pp-lives-label" style="color:#ffe9a8">Points</span><b>' + ppShared('pts') + '</b></div><div class="pp-hearts" id="pp-hearts"><span class="pp-lives-label">Lives</span>' + Array.from({length: ppSpare}, () => '<span class="pp-heart pp-spare">💛</span>').join('') + Array.from({length: ppMaxLives}, () => '<span class="pp-heart">🩷</span>').join('') + '</div><button class="pp-hintbtn" id="pp-hintbtn" type="button" aria-label="Hint" onclick="ppUseHint()">💡<span id="pp-hintn">' + ppHints + '</span></button><div class="pp-countdown-overlay" id="pp-countdown-overlay"></div></div><div class="pp-encourage" id="pp-encourage"></div>';
+  body.innerHTML = '<div class="pp-play-area" id="pp-play-area"><div class="pp-pts" id="pp-pts"><span class="pp-lives-label" style="color:#ffe9a8">Points</span><b>' + ppShared('pts') + '</b></div><div class="pp-hearts" id="pp-hearts"><span class="pp-lives-label">Lives</span>' + Array.from({length: ppSpare}, () => '<span class="pp-heart pp-spare">💛</span>').join('') + Array.from({length: ppMaxLives}, () => '<span class="pp-heart">🩷</span>').join('') + '</div><div class="pp-countdown-overlay" id="pp-countdown-overlay"></div></div><div class="pp-encourage" id="pp-encourage"></div>';
 
   const myGame = ++ppGameToken;
   ppRunIntro(myGame, () => { if (myGame === ppGameToken) ppRunCountdown(); });
@@ -7586,6 +7586,7 @@ function ppScheduleSpeak(star, wordObj, size) {
     const others = [...area.querySelectorAll('.pp-planet:not(.pp-deco)')].filter(e => e !== star && ppInView(e, area, 0.04)).length;
     const blended = inside && age >= minAge && (others >= 2 || done);
     const late = age >= maxWait && ppInView(star, area, 0.06);
+    if (age > PP_FLOAT_MS * 0.6) return; // never name a planet while it is leaving the screen
     if ((spoken ? inside : (blended || late)) && Date.now() >= ppSpeechFreeAt) { ppSayWord(wordObj.word); spoken++; setTimeout(trySpeak, 6500); return; }
     setTimeout(trySpeak, 250);
   };
@@ -7661,16 +7662,6 @@ function ppSpawnStar() {
   });
 }
 
-function ppUseHint() {
-  if (ppEnded) return;
-  const btn = document.getElementById('pp-hintbtn');
-  if (ppHints <= 0) return;
-  const area = document.getElementById('pp-play-area'); if (!area) return;
-  const cands = [...area.querySelectorAll('.pp-planet:not(.pp-deco)')].filter(e => e.__pp && e.__pp.isTarget && ppInView(e, area, 0.04));
-  if (!cands.length) return;
-  const el = cands[0]; ppHints--; document.getElementById('pp-hintn').textContent = ppHints; if (ppHints <= 0 && btn) btn.classList.add('none');
-  el.classList.add('pp-hinted'); ppSayWord(el.__pp.word); setTimeout(() => el.classList.remove('pp-hinted'), 3500);
-}
 function ppBuzzWrong(star, wordSpan) {
   star.classList.add('pp-wrong-flash');
   wordSpan.classList.remove('pp-buzz');
@@ -7824,11 +7815,13 @@ function ppShowResults() {
   speak(ppPassed ? cap : (ppLives <= 0 ? 'Good try! Let us fly again.' : 'So close! Try again.'), null, 0.9);
   // Like the other games: no button, it rolls on by itself.
   const _tok = ppGameToken;
-  setTimeout(() => {
+  const goNext = () => {
     const scr = document.getElementById('planetpatrol-screen');
+    if (_tok === ppGameToken && scr && scr.classList.contains('active') && document.querySelector('.ach-popup-overlay')) { setTimeout(goNext, 400); return; }
     cele.remove();
     if (_tok === ppGameToken && scr && scr.classList.contains('active')) { if (allDone) { const q = getProgress(); q.planetPatrol.lvl = 0; saveProgress(q); } openPlanetPatrol(ppAutoLevel()); }
-  }, 4800 + (allDone ? 1500 : 0));
+  };
+  setTimeout(goNext, 4800 + (allDone ? 1500 : 0));
   setTimeout(checkForNewAchievements, 700);
 }
 
@@ -8847,7 +8840,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 120;
+const APP_VERSION = 121;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
