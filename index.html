@@ -8840,7 +8840,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 122;
+const APP_VERSION = 123;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -9617,7 +9617,7 @@ function evalRenderQ(q, idx, total) {
 
 function wgOpen(src, title) {
   document.getElementById('wgame-title').textContent = title;
-  document.getElementById('wgame-frame').src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'c=' + encodeURIComponent(getActiveProfileId());
+  document.getElementById('wgame-frame').src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'c=' + encodeURIComponent(getActiveProfileId()) + '&v=' + APP_VERSION;
   showScreen('wgame-screen');
 }
 window.addEventListener('message', e => { if (e.data === 'wg-exit') { const sc = document.getElementById('wgame-screen'); if (sc && sc.classList.contains('active')) wgExit(); } });
