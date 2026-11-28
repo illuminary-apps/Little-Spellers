@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('c');var c=q||(parent!==window&&parent.__cid)||'';window.__cid=c;if(!c)return;var P='c'+c+'::',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;var M=/^wce_(?:[a-z]+_)?(pts|bank|clean)$/;function K(k){var m=M.exec(k);if(m&&k.indexOf('wce_all_')!==0)return'wce_all_'+m[1];if(k==='wg_pts')return'wce_all_pts';return k}function mig(ls,kind){var n=0,max=0,pr=new RegExp('^'+P.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'wce_(?:[a-z]+_)?'+kind+'$');for(var i=0;i<ls.length;i++){var kk=ls.key(i);if(kk&&pr.test(kk)&&kk.indexOf(P+'wce_all_')!==0){var v=+JSON.parse(g.call(ls,kk)||'0')||0;n+=v;if(v>max)max=v}}return kind==='clean'?max:n}S.getItem=function(k){var kk=K(k),v=g.call(this,P+kk);if(v===null&&kk.indexOf('wce_all_')===0){var kind=kk.slice(8);v=JSON.stringify(mig(this,kind));s.call(this,P+kk,v)}return v};S.setItem=function(k,v){return s.call(this,P+K(k),v)};S.removeItem=function(k){return r.call(this,P+K(k))}}catch(e){}})();</script>
-<title>Constellation Lights</title>
+<title>Starlight Rescue</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +157,7 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
   <div class="top">
     <div class="toprow"><div class="hearts pts" id="pts" role="status"></div></div>
   </div>
-  <div class="ttl"><h1>Constellation Lights</h1><p>Level 1</p></div>
+  <div class="ttl"><h1>Starlight Rescue</h1><p>Level 1</p></div>
   <div class="lab" id="sky">
     <div class="skybox" id="skybox"><svg id="skysvg" viewBox="0 0 300 220" role="img" aria-label="A constellation"></svg></div>
     <div class="msg" id="msg" aria-live="polite"></div>
@@ -537,7 +537,7 @@ const keyEl = ch => document.querySelector('.key[data-k="' + ch + '"]');
 function tutBegin() {
   coach.stop(); tutMode = false; tutStage = 0; if (store.get('tut', false) || lvl !== 0 || wi !== 0) return; tutMode = true; coach.start();
   const ch = [...w][0];
-  coach.say('Welcome to Constellation Lights! I will guess a letter. Watch!');
+  coach.say('Welcome to Starlight Rescue! I will guess a letter. Watch!');
   setTimeout(() => { if (tutMode && !over && tutStage === 0) coach.point([keyEl(ch)]); }, 300);
 }
 function tutAfter() {

@@ -8842,7 +8842,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 124;
+const APP_VERSION = 125;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -8963,7 +8963,7 @@ function pdGameStats() {
   const full = pdGameStore('wce_full'); const arr = Array.isArray(full) ? full : [];
   const wl = { connect: 0, chain: 0, trail: 0 };
   arr.forEach(i => { if (i < 29) wl.connect++; else if (i < 68) wl.chain++; else if (i < 78) wl.trail++; });
-  const gm = [['sound', 'Sound Launch', 8], ['rootobs', 'Root Observatory', 6], ['rootstn', 'Root Station', 4], ['solar', 'Word Solar System', 8], ['dock', 'Compound Docking', 7], ['lineup', 'Cosmic Lineup', 4], ['lab', 'Word Galaxy', 15], ['cl', 'Constellation Lights', 36]]
+  const gm = [['sound', 'Sound Launch', 8], ['rootobs', 'Root Observatory', 6], ['rootstn', 'Root Station', 4], ['solar', 'Word Solar System', 8], ['dock', 'Compound Docking', 7], ['lineup', 'Cosmic Lineup', 4], ['lab', 'Word Galaxy', 15], ['cl', 'Starlight Rescue', 36]]
     .map(m => { const a = pdGameStore('wce_' + m[0] + '_full'); return { name: m[1], done: Array.isArray(a) ? a.length : 0, total: m[2] }; });
   const pts = pdShared('pts');
   return { wl, wlDone: wl.connect + wl.chain + wl.trail, wlTotal: 78, gm, gmDone: gm.reduce((a, g) => a + g.done, 0), gmTotal: gm.reduce((a, g) => a + g.total, 0), pts: +pts || 0 };
@@ -9251,7 +9251,7 @@ function buildParentDashboard() {
     one('play_dock', '🛰️', 'Compound Docking', gm('Compound Docking').done, gm('Compound Docking').total);
     one('play_line', '🪐', 'Cosmic Lineup', gm('Cosmic Lineup').done, gm('Cosmic Lineup').total);
     one('play_lab', '🌌', 'Word Galaxy', gm('Word Galaxy').done, gm('Word Galaxy').total);
-    one('play_cl', '✨', 'Constellation Lights', gm('Constellation Lights').done, gm('Constellation Lights').total);
+    one('play_cl', '✨', 'Starlight Rescue', gm('Starlight Rescue').done, gm('Starlight Rescue').total);
     pdWireCollapsibles(card); secPlay.appendChild(card);
   })();
 
@@ -9441,7 +9441,7 @@ function chRenderLevelList() {
    ['🛰️','Compound Docking','Dock two words to make a new one','games/word_galaxy.html?m=dock'],
    ['🪐','Cosmic Lineup','Line up planets: big, bigger, biggest','games/word_galaxy.html?m=lineup'],
    ['🌌','Word Galaxy','Make words from the letters in the galaxy','games/letter_lab.html'],
-   ['✨','Constellation Lights','Guess the secret word and save the stars','games/constellation_lights.html']].forEach(g => {
+   ['✨','Starlight Rescue','Guess the secret word and save the stars','games/constellation_lights.html']].forEach(g => {
     const c = document.createElement('div');
     c.className = 'ch-level-card';
     c.innerHTML = `<span class="ch-level-icon">${g[0]}</span><div class="ch-level-info"><div class="ch-level-name">${g[1]}</div><div class="ch-level-sub">${g[2]}</div></div><span class="ch-level-arrow">›</span>`;
