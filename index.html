@@ -7815,9 +7815,11 @@ function ppShowResults() {
   speak(ppPassed ? cap : (ppLives <= 0 ? 'Good try! Let us fly again.' : 'So close! Try again.'), null, 0.9);
   // Like the other games: no button, it rolls on by itself.
   const _tok = ppGameToken;
+  const _t0 = Date.now();
   const goNext = () => {
     const scr = document.getElementById('planetpatrol-screen');
-    if (_tok === ppGameToken && scr && scr.classList.contains('active') && document.querySelector('.ach-popup-overlay')) { setTimeout(goNext, 400); return; }
+    let _spk = false; try { _spk = synth && (synth.speaking || synth.pending); } catch (e) { }
+    if (_tok === ppGameToken && scr && scr.classList.contains('active') && (document.querySelector('.ach-popup-overlay') || (_spk && Date.now() - _t0 < 11000))) { setTimeout(goNext, 400); return; }
     cele.remove();
     if (_tok === ppGameToken && scr && scr.classList.contains('active')) { if (allDone) { const q = getProgress(); q.planetPatrol.lvl = 0; saveProgress(q); } openPlanetPatrol(ppAutoLevel()); }
   };
@@ -8840,7 +8842,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 123;
+const APP_VERSION = 124;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';

@@ -602,4 +602,6 @@ addEventListener('resize', () => { if (rack) layoutWheel(); });
 cbarInit(() => over || !found ? null : Math.min(1, coreN() / LV[lv].T));
 newRound(false);
 
+
+;(function(){var N=['newRound'];N.forEach(function(n){var o=window[n];if(typeof o!=='function')return;function sp(){try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}}function idle(fn){var t0=Date.now();(function p(){if(!sp()||Date.now()-t0>7000)setTimeout(fn,350);else setTimeout(p,150)})()}window[n]=function(){var a=arguments,t=this;if(sp())idle(function(){o.apply(t,a)});else o.apply(t,a)}})})();
 </script>
