@@ -132,6 +132,7 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
 @keyframes cur{from{opacity:.4}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.3)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
 .slots.s2 .sl{min-width:22px;font-size:1.6rem}.slots.s3 .sl{min-width:16px;font-size:1.25rem;line-height:40px}.slots.s3{gap:3px}
+.rvstar{transform-box:fill-box;transform-origin:center;animation:rvs .7s ease-out}@keyframes rvs{0%{transform:scale(0);opacity:0}60%{transform:scale(1.7);opacity:1}100%{transform:scale(1)}}.rvring{transform-box:fill-box;transform-origin:center;animation:rvr .8s ease-out forwards}@keyframes rvr{from{transform:scale(.4);opacity:1}to{transform:scale(4);opacity:0}}
 .wrow{display:flex;gap:10px;align-items:center;width:100%}.wrow .slots{flex:1;min-width:0}
 .hear{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--teal);display:grid;place-items:center;cursor:pointer;padding:0}
 .hear svg{width:26px;height:26px;stroke:#06231b;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -160,7 +161,7 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
   <div class="lab" id="sky">
     <div class="skybox" id="skybox"><svg id="skysvg" viewBox="0 0 300 220" role="img" aria-label="A constellation"></svg></div>
     <div class="msg" id="msg" aria-live="polite"></div>
-    <div class="wrow"><div class="slots" id="slots"></div><button class="hear" id="hear" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#06231b"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg></button></div>
+    <div class="wrow"><div class="slots" id="slots"></div></div>
     <div class="keys" id="keys"></div>
   </div>
   <div class="btnrow">
@@ -388,16 +389,16 @@ function updHints() { $('hcount').textContent = hintsLeft; $('hint').classList.t
 /* ---- drawing ---- */
 const SX = 1.8, SY = 2.0, OX = 6, OY = 10;
 const sp = k => [cons.p[k][0] * SX + OX, cons.p[k][1] * SY + OY];
-function star(x, y, r, g, col, cls) { return '<g transform="translate(' + x + ',' + y + ')" class="' + (cls || '') + '"><circle r="' + g + '" fill="url(#cglow)"/><path d="M0,-' + r + ' Q2,-2 ' + r + ',0 Q2,2 0,' + r + ' Q-2,2 -' + r + ',0 Q-2,-2 0,-' + r + 'Z" fill="' + col + '"/></g>'; }
-function drawSky(boom, win) {
-  const gone = new Set(order.slice(0, misses)); let o = '<defs><radialGradient id="cglow"><stop offset="0" stop-color="#ffd166" stop-opacity=".85"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><radialGradient id="cboom"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#ff9a5c" stop-opacity=".6"/><stop offset="1" stop-color="#ff6b8b" stop-opacity="0"/></radialGradient></defs>';
+function star(x, y, r, g, col, cls) { return '<g transform="translate(' + x + ',' + y + ')"><g class="' + (cls || '') + '"><circle r="' + g + '" fill="url(#cglow)"/><path d="M0,-' + r + ' Q2,-2 ' + r + ',0 Q2,2 0,' + r + ' Q-2,2 -' + r + ',0 Q-2,-2 0,-' + r + 'Z" fill="' + col + '"/></g></g>'; }
+function drawSky(boom, win, rev, newk) {
+  rev = rev || new Set(); const gone = new Set(order.slice(0, misses).filter(k => !rev.has(k))); let o = '<defs><radialGradient id="cglow"><stop offset="0" stop-color="#ffd166" stop-opacity=".85"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><radialGradient id="cboom"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#ff9a5c" stop-opacity=".6"/><stop offset="1" stop-color="#ff6b8b" stop-opacity="0"/></radialGradient></defs>';
   [[20, 40], [275, 30], [30, 150], [270, 150], [60, 205], [150, 214], [235, 205]].forEach(p => o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#c9d3ff" opacity=".7"/>');
   cons.e.forEach(e => { const a = sp(e[0]), b = sp(e[1]), dead = gone.has(e[0]) || gone.has(e[1]); o += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" ' + (dead ? 'stroke="#4a5c9e" stroke-width="1.6" stroke-dasharray="4 5"' : 'stroke="#ffd166" stroke-width="' + (win ? 3.2 : 2.5) + '" stroke-linecap="round"' + (win ? ' class="wline"' : '')) + '/>'; });
   cons.p.forEach((_, k) => {
     const p = sp(k);
     if (k === boom) o += '<g transform="translate(' + p[0] + ',' + p[1] + ')"><g class="cb"><circle r="30" fill="url(#cboom)"/><g stroke="#ffb27a" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-16" x2="0" y2="-28"/><line x1="0" y1="16" x2="0" y2="28"/><line x1="-16" y1="0" x2="-28" y2="0"/><line x1="16" y1="0" x2="28" y2="0"/><line x1="11" y1="11" x2="20" y2="20"/><line x1="-11" y1="-11" x2="-20" y2="-20"/><line x1="11" y1="-11" x2="20" y2="-20"/><line x1="-11" y1="11" x2="-20" y2="20"/></g><circle r="7" fill="#fff"/></g></g>';
     else if (gone.has(k)) o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#1a2550" stroke="#4a5c9e" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    else o += star(p[0], p[1], win ? 15 : 12, win ? 28 : 22, win ? '#fff3bf' : '#ffd166', win ? 'wstar' : (k % 2 ? 'tw1' : 'tw2'));
+    else { if (k === newk) o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="none" stroke="#fff3bf" stroke-width="3" class="rvring"/>'; o += star(p[0], p[1], win ? 15 : 12, win ? 28 : 22, win ? '#fff3bf' : '#ffd166', k === newk ? 'rvstar' : win ? 'wstar' : (k % 2 ? 'tw1' : 'tw2')); }
   });
   const el = $('skysvg'); el.innerHTML = o;
   el.setAttribute('aria-label', cons.name + ', ' + cons.n + ' stars. ' + (cons.n - misses) + ' still shine.');
@@ -438,7 +439,7 @@ function startWord(first) {
   order = cons.p.map((_, i) => i).sort(() => Math.random() - .5);
   drawAll(-1); const s = $('sky'); s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter');
   say('', ''); $('msg').textContent = 'Which word am I thinking of?';
-  if (first) showIntro(); else { speak(w); tutBegin(); }
+  if (first) showIntro(); else { tutBegin(); }
 }
 function showCele(cap, mini, ms, cls, then) {
   const c = $('cele'); c.className = 'cele ' + (cls || ''); $('cap').textContent = cap; $('mini').innerHTML = mini; sparkles(); c.classList.add('on');
@@ -448,7 +449,7 @@ function showCele(cap, mini, ms, cls, then) {
 $('cele').addEventListener('pointerdown', () => { if (resFn && $('cele').dataset.skip !== '0') resFn(); });
 function showIntro() {
   $('cele').dataset.skip = '1';
-  showCele("I'm thinking of a word…", '<div class="sub">The stars are whispering it to me. Can you guess it?</div><div class="sub2">' + cons.n + ' stars shine. Each wrong guess puts one out!</div><button class="go" type="button" id="goBtn">Let\'s guess!</button>', 0, '', () => { speak(w); tutBegin(); });
+  showCele("I'm thinking of a word…", '<div class="sub">The stars are whispering it to me. Can you guess it?</div><div class="sub2">' + cons.n + ' stars shine. Each wrong guess puts one out!</div><button class="go" type="button" id="goBtn">Let\'s guess!</button>', 0, '', () => { tutBegin(); });
   speak("I'm thinking of a word. The stars are whispering it to me. Can you guess it?");
   $('goBtn').onclick = e => { e.stopPropagation(); resFn && resFn(); };
 }
@@ -493,15 +494,20 @@ $('hint').addEventListener('pointerdown', e => {
   say('The word has the letter ' + ch + '!', ''); if (!blanks()) win();
 });
 $('home').onclick = () => { if ($('cele').classList.contains('on')) return; try { parent.postMessage('wg-exit', '*'); } catch (e) { } };
-$('hear').addEventListener('pointerdown', e => { e.preventDefault(); if (w) speak(w); });
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || over) return; if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase()); else if (e.key === 'Backspace') { e.preventDefault(); if (guessMode) back(); } else if (e.key === 'Enter') { $('gbtn').dispatchEvent(new Event('pointerdown', { cancelable: true })); } });
 
 function win() {
   over = true; coach.stop(); tutMode = false; const left = cons.n - misses, pts = PTS_WIN + left * PTS_PER_STAR; saved++;
-  store.set('pts', store.get('pts', 0) + pts); updPts(true); drawSky(-1, true); drawWord(); drawKeys();
-  const bn = document.createElement('div'); bn.className = 'saved'; bn.innerHTML = '<b>You saved ' + cons.name + '!</b><span>' + cons.tag.replace(/^./, c => c.toUpperCase()) + '</span><em>+' + pts + ' points</em>';
-  $('skybox').appendChild(bn); clearTimeout(resT); resFn = () => { clearTimeout(resT); resFn = null; bn.remove(); setTimeout(nextWord, 250); }; resT = setTimeout(resFn, 3800); bn.addEventListener('pointerdown', () => resFn && resFn());
-  speak('You saved ' + cons.name + '! The word was ' + w + '. Plus ' + pts + ' points.');
+  store.set('pts', store.get('pts', 0) + pts); updPts(true); drawWord(); drawKeys();
+  const gone = order.slice(0, misses), rev = new Set(); let i = 0;
+  const finish = () => {
+    misses = 0; drawSky(-1, true); drawPill(); $('msg').textContent = '';
+    const bn = document.createElement('div'); bn.className = 'saved'; bn.innerHTML = '<b>You saved ' + cons.name + '!</b><span>' + cons.tag.replace(/^./, c => c.toUpperCase()) + '</span><em>+' + pts + ' points</em>';
+    $('skybox').appendChild(bn); clearTimeout(resT); resFn = () => { clearTimeout(resT); resFn = null; bn.remove(); setTimeout(nextWord, 250); }; resT = setTimeout(resFn, 3600); bn.addEventListener('pointerdown', () => resFn && resFn());
+    speak('You saved ' + cons.name + '! Plus ' + pts + ' points.');
+  };
+  const step = () => { if (i < gone.length) { rev.add(gone[i]); drawSky(-1, false, rev, gone[i]); i++; setTimeout(step, 600); } else setTimeout(finish, gone.length ? 500 : 0); };
+  step();
 }
 function lose() {
   over = true; coach.stop(); tutMode = false; drawWord(); $('cele').dataset.skip = '1';
