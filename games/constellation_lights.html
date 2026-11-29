@@ -379,6 +379,7 @@ let doneSet = new Set(store.get('done', []));
 let lvl = Math.min(NLEV - 1, store.get('lvl', 0));
 let hintsLeft = 3, queue, wi, saved, w, cons, G, tried, misses, order, over, guessMode, typed, resT = 0, resFn = null, tutMode = false, tutStage = 0;
 
+function stat(k, fn) { const o = store.get(k, {}); fn(o); store.set(k, o); }
 function say(t, c, quiet) { $('msg').setAttribute('aria-label', t); if (t && !quiet) speak(t.replace(/[^\w\s.,!'?-]/g, '')); if (t && quiet) toast(t); $('msg').textContent = t || ''; $('msg').className = 'msg ' + (c || ''); }
 function toast(t, ms) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), ms || 1300); }
 function updPts(bump) { const e = $('pts'); e.innerHTML = '<span class="lives" style="color:#ffe9a8">Points</span><b>' + store.get('pts', 0) + '</b>'; if (bump) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } }
@@ -497,7 +498,7 @@ $('home').onclick = () => { if ($('cele').classList.contains('on')) return; try 
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || over) return; if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase()); else if (e.key === 'Backspace') { e.preventDefault(); if (guessMode) back(); } else if (e.key === 'Enter') { $('gbtn').dispatchEvent(new Event('pointerdown', { cancelable: true })); } });
 
 function win() {
-  over = true; coach.stop(); tutMode = false; const left = cons.n - misses, pts = PTS_WIN + left * PTS_PER_STAR; saved++;
+  over = true; coach.stop(); tutMode = false; const left = cons.n - misses, pts = PTS_WIN + left * PTS_PER_STAR; saved++; stat('ws', o => { const x = o[w] || (o[w] = { s: 0, l: 0, m: 0 }); x.s++; x.m += misses; });
   store.set('pts', store.get('pts', 0) + pts); updPts(true); drawWord(); drawKeys();
   const gone = order.slice(0, misses), rev = new Set(); let i = 0;
   const finish = () => {
@@ -510,7 +511,7 @@ function win() {
   step();
 }
 function lose() {
-  over = true; coach.stop(); tutMode = false; drawWord(); $('cele').dataset.skip = '1';
+  over = true; coach.stop(); tutMode = false; drawWord(); $('cele').dataset.skip = '1'; stat('ws', o => { const x = o[w] || (o[w] = { s: 0, l: 0, m: 0 }); x.l++; x.m += cons.n; });
   setTimeout(() => {
     [...w].forEach(ch => G.add(ch)); drawWord();
     showCele('The stars went out!', '<div class="sub">The word was</div><div class="big">' + w + '</div>', 4200, 'sad', nextWord);
@@ -519,7 +520,7 @@ function lose() {
 }
 function nextWord() {
   wi++; if (wi < PER) { startWord(false); return; }
-  const pass = saved >= PASS; let cap, sub;
+  const pass = saved >= PASS; let cap, sub; { const L0 = lvl, sv = saved; stat('lvs', o => { const x = o[L0] || (o[L0] = { p: 0, c: 0, b: 0 }); x.p++; if (pass) x.c++; x.b = Math.max(x.b, sv); }); }
   if (pass) {
     doneSet.add(lvl); store.set('done', [...doneSet]); store.set('full', [...doneSet]); store.set('pts', store.get('pts', 0) + PTS_LEVEL); updPts(true);
     const all = doneSet.size >= NLEV;

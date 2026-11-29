@@ -8841,7 +8841,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 129;
+const APP_VERSION = 130;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -8966,6 +8966,33 @@ function pdGameStats() {
     .map(m => { const a = pdGameStore('wce_' + m[0] + '_full'); return { name: m[1], done: Array.isArray(a) ? a.length : 0, total: m[2] }; });
   const pts = pdShared('pts');
   return { wl, wlDone: wl.connect + wl.chain + wl.trail, wlTotal: 78, gm, gmDone: gm.reduce((a, g) => a + g.done, 0), gmTotal: gm.reduce((a, g) => a + g.total, 0), pts: +pts || 0 };
+}
+function pdGameDetail(k) {
+  const full = pdGameStore('wce_' + k + '_full'), done = Array.isArray(full) ? full : [], ws = pdGameStore('wce_' + k + '_ws') || {}, lvs = pdGameStore('wce_' + k + '_lvs') || {}, total = 36, isSR = k === 'sr';
+  const sum = (o, f) => Object.keys(o).reduce((a, w) => a + (+o[w][f] || 0), 0);
+  let chips = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:.5rem 0 .2rem">';
+  for (let i = 0; i < total; i++) {
+    const d = done.indexOf(i) >= 0, x = lvs[i], bg = d ? 'var(--teal)' : x ? 'var(--gold)' : 'rgba(255,255,255,.08)', col = d || x ? '#06231b' : '#7a9cc0';
+    const tip = 'Level ' + (i + 1) + (x ? ', played ' + x.p + (x.p === 1 ? ' time' : ' times') : ', not played yet');
+    chips += '<span title="' + tip + '" aria-label="' + tip + '" style="min-width:27px;height:27px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:800 .68rem var(--ff-body);background:' + bg + ';color:' + col + '">' + (i + 1) + '</span>';
+  }
+  chips += '</div><div class="pd-sr-sub">Green: cleared · Gold: started, not cleared yet</div>';
+  const line = (a, b) => '<div class="pd-sub-row"><div class="pd-sub-top"><span>' + a + '</span><span class="pd-sub-v">' + b + '</span></div></div>';
+  const words = Object.keys(ws), retry = Object.keys(lvs).filter(i => (lvs[i].p || 0) > 1).map(i => +i + 1).sort((a, b) => a - b);
+  let h = chips, hard = [];
+  if (!words.length && !Object.keys(lvs).length) return h + '<div class="pd-sr-sub" style="margin-top:.6rem">More details appear here once your child has played.</div>';
+  if (isSR) {
+    const made = sum(ws, 'n'), bad = sum(lvs, 'bad'), tn = words.filter(w => ws[w].n > 0), avg = made ? Math.round(sum(ws, 't') / made) : 0;
+    h += '<div style="margin-top:.6rem">' + line('Words made', made + ' (' + tn.length + ' different)') + line('Wrong tries (not a word)', bad) + (avg ? line('Average time to find a word', avg + ' sec') : '') + line('Levels played more than once', retry.length ? retry.join(', ') : 'none') + '</div>';
+    hard = words.map(w => { const x = ws[w], a = x.n ? x.t / x.n : 0; return { w, score: a + 20 * (x.h || 0), txt: (x.n ? 'about ' + Math.round(a) + ' sec' : '') + (x.h ? (x.n ? ', ' : '') + x.h + (x.h === 1 ? ' hint' : ' hints') : '') }; }).filter(r => r.score >= 25);
+  } else {
+    const saved = sum(ws, 's'), lost = sum(ws, 'l');
+    h += '<div style="margin-top:.6rem">' + line('Constellations saved', saved) + line('Words not guessed', lost) + line('Levels played more than once', retry.length ? retry.join(', ') : 'none') + '</div>';
+    hard = words.map(w => { const x = ws[w], n = (x.s || 0) + (x.l || 0); return { w, score: (x.l || 0) * 3 + (n ? (x.m || 0) / n : 0), txt: (x.l ? 'missed ' + x.l + '×, ' : '') + (n ? Math.round((x.m || 0) / n * 10) / 10 + ' wrong per try' : '') }; }).filter(r => r.score >= 2.5);
+  }
+  hard.sort((a, b) => b.score - a.score);
+  h += '<div class="pd-sr-sub" style="margin-top:.7rem;font-weight:800">Trickiest words</div>' + (hard.length ? hard.slice(0, 6).map(r => line(r.w, r.txt)).join('') : '<div class="pd-sr-sub">Nothing stands out yet. Your child is finding words easily.</div>');
+  return h;
 }
 function pdBar(pct, col) { return '<div class="plc-bar-wrap"><div class="plc-bar" style="width:' + pct + '%;background:' + col + ';"></div></div>'; }
 function pdCollapsible(key, icon, name, sub, headline, bodyHtml) {
@@ -9250,8 +9277,8 @@ function buildParentDashboard() {
     one('play_dock', '🛰️', 'Compound Docking', gm('Compound Docking').done, gm('Compound Docking').total);
     one('play_line', '🪐', 'Cosmic Lineup', gm('Cosmic Lineup').done, gm('Cosmic Lineup').total);
     one('play_lab', '🌌', 'Word Galaxy', gm('Word Galaxy').done, gm('Word Galaxy').total);
-    one('play_cl', '✨', 'Starlight Rescue', gm('Starlight Rescue').done, gm('Starlight Rescue').total);
-    one('play_sr', '☄️', 'Space Rocks', gm('Space Rocks').done, gm('Space Rocks').total);
+    card.insertAdjacentHTML('beforeend', pdCollapsible('play_cl', '✨', 'Starlight Rescue', 'Levels cleared, trickiest words', gm('Starlight Rescue').done + '/' + gm('Starlight Rescue').total, pdRowsHtml([{ name: 'Levels', v: gm('Starlight Rescue').done + ' / ' + gm('Starlight Rescue').total, pct: Math.round(gm('Starlight Rescue').done * 100 / gm('Starlight Rescue').total), col: 'var(--gold)' }]) + pdGameDetail('cl')));
+    card.insertAdjacentHTML('beforeend', pdCollapsible('play_sr', '☄️', 'Space Rocks', 'Levels cleared, trickiest words', gm('Space Rocks').done + '/' + gm('Space Rocks').total, pdRowsHtml([{ name: 'Levels', v: gm('Space Rocks').done + ' / ' + gm('Space Rocks').total, pct: Math.round(gm('Space Rocks').done * 100 / gm('Space Rocks').total), col: 'var(--gold)' }]) + pdGameDetail('sr')));
     pdWireCollapsibles(card); secPlay.appendChild(card);
   })();
 
