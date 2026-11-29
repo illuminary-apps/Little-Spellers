@@ -115,7 +115,7 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
 .game.enter{animation:enter .6s ease-out}@keyframes enter{from{opacity:.2}to{opacity:1}}
 .msg{height:auto;margin:0;overflow:visible;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 14px;border-radius:20px;background:#2a3a7a;border:2px solid #b8a9ff;font:400 1.05rem/1.25 var(--ff-head);color:#fff}
 .msg.good{border-color:var(--gold)}.msg.good b{color:var(--gold)}.msg.bad{border-color:#ff9a5c}.msg.warn{border-color:var(--teal2)}
-.field{position:relative;flex:1 1 auto;min-height:240px;border-radius:24px;border:2px solid #34468a;background:linear-gradient(#0d1a45,#101c47);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.field{position:relative;flex:1 1 auto;min-height:240px;border-radius:24px;border:2px solid #34468a;background:radial-gradient(70% 45% at 85% 12%,rgba(130,80,220,.38),transparent 70%),radial-gradient(60% 40% at 10% 88%,rgba(6,214,160,.22),transparent 70%),radial-gradient(45% 30% at 55% 50%,rgba(255,120,180,.10),transparent 70%),linear-gradient(#060b22,#0a1130);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .rk{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rki{position:relative;width:100%;height:100%;animation:flt var(--fd) ease-in-out infinite alternate;animation-delay:var(--fl)}
 .nofl .rki{animation:none}
@@ -147,6 +147,15 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
 .btnrow .round svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cele .sub{font:800 1.05rem var(--ff-body);color:#d9d2ff;text-align:center;max-width:300px;margin-top:6px}
 .cele .big{font:400 2.6rem var(--ff-head);color:var(--white);margin:8px 0}
+
+.st{position:absolute;border-radius:50%;background:#fff;pointer-events:none;animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.pl{position:absolute;right:-46px;bottom:-40px;width:170px;height:170px;pointer-events:none}
+.pl b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8fb8ff,#3d5fc4 55%,#1a2a6a);box-shadow:inset -14px -14px 28px rgba(5,10,40,.6),0 0 40px rgba(110,150,255,.25);opacity:.85}
+.pl::after{content:'';position:absolute;left:-30px;right:-30px;top:62px;height:44px;border-radius:50%;border:5px solid rgba(255,214,150,.45);transform:rotate(-16deg)}
+.field.bang{animation:fshake .38s}@keyframes fshake{15%{transform:translate(-5px,3px)}35%{transform:translate(5px,-4px)}55%{transform:translate(-4px,-2px)}75%{transform:translate(3px,3px)}}
+.flash{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,236,160,.9) 35%,rgba(255,170,80,0) 70%);pointer-events:none;z-index:6;mix-blend-mode:screen}
+.sp.rb{clip-path:none;border-radius:35%}
+.fz.big{animation:fzbig .7s cubic-bezier(.2,1.5,.4,1)}@keyframes fzbig{from{scale:1.9;opacity:.3}to{scale:1;opacity:1}}
 @media (max-height:760px){.ttl h1{font-size:1.5rem}.ttl p{margin-top:3px}.game{gap:5px}.msg{min-height:2.2em;font-size:.95rem}}
 </style>
 </head>
@@ -411,11 +420,41 @@ function place(s) {
   return [pad + Math.random() * (W - s - pad * 2), pad + Math.random() * (H - h - pad * 2)];
 }
 function spawn(b) {
-  const s = rockSize(b.length), p = place(s), el = makeRockEl(b, s, uid % 3, true), r = { id: ++uid, b, s, x: p[0], y: p[1], el, res: null };
+  const s = rockSize(b.length), p = place(s), el = makeRockEl(b, s, uid % 3, true), ang = Math.random() * 6.283, sp = 7 + Math.random() * 8, r = { id: ++uid, b, s, x: p[0], y: p[1], vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, el, res: null };
   el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; el.classList.add('spawn'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'rock ' + b);
   $('sky').appendChild(el); rocks.push(r); setTimeout(() => el.classList.remove('spawn'), 600); return r;
 }
 function dropRock(r, quick) { rocks = rocks.filter(x => x !== r); sel = sel.filter(x => x !== r); r.el.classList.add('gone'); setTimeout(() => r.el.remove(), quick ? 50 : 450); }
+
+/* ---------- slow drifting through space ---------- */
+(function () {
+  const f = $('sky');
+  for (let i = 0; i < 70; i++) { const s = document.createElement('i'), z = 1 + Math.random() * 2.4; s.className = 'st'; s.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;width:' + z + 'px;height:' + z + 'px;--d:' + (2.5 + Math.random() * 4) + 's;--dl:' + (-Math.random() * 6) + 's'; f.appendChild(s); }
+  const pl = document.createElement('div'); pl.className = 'pl'; pl.innerHTML = '<b></b>'; f.appendChild(pl);
+  let last = 0;
+  function drift(t) {
+    requestAnimationFrame(drift); const dt = Math.min(.05, (t - last) / 1000); last = t; if (!(dt > 0) || !rocks.length) return;
+    const W = f.clientWidth, H = f.clientHeight, frozen = r => busy && sel.includes(r);
+    rocks.forEach(r => {
+      if (frozen(r)) return; const h = r.s * .92;
+      r.x += r.vx * dt; r.y += r.vy * dt;
+      if (r.x < 4) { r.x = 4; r.vx = Math.abs(r.vx); } else if (r.x > W - r.s - 4) { r.x = W - r.s - 4; r.vx = -Math.abs(r.vx); }
+      if (r.y < 4) { r.y = 4; r.vy = Math.abs(r.vy); } else if (r.y > H - h - 4) { r.y = H - h - 4; r.vy = -Math.abs(r.vy); }
+    });
+    for (let i = 0; i < rocks.length; i++) for (let j = i + 1; j < rocks.length; j++) {
+      const a = rocks[i], b = rocks[j], fa = frozen(a), fb = frozen(b); if (fa && fb) continue;
+      const dx = (b.x + b.s / 2) - (a.x + a.s / 2), dy = (b.y + b.s * .46) - (a.y + a.s * .46), d = Math.hypot(dx, dy), m = (a.s + b.s) / 2 * .82;
+      if (d > 0 && d < m) {
+        const nx = dx / d, ny = dy / d, p = (m - d) / 2;
+        if (!fa) { a.x -= nx * p; a.y -= ny * p; } if (!fb) { b.x += nx * p; b.y += ny * p; }
+        const va = a.vx * nx + a.vy * ny, vb = b.vx * nx + b.vy * ny;
+        if (va - vb > 0) { if (!fa) { a.vx += (vb - va) * nx; a.vy += (vb - va) * ny; } if (!fb) { b.vx += (va - vb) * nx; b.vy += (va - vb) * ny; } }
+      }
+    }
+    rocks.forEach(r => { if (!frozen(r)) { r.el.style.left = r.x.toFixed(1) + 'px'; r.el.style.top = r.y.toFixed(1) + 'px'; } });
+  }
+  requestAnimationFrame(drift);
+})();
 
 /* ---------- which words are on the field ---------- */
 function realloc() {
@@ -455,10 +494,10 @@ const DEFMSG = 'Tap the rocks in order to make a word';
 $('undo').addEventListener('pointerdown', e => { e.preventDefault(); if (busy || over || !sel.length) return; sel.pop(); drawSel(); });
 
 /* ---------- making a word ---------- */
-function burst(cx, cy, n, col) {
+function burst(cx, cy, n, col, rubble) {
   const f = $('sky');
   for (let i = 0; i < n; i++) {
-    const d = document.createElement('i'); d.className = 'sp'; const a = Math.random() * 6.283, dist = 50 + Math.random() * 90, sz = 6 + Math.random() * 8;
+    const d = document.createElement('i'); d.className = 'sp' + (rubble ? ' rb' : ''); const a = Math.random() * 6.283, dist = 50 + Math.random() * 90, sz = 6 + Math.random() * 8;
     d.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz + 'px;background:' + (col || '#ffd166'); f.appendChild(d);
     const an = d.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * dist - sz / 2) + 'px,' + (Math.sin(a) * dist - sz / 2) + 'px) scale(.2) rotate(180deg)', opacity: 0 }], { duration: 800 + Math.random() * 400, easing: 'ease-out' }); an.onfinish = () => d.remove();
   }
@@ -481,23 +520,41 @@ function makeWord() {
   const list = sel.slice(), w = list.map(r => r.b).join('');
   const cx = list.reduce((a, r) => a + r.x + r.s / 2, 0) / list.length, cy = list.reduce((a, r) => a + r.y + r.s * .46, 0) / list.length;
   say('Gravity is pulling them together…', '');
-  list.forEach((r, i) => { r.el.style.transition = 'transform .75s cubic-bezier(.5,0,.8,.5)'; r.el.style.transitionDelay = (i * .14) + 's'; r.el.style.transform = 'translate(' + (cx - (r.x + r.s / 2)) + 'px,' + (cy - (r.y + r.s * .46)) + 'px) scale(.78)'; });
-  const dur = 750 + (list.length - 1) * 140 + 80;
+  const n = list.length;
+  list.forEach((r, i) => {
+    const dx = cx - (r.x + r.s / 2), dy = cy - (r.y + r.s * .46), L = Math.hypot(dx, dy) || 1;
+    r.el.style.transitionDelay = '0s'; r.el.style.transition = 'transform .26s ease-out';
+    r.el.style.transform = 'translate(' + (-dx / L * 18) + 'px,' + (-dy / L * 18) + 'px) scale(1.07)';
+    setTimeout(() => {
+      r.el.style.transition = 'transform .42s cubic-bezier(.7,0,1,.8)';
+      r.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.88) rotate(' + (i % 2 ? 40 : -40) + 'deg)';
+    }, 300 + i * 180);
+    setTimeout(() => impact(cx, cy, i === n - 1), 300 + i * 180 + 420);
+  });
+  const tBang = 300 + (n - 1) * 180 + 420;
   setTimeout(() => {
-    list.forEach(r => r.el.style.visibility = 'hidden'); burst(cx, cy, 8, '#fff');
-    const fz = fusedEl(w, cx, cy); fz.el.classList.add('spawn');
-    setTimeout(() => verdict(w, list, fz), 650);
-  }, dur);
+    list.forEach(r => r.el.style.visibility = 'hidden');
+    const fz = fusedEl(w, cx, cy); fz.el.classList.add('big');
+    setTimeout(() => verdict(w, list, fz), 900);
+  }, tBang + 120);
+}
+function impact(cx, cy, big) {
+  const f = $('sky'); f.classList.remove('bang'); void f.offsetWidth; f.classList.add('bang');
+  const d = document.createElement('i'); d.className = 'flash'; d.style.left = cx + 'px'; d.style.top = cy + 'px'; f.appendChild(d);
+  const a = d.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(' + (big ? 9 : 5) + ')', opacity: 0 }], { duration: big ? 650 : 420, easing: 'ease-out' }); a.onfinish = () => d.remove();
+  burst(cx, cy, big ? 22 : 10, '#a9b0bb', true); burst(cx, cy, big ? 18 : 8, '#ffd166'); if (big) burst(cx, cy, 10, '#fff');
 }
 function verdict(w, list, fz) {
   const cx = fz.x + fz.s / 2, cy = fz.y + fz.s * .46;
-  if (LIST.has(w) && !madeSet.has(w)) { success(w, list, fz, cx, cy); return; }
+  /* any real word counts, not only the ones we planned: our list or the full dictionary */
+  const real = LIST.has(w) || (FULL && FULL.has(w));
+  if (real && w.length >= 3 && !madeSet.has(w)) { success(w, list, fz, cx, cy); return; }
   const soft = (msg, spoken) => {
     say(msg, 'warn'); speak(spoken); fz.el.classList.add('out'); setTimeout(() => fz.el.remove(), 450);
     sendHome(list, () => { busy = false; });
   };
-  if (LIST.has(w)) { soft(w.toUpperCase() + ' is a word you already made. Try a different one!', w + ' is a word you already made. Try a different one!'); return; }
-  if (FULL && FULL.has(w)) { soft(w.toUpperCase() + ' is a real word! But it is not one of our words. Try another!', w + ' is a real word, but it is not one of our words. Try another!'); return; }
+  if (real && madeSet.has(w)) { soft(w.toUpperCase() + ' is a word you already made. Try a different one!', w + ' is a word you already made. Try a different one!'); return; }
+  if (real) { soft(w.toUpperCase() + ' is a word! Make one with 3 or more letters.', w + ' is a word. Make one with 3 or more letters.'); return; }
   /* not a word: crack */
   fz.el.classList.add('crk'); const L = fz.el.cloneNode(true), R = fz.el.cloneNode(true); L.classList.add('half', 'hl'); R.classList.add('half', 'hr'); L.classList.remove('crk'); R.classList.remove('crk');
   hearts--; lastLost = hearts; lossFx(); drawHearts(); say(w.toUpperCase() + ' is not a word. The rock cracked!', 'bad'); speak(w + ' is not a word.');
