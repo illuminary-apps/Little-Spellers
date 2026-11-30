@@ -1226,6 +1226,10 @@ html, body {
   text-align: center;
 }
 
+.quiz-pic { font-size: 4rem; text-align: center; line-height: 1.1; margin-bottom: 6px; }
+.quiz-lead { text-align: center; font-size: 0.95rem; opacity: 0.75; margin-bottom: 4px; }
+.qgap { display: inline-block; width: 1.1em; height: 1em; border-bottom: 3px solid currentColor; margin: 0 0.1em; vertical-align: -0.1em; }
+.qgap.wide { width: 2.4em; }
 .quiz-question {
   font-family: var(--ff-head);
   font-size: 1.3rem;
@@ -4597,6 +4601,1232 @@ function evalClassify(q) {
   return 'P';
 }
 function evalHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const EVAL_EXTRA = {
+"short_a": [
+{
+"q": "c _ t",
+"lead": "Fill in the missing letter.",
+"item": "c, dash, t. A pet that meows.",
+"options": [
+"a",
+"i",
+"u"
+],
+"answer": "a",
+"sec": "U",
+"pic": "🐱"
+},
+{
+"q": "b _ g",
+"lead": "Fill in the missing letter.",
+"item": "b, dash, g. You carry books in it.",
+"options": [
+"a",
+"e",
+"u"
+],
+"answer": "a",
+"sec": "U",
+"pic": "🎒"
+}
+],
+"short_e": [
+{
+"q": "b _ d",
+"lead": "Fill in the missing letter.",
+"item": "b, dash, d. You sleep in it.",
+"options": [
+"e",
+"a",
+"i"
+],
+"answer": "e",
+"sec": "U",
+"pic": "🛏️"
+},
+{
+"q": "h _ n",
+"lead": "Fill in the missing letter.",
+"item": "h, dash, n. A farm bird that lays eggs.",
+"options": [
+"e",
+"a",
+"u"
+],
+"answer": "e",
+"sec": "U",
+"pic": "🐔"
+}
+],
+"short_i": [
+{
+"q": "p _ g",
+"lead": "Fill in the missing letter.",
+"item": "p, dash, g. A pink farm animal.",
+"options": [
+"i",
+"a",
+"u"
+],
+"answer": "i",
+"sec": "U",
+"pic": "🐷"
+},
+{
+"q": "I can ___ my juice.",
+"lead": "Fill in the missing word.",
+"item": "I can dash my juice.",
+"options": [
+"sip",
+"sap",
+"sop"
+],
+"answer": "sip",
+"sec": "U"
+},
+{
+"q": "Put the ___ on the pot.",
+"lead": "Fill in the missing word.",
+"item": "Put the dash on the pot.",
+"options": [
+"lid",
+"lad",
+"led"
+],
+"answer": "lid",
+"sec": "U"
+},
+{
+"q": "w _ g",
+"lead": "Fill in the missing letter.",
+"item": "w, dash, g. Fake hair.",
+"options": [
+"i",
+"a",
+"o"
+],
+"answer": "i",
+"sec": "U",
+"pic": "💇"
+},
+{
+"q": "d _ sh",
+"lead": "Fill in the missing letter.",
+"item": "d, dash, sh. You eat food from it.",
+"options": [
+"i",
+"a",
+"u"
+],
+"answer": "i",
+"sec": "U",
+"pic": "🍽️"
+}
+],
+"short_o": [
+{
+"q": "m _ p",
+"lead": "Fill in the missing letter.",
+"item": "m, dash, p. You clean the floor with it.",
+"options": [
+"o",
+"a",
+"i"
+],
+"answer": "o",
+"sec": "U",
+"pic": "🧹"
+},
+{
+"q": "The frog sat on a ___.",
+"lead": "Fill in the missing word.",
+"item": "The frog sat on a dash.",
+"options": [
+"log",
+"lag",
+"lug"
+],
+"answer": "log",
+"sec": "U"
+},
+{
+"q": "d _ g",
+"lead": "Fill in the missing letter.",
+"item": "d, dash, g. A pet that barks.",
+"options": [
+"o",
+"e",
+"i"
+],
+"answer": "o",
+"sec": "U",
+"pic": "🐶"
+},
+{
+"q": "The sock is in the ___.",
+"lead": "Fill in the missing word.",
+"item": "The sock is in the dash.",
+"options": [
+"box",
+"bix",
+"bax"
+],
+"answer": "box",
+"sec": "U"
+}
+],
+"short_u": [
+{
+"q": "b _ s",
+"lead": "Fill in the missing letter.",
+"item": "b, dash, s. It takes you to school.",
+"options": [
+"u",
+"a",
+"o"
+],
+"answer": "u",
+"sec": "U",
+"pic": "🚌"
+},
+{
+"q": "The duck sat in the ___.",
+"lead": "Fill in the missing word.",
+"item": "The duck sat in the dash.",
+"options": [
+"mud",
+"mad",
+"mid"
+],
+"answer": "mud",
+"sec": "U"
+},
+{
+"q": "The bug is in the ___.",
+"lead": "Fill in the missing word.",
+"item": "The bug is in the dash.",
+"options": [
+"rug",
+"rag",
+"rig"
+],
+"answer": "rug",
+"sec": "U"
+},
+{
+"q": "c _ p",
+"lead": "Fill in the missing letter.",
+"item": "c, dash, p. You drink from it.",
+"options": [
+"u",
+"i",
+"o"
+],
+"answer": "u",
+"sec": "U",
+"pic": "🥤"
+},
+{
+"q": "I eat a bun for ___.",
+"lead": "Fill in the missing word.",
+"item": "I eat a bun for dash.",
+"options": [
+"lunch",
+"lanch",
+"lonch"
+],
+"answer": "lunch",
+"sec": "U"
+},
+{
+"q": "s _ n",
+"lead": "Fill in the missing letter.",
+"item": "s, dash, n. It shines in the sky.",
+"options": [
+"u",
+"e",
+"o"
+],
+"answer": "u",
+"sec": "U",
+"pic": "☀️"
+}
+],
+"blends": [
+{
+"q": "_ _ og",
+"lead": "Fill in the missing letters.",
+"item": "dash, og. A green animal that hops.",
+"options": [
+"fr",
+"br",
+"cr"
+],
+"answer": "fr",
+"sec": "U",
+"pic": "🐸"
+},
+{
+"q": "_ _ ap",
+"lead": "Fill in the missing letters.",
+"item": "dash, ap. To clap hands.",
+"options": [
+"cl",
+"gl",
+"pl"
+],
+"answer": "cl",
+"sec": "U",
+"pic": "👏"
+},
+{
+"q": "_ _ ip",
+"lead": "Fill in the missing letters.",
+"item": "dash, ip. To stumble and fall.",
+"options": [
+"tr",
+"dr",
+"cr"
+],
+"answer": "tr",
+"sec": "U"
+},
+{
+"q": "_ _ ab",
+"lead": "Fill in the missing letters.",
+"item": "dash, ab. It walks sideways on the beach.",
+"options": [
+"cr",
+"gr",
+"br"
+],
+"answer": "cr",
+"sec": "U",
+"pic": "🦀"
+}
+],
+"digraphs": [
+{
+"q": "_ _ ip",
+"lead": "Fill in the missing letters.",
+"item": "dash, ip. It sails on the sea.",
+"options": [
+"sh",
+"ch",
+"th"
+],
+"answer": "sh",
+"sec": "U",
+"pic": "🚢"
+},
+{
+"q": "_ _ air",
+"lead": "Fill in the missing letters.",
+"item": "dash, air. You sit on it.",
+"options": [
+"ch",
+"sh",
+"wh"
+],
+"answer": "ch",
+"sec": "U",
+"pic": "🪑"
+},
+{
+"q": "I take a ___ in the tub.",
+"lead": "Fill in the missing word.",
+"item": "I take a dash in the tub.",
+"options": [
+"bath",
+"bass",
+"bat"
+],
+"answer": "bath",
+"sec": "U"
+},
+{
+"q": "_ _ ale",
+"lead": "Fill in the missing letters.",
+"item": "dash, ale. A huge sea animal.",
+"options": [
+"wh",
+"ch",
+"sh"
+],
+"answer": "wh",
+"sec": "U",
+"pic": "🐳"
+},
+{
+"q": "fi _ _",
+"lead": "Fill in the missing letters.",
+"item": "fi, dash. You catch it in a lake.",
+"options": [
+"sh",
+"ch",
+"th"
+],
+"answer": "sh",
+"sec": "U",
+"pic": "🐟"
+}
+],
+"vowel_teams": [
+{
+"q": "r _ _ n",
+"lead": "Fill in the missing letters.",
+"item": "r, dash, n. It falls from the clouds.",
+"options": [
+"ai",
+"ee",
+"oa"
+],
+"answer": "ai",
+"sec": "U",
+"pic": "🌧️"
+},
+{
+"q": "b _ _ t",
+"lead": "Fill in the missing letters.",
+"item": "b, dash, t. It floats on water.",
+"options": [
+"oa",
+"ai",
+"ee"
+],
+"answer": "oa",
+"sec": "U",
+"pic": "⛵"
+},
+{
+"q": "I can ___ with my eyes.",
+"lead": "Fill in the missing word.",
+"item": "I can dash with my eyes.",
+"options": [
+"see",
+"sea",
+"sae"
+],
+"answer": "see",
+"sec": "U"
+},
+{
+"q": "tr _ _",
+"lead": "Fill in the missing letters.",
+"item": "tr, dash. It grows leaves.",
+"options": [
+"ee",
+"ai",
+"oa"
+],
+"answer": "ee",
+"sec": "U",
+"pic": "🌳"
+},
+{
+"q": "The ___ is wet and blue.",
+"lead": "Fill in the missing word.",
+"item": "The dash is wet and blue.",
+"options": [
+"sea",
+"see",
+"sey"
+],
+"answer": "sea",
+"sec": "U"
+}
+],
+"bossy_r": [
+{
+"q": "c _ _",
+"lead": "Fill in the missing letters.",
+"item": "c, dash. You drive it.",
+"options": [
+"ar",
+"or",
+"er"
+],
+"answer": "ar",
+"sec": "U",
+"pic": "🚗"
+},
+{
+"q": "f _ _ k",
+"lead": "Fill in the missing letters.",
+"item": "f, dash, k. You eat with it.",
+"options": [
+"or",
+"ar",
+"ir"
+],
+"answer": "or",
+"sec": "U",
+"pic": "🍴"
+},
+{
+"q": "The ___ is a bright star in the sky.",
+"lead": "Fill in the missing word.",
+"item": "The dash is a bright star in the sky.",
+"options": [
+"star",
+"stor",
+"stur"
+],
+"answer": "star",
+"sec": "U"
+},
+{
+"q": "b _ _ d",
+"lead": "Fill in the missing letters.",
+"item": "b, dash, d. It can fly.",
+"options": [
+"ir",
+"ar",
+"or"
+],
+"answer": "ir",
+"sec": "U",
+"pic": "🐦"
+},
+{
+"q": "f _ _ m",
+"lead": "Fill in the missing letters.",
+"item": "f, dash, m. Cows live on it.",
+"options": [
+"ar",
+"or",
+"er"
+],
+"answer": "ar",
+"sec": "U",
+"pic": "🚜"
+}
+],
+"diphthongs": [
+{
+"q": "c _ _ n",
+"lead": "Fill in the missing letters.",
+"item": "c, dash, n. It is money.",
+"options": [
+"oi",
+"ou",
+"ow"
+],
+"answer": "oi",
+"sec": "U",
+"pic": "🪙"
+},
+{
+"q": "cl _ _ d",
+"lead": "Fill in the missing letters.",
+"item": "cl, dash, d. It is in the sky.",
+"options": [
+"ou",
+"oi",
+"oy"
+],
+"answer": "ou",
+"sec": "U",
+"pic": "☁️"
+},
+{
+"q": "The ___ plays with a toy.",
+"lead": "Fill in the missing word.",
+"item": "The dash plays with a toy.",
+"options": [
+"boy",
+"boi",
+"bou"
+],
+"answer": "boy",
+"sec": "U"
+},
+{
+"q": "br _ _ n",
+"lead": "Fill in the missing letters.",
+"item": "br, dash, n. The colour of mud.",
+"options": [
+"ow",
+"oi",
+"oy"
+],
+"answer": "ow",
+"sec": "U"
+},
+{
+"q": "t _ _ n",
+"lead": "Fill in the missing letters.",
+"item": "t, dash, n. A small city.",
+"options": [
+"ow",
+"oy",
+"oi"
+],
+"answer": "ow",
+"sec": "U",
+"pic": "🏘️"
+}
+],
+"silent_letters": [
+{
+"q": "_ _ ife",
+"lead": "Fill in the missing letters.",
+"item": "dash, ife. You cut with it.",
+"options": [
+"kn",
+"n",
+"k"
+],
+"answer": "kn",
+"sec": "U"
+},
+{
+"q": "Which word is spelled right?",
+"options": [
+"write",
+"rite",
+"wrait"
+],
+"answer": "write",
+"sec": "U",
+"audio": "Which word is spelled right?"
+},
+{
+"q": "_ _ ee",
+"lead": "Fill in the missing letters.",
+"item": "dash, ee. The middle of your leg.",
+"options": [
+"kn",
+"gn",
+"wr"
+],
+"answer": "kn",
+"sec": "U",
+"pic": "🦵"
+},
+{
+"q": "Which word is spelled right?",
+"options": [
+"lamb",
+"lam",
+"lamm"
+],
+"answer": "lamb",
+"sec": "U",
+"audio": "Which word is spelled right?"
+},
+{
+"q": "_ _ ock",
+"lead": "Fill in the missing letters.",
+"item": "dash, ock. You do it on a door.",
+"options": [
+"kn",
+"gn",
+"wr"
+],
+"answer": "kn",
+"sec": "U",
+"pic": "🚪"
+}
+],
+"oo_sounds": [
+{
+"q": "m _ _ n",
+"lead": "Fill in the missing letters.",
+"item": "m, dash, n. It shines at night.",
+"options": [
+"oo",
+"ou",
+"ai"
+],
+"answer": "oo",
+"sec": "U",
+"pic": "🌙"
+},
+{
+"q": "b _ _ k",
+"lead": "Fill in the missing letters.",
+"item": "b, dash, k. You read it.",
+"options": [
+"oo",
+"ou",
+"oa"
+],
+"answer": "oo",
+"sec": "U",
+"pic": "📖"
+},
+{
+"q": "We swim in the ___.",
+"lead": "Fill in the missing word.",
+"item": "We swim in the dash.",
+"options": [
+"pool",
+"pole",
+"pull"
+],
+"answer": "pool",
+"sec": "U"
+},
+{
+"q": "f _ _ t",
+"lead": "Fill in the missing letters.",
+"item": "f, dash, t. You walk on them.",
+"options": [
+"oo",
+"ou",
+"ui"
+],
+"answer": "oo",
+"sec": "U",
+"pic": "🦶"
+},
+{
+"q": "The cow jumped over the ___.",
+"lead": "Fill in the missing word.",
+"item": "The cow jumped over the dash.",
+"options": [
+"moon",
+"mean",
+"mon"
+],
+"answer": "moon",
+"sec": "U"
+}
+],
+"igh_ight": [
+{
+"q": "l _ _ t",
+"lead": "Fill in the missing letters.",
+"item": "l, dash, t. It brightens a room.",
+"options": [
+"igh",
+"ite",
+"ihg"
+],
+"answer": "igh",
+"sec": "U",
+"pic": "💡"
+},
+{
+"q": "The sun gives ___.",
+"lead": "Fill in the missing word.",
+"item": "The sun gives dash.",
+"options": [
+"light",
+"lite",
+"lyt"
+],
+"answer": "light",
+"sec": "U"
+},
+{
+"q": "n _ _ t",
+"lead": "Fill in the missing letters.",
+"item": "n, dash, t. When it is dark.",
+"options": [
+"igh",
+"ie",
+"ay"
+],
+"answer": "igh",
+"sec": "U",
+"pic": "🌃"
+},
+{
+"q": "The plane takes ___ at night.",
+"lead": "Fill in the missing word.",
+"item": "The plane takes dash at night.",
+"options": [
+"flight",
+"flite",
+"flyt"
+],
+"answer": "flight",
+"sec": "U"
+},
+{
+"q": "br _ _ t",
+"lead": "Fill in the missing letters.",
+"item": "br, dash, t. Shining, like the sun.",
+"options": [
+"igh",
+"ite",
+"iy"
+],
+"answer": "igh",
+"sec": "U"
+}
+],
+"tion_sion": [
+{
+"q": "na _ _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "na, dash. A country.",
+"options": [
+"tion",
+"sion",
+"shun"
+],
+"answer": "tion",
+"sec": "U"
+},
+{
+"q": "ac _ _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "ac, dash. Doing something.",
+"options": [
+"tion",
+"sion",
+"shun"
+],
+"answer": "tion",
+"sec": "U"
+},
+{
+"q": "Which word is spelled right?",
+"options": [
+"vision",
+"vishun",
+"vizion"
+],
+"answer": "vision",
+"sec": "U",
+"audio": "Which word is spelled right?"
+},
+{
+"q": "mo _ _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "mo, dash. Moving.",
+"options": [
+"tion",
+"sion",
+"shon"
+],
+"answer": "tion",
+"sec": "U"
+},
+{
+"q": "We watch ___ at home.",
+"lead": "Fill in the missing word.",
+"item": "We watch dash at home.",
+"options": [
+"television",
+"televishun",
+"televiton"
+],
+"answer": "television",
+"sec": "U"
+}
+],
+"ture_ous": [
+{
+"q": "pic _ _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "pic, dash. You can hang it on a wall.",
+"options": [
+"ture",
+"tuer",
+"chur"
+],
+"answer": "ture",
+"sec": "U",
+"pic": "🖼️"
+},
+{
+"q": "fam _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "fam, dash. Known by many.",
+"options": [
+"ous",
+"us",
+"uss"
+],
+"answer": "ous",
+"sec": "U",
+"pic": "⭐"
+},
+{
+"q": "A walk in the woods is time in ___.",
+"lead": "Fill in the missing word.",
+"item": "A walk in the woods is time in dash.",
+"options": [
+"nature",
+"nacher",
+"natur"
+],
+"answer": "nature",
+"sec": "U"
+},
+{
+"q": "ner _ _ _ _",
+"lead": "Fill in the missing letters.",
+"item": "ner, dash. Jumpy and scared.",
+"options": [
+"vous",
+"vus",
+"vouss"
+],
+"answer": "vous",
+"sec": "U"
+},
+{
+"q": "The ___ lion is not safe.",
+"lead": "Fill in the missing word.",
+"item": "The dash lion is not safe.",
+"options": [
+"dangerous",
+"dangerus",
+"dangeros"
+],
+"answer": "dangerous",
+"sec": "U"
+}
+],
+"homophones": [
+{
+"q": "Which pair sounds the same?",
+"options": [
+"hear / here",
+"hear / her",
+"here / hair",
+"her / here"
+],
+"answer": "hear / here",
+"sec": "P",
+"audio": "Which pair sounds the same?"
+},
+{
+"q": "Which pair sounds the same?",
+"options": [
+"to / two",
+"to / too / tow",
+"two / tone",
+"too / toe"
+],
+"answer": "to / two",
+"sec": "P",
+"audio": "Which pair sounds the same?"
+},
+{
+"q": "Find the odd one out.",
+"options": [
+"their",
+"there",
+"they're",
+"three"
+],
+"answer": "three",
+"sec": "P",
+"audio": "Find the odd one out."
+},
+{
+"q": "Which pair sounds the same?",
+"options": [
+"new / knew",
+"new / now",
+"know / how",
+"knew / known"
+],
+"answer": "new / knew",
+"sec": "P",
+"audio": "Which pair sounds the same?"
+},
+{
+"q": "Which word is NOT a homophone of 'right'?",
+"options": [
+"write",
+"rite",
+"wright",
+"ride"
+],
+"answer": "ride",
+"sec": "P",
+"audio": "Which word is not a homophone of 'right'?"
+}
+],
+"magic_e": [
+{
+"q": "Which word sounds like BONE?",
+"pic": "🦴",
+"options": [
+"bon",
+"bone",
+"bun"
+],
+"answer": "bone",
+"sec": "U",
+"audio": "Which word sounds like bone?"
+},
+{
+"q": "Tap the word where the vowel says its name.",
+"options": [
+"cake",
+"cap",
+"bit",
+"hop"
+],
+"answer": "cake",
+"sec": "U",
+"audio": "Tap the word where the vowel says its name."
+}
+],
+"sight_words_foundation": [
+{
+"q": "Which word starts with the same sound as THE?",
+"options": [
+"this",
+"thumb",
+"think",
+"shop"
+],
+"answer": "this",
+"sec": "P",
+"audio": "Which word starts with the same sound as the?"
+},
+{
+"q": "Which word rhymes with GO?",
+"options": [
+"no",
+"now",
+"got",
+"gum"
+],
+"answer": "no",
+"sec": "P",
+"audio": "Which word rhymes with go?"
+},
+{
+"q": "Find the odd one out.",
+"options": [
+"me",
+"we",
+"he",
+"men"
+],
+"answer": "men",
+"sec": "P",
+"audio": "Find the odd one out."
+},
+{
+"q": "Which two letters start the word WHAT?",
+"options": [
+"wh",
+"w",
+"wr",
+"th"
+],
+"answer": "wh",
+"sec": "P",
+"audio": "Which two letters start the word what?"
+},
+{
+"q": "Which word rhymes with ME?",
+"options": [
+"we",
+"men",
+"met",
+"more"
+],
+"answer": "we",
+"sec": "P",
+"audio": "Which word rhymes with me?"
+}
+],
+"sight_words_building": [
+{
+"q": "Which word rhymes with SHOULD?",
+"options": [
+"could",
+"cloud",
+"shout",
+"shed"
+],
+"answer": "could",
+"sec": "P",
+"audio": "Which word rhymes with should?"
+},
+{
+"q": "Find the odd one out.",
+"options": [
+"could",
+"would",
+"should",
+"shoulder"
+],
+"answer": "shoulder",
+"sec": "P",
+"audio": "Find the odd one out."
+},
+{
+"q": "Which word ends the same as 'because'?",
+"options": [
+"pause",
+"pass",
+"bus",
+"case"
+],
+"answer": "pause",
+"sec": "P",
+"audio": "Which word ends the same as 'because'?"
+},
+{
+"q": "Which word begins with the same sound as 'people'?",
+"options": [
+"pig",
+"big",
+"tip",
+"dog"
+],
+"answer": "pig",
+"sec": "P",
+"audio": "Which word begins with the same sound as 'people'?"
+},
+{
+"q": "Find the odd one out.",
+"options": [
+"say",
+"stay",
+"they",
+"said"
+],
+"answer": "said",
+"sec": "P",
+"audio": "Find the odd one out."
+}
+],
+"sight_words_expanding": [
+{
+"q": "Which word has the 'ough' sound like in 'though'?",
+"options": [
+"although",
+"enough",
+"cough",
+"through"
+],
+"answer": "although",
+"sec": "P",
+"audio": "Which word has the 'ough' sound like in 'though'?"
+},
+{
+"q": "Which word starts with the same sound as 'whose'?",
+"options": [
+"who",
+"what",
+"whip",
+"wheel"
+],
+"answer": "who",
+"sec": "P",
+"audio": "Which word starts with the same sound as 'whose'?"
+},
+{
+"q": "Which words rhyme?",
+"options": [
+"enough / rough",
+"enough / though",
+"through / rough",
+"though / cough"
+],
+"answer": "enough / rough",
+"sec": "P",
+"audio": "Which words rhyme?"
+},
+{
+"q": "Which word has the same ending as 'beautiful'?",
+"options": [
+"helpful",
+"full",
+"fuel",
+"feeling"
+],
+"answer": "helpful",
+"sec": "P",
+"audio": "Which word has the same ending as 'beautiful'?"
+},
+{
+"q": "Which word has the same ending as 'famous'?",
+"options": [
+"nervous",
+"focus",
+"bonus",
+"fuss"
+],
+"answer": "nervous",
+"sec": "P",
+"audio": "Which word has the same ending as 'famous'?"
+}
+],
+"sight_words_mastery": [
+{
+"q": "Which word ends like 'experience'?",
+"options": [
+"audience",
+"silence",
+"exercise",
+"expert"
+],
+"answer": "audience",
+"sec": "P",
+"audio": "Which word ends like 'experience'?"
+},
+{
+"q": "Which word has a silent letter?",
+"options": [
+"knowledge",
+"camel",
+"tennis",
+"basket"
+],
+"answer": "knowledge",
+"sec": "P",
+"audio": "Which word has a silent letter?"
+},
+{
+"q": "Which word has the same -tion ending as 'question'?",
+"options": [
+"suggestion",
+"mission",
+"musician",
+"vision"
+],
+"answer": "suggestion",
+"sec": "P",
+"audio": "Which word has the same -tion ending as 'question'?"
+},
+{
+"q": "Which word has the same ending as 'necessary'?",
+"options": [
+"library",
+"very",
+"carry",
+"hungry"
+],
+"answer": "library",
+"sec": "P",
+"audio": "Which word has the same ending as 'necessary'?"
+},
+{
+"q": "Find the odd one out.",
+"options": [
+"believe",
+"receive",
+"achieve",
+"relieve"
+],
+"answer": "receive",
+"sec": "P",
+"audio": "Find the odd one out."
+}
+]
+};
+(function mergeEvalExtra() {
+  LEVELS.forEach(lv => lv.lessons.forEach(ls => {
+    const add = EVAL_EXTRA[ls.id]; if (!add) return;
+    ls.quizzes = ls.quizzes || [];
+    add.forEach(q => { if (!ls.quizzes.some(x => x.q === q.q && x.answer === q.answer)) ls.quizzes.push(q); });
+  }));
+})();
 (function annotateQuestions() {
   LEVELS.forEach(lv => lv.lessons.forEach(ls => {
     ls.quizzes = ls.quizzes || [];
@@ -7072,7 +8302,8 @@ function renderPractice(body) {
 
 /* ── QUIZ ── */
 /* ── speak with optional two-part audio (instruction + pause + target word) ─ */
-function speakQuizAudio(audioText, onDone) {
+function speakQuizAudio(audioText, onDone, opts) {
+  audioText = evalDash(audioText);
   if (!synth) return;
 
   // Pattern 1: "Find the word you hear. target" →
@@ -7115,11 +8346,10 @@ function speakQuizAudio(audioText, onDone) {
 
   if (wordHearMatch) {
     const word = wordHearMatch[1];
-    cancelThenSpeak([
-      { text: 'Find the word you hear.', rate: 0.85, pauseAfter: 500 },
+    cancelThenSpeak((opts && opts.short ? [] : [{ text: 'Find the word you hear.', rate: 0.85, pauseAfter: 500 }]).concat([
       { text: word, rate: 0.68, pauseAfter: 550 },
       { text: word, rate: 0.68, pauseAfter: 0 }
-    ], onDone);
+    ]), onDone);
     return;
   }
 
@@ -8841,7 +10071,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 130;
+const APP_VERSION = 131;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -9541,9 +10771,41 @@ function evRenderLessons(sec) {
   if (!any) { const n = document.createElement('div'); n.style.cssText = 'text-align:center;opacity:.7;margin:24px 8px'; n.textContent = 'Finish a lesson to unlock its check here.'; body.appendChild(n); }
 }
 
+/* Read-once grouping: questions of the same type sit together and the instruction is spoken only for the first one. */
+function evalDash(a) {
+  return (a || '').replace(/^Fill in the blank:\s*/i, 'Fill in the missing word. ').replace(/\bblank\b/gi, 'dash').replace(/_{2,}/g, 'dash');
+}
+function evalParts(q) {
+  if (q._parts) return q._parts;
+  let r;
+  if (q.lead && q.item) r = { key: q.lead, full: q.lead + ' ' + q.item, short: q.item };
+  else {
+    const a = evalDash(q.audio || q.q || ''); let m;
+    if ((m = a.match(/^Find the word you hear\.\s*(.+)$/i))) r = { key: 'hear', full: a, short: m[1], hear: true };
+    else if ((m = a.match(/^Fill in the missing word\.\s*(.+)$/i))) r = { key: 'Fill in the missing word.', full: a, short: m[1] };
+    else if ((m = a.match(/^(.+?) — (which word .+|select all .+|find all .+)$/i))) r = { key: m[2].toLowerCase(), full: a, short: m[1] + '.' };
+    else if ((m = a.match(/^Which word (rhymes with|does not rhyme with|ends the same way as|starts the same way as|begins the same way as) (.+)\?$/i))) {
+      const w = { 'rhymes with': 'Rhymes with', 'does not rhyme with': 'Does not rhyme with', 'ends the same way as': 'Ends like', 'starts the same way as': 'Starts like', 'begins the same way as': 'Begins like' }[m[1].toLowerCase()];
+      r = { key: m[1].toLowerCase(), full: a, short: w + ' ' + m[2] + '.' };
+    } else r = { key: a, full: a, short: null };
+  }
+  return (q._parts = r);
+}
+function evalGroup(list) {
+  const order = [], by = {};
+  list.forEach(q => { const k = evalParts(q).key; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(q); });
+  return order.reduce((o, k) => o.concat(by[k]), []);
+}
+function evalSay(q, prevQ, done) {
+  const P = evalParts(q), same = prevQ && P.short && evalParts(prevQ).key === P.key;
+  speakQuizAudio(same ? (P.hear ? 'Find the word you hear. ' + P.short : P.short) : P.full, done, same ? { short: true } : null);
+}
+function evalGapHtml(t) {
+  return t.split(' ').map(w => /^_+$/.test(w) ? '<span class="qgap' + (w.length > 1 ? ' wide' : '') + '"></span>' : w.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join(' ');
+}
 function evalStart(lessonId, sec) {
   const les = findLessonById(lessonId);
-  EV = { les, sec, qs: evalQs(les, sec), idx: 0, first: {}, final: {}, phase: 'first', retryQs: [] };
+  EV = { les, sec, qs: evalGroup(evalQs(les, sec)), idx: 0, first: {}, final: {}, phase: 'first', retryQs: [] };
   document.getElementById('eval-back-btn').onclick = evalExit;
   showScreen('eval-screen');
   evalNext();
@@ -9606,9 +10868,11 @@ function evalRenderQ(q, idx, total) {
   const wrap = document.createElement('div'); wrap.className = 'quiz-wrap';
   const lab = document.createElement('div'); lab.className = 'quiz-q-label'; lab.textContent = (EV.phase === 'first' ? 'Question ' : 'Try again ') + (idx + 1) + ' of ' + total; wrap.appendChild(lab);
   if (isMulti) { const b = document.createElement('div'); b.className = 'quiz-multi-badge'; b.textContent = '☑ Select ALL correct answers'; wrap.appendChild(b); }
-  const qt = document.createElement('div'); qt.className = 'quiz-question'; qt.textContent = q.q.replace(/\s*🔊\s*$/, ''); wrap.appendChild(qt);
+  if (q.pic) { const pc = document.createElement('div'); pc.className = 'quiz-pic'; pc.textContent = q.pic; wrap.appendChild(pc); }
+  if (q.lead) { const ld = document.createElement('div'); ld.className = 'quiz-lead'; ld.textContent = q.lead.replace(/\.$/, ''); wrap.appendChild(ld); }
+  const qt = document.createElement('div'); qt.className = 'quiz-question'; qt.innerHTML = evalGapHtml(q.q.replace(/\s*🔊\s*$/, '')); wrap.appendChild(qt);
   const ab = document.createElement('button'); ab.className = 'quiz-audio-btn'; ab.innerHTML = '🔊 Hear the question';
-  ab.addEventListener('click', () => { ab.classList.add('playing'); speakQuizAudio(q.audio, () => ab.classList.remove('playing')); }); wrap.appendChild(ab);
+  ab.addEventListener('click', () => { ab.classList.add('playing'); speakQuizAudio(evalParts(q).full, () => ab.classList.remove('playing')); }); wrap.appendChild(ab);
   const opts = document.createElement('div'); opts.className = 'quiz-options';
   const fb = document.createElement('div'); fb.className = 'quiz-feedback';
   const vis = q.options.filter(o => o !== '—'), letters = ['A', 'B', 'C', 'D']; let answered = false;
@@ -9646,7 +10910,7 @@ function evalRenderQ(q, idx, total) {
     wrap.appendChild(opts);
   }
   wrap.appendChild(fb); body.appendChild(wrap);
-  setTimeout(() => { if (EV && evalList()[EV.idx] === q) { ab.classList.add('playing'); speakQuizAudio(q.audio, () => ab.classList.remove('playing')); } }, 500);
+  setTimeout(() => { if (EV && evalList()[EV.idx] === q) { ab.classList.add('playing'); evalSay(q, idx > 0 ? evalList()[idx - 1] : null, () => ab.classList.remove('playing')); } }, 500);
 }
 
 function wgOpen(src, title) {
