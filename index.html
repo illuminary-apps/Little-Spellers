@@ -5169,6 +5169,7 @@ const EVAL_EXTRA = {
 },
 {
 "q": "br _ _ n",
+"pic": "🟤",
 "lead": "Fill in the missing letters.",
 "item": "br, dash, n. The colour of mud.",
 "options": [
@@ -5196,6 +5197,7 @@ const EVAL_EXTRA = {
 "silent_letters": [
 {
 "q": "_ _ ife",
+"pic": "🔪",
 "lead": "Fill in the missing letters.",
 "item": "dash, ife. You cut with it.",
 "options": [
@@ -5373,6 +5375,7 @@ const EVAL_EXTRA = {
 },
 {
 "q": "br _ _ t",
+"pic": "🌟",
 "lead": "Fill in the missing letters.",
 "item": "br, dash, t. Shining, like the sun.",
 "options": [
@@ -10208,7 +10211,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 135;
+const APP_VERSION = 136;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -10994,7 +10997,7 @@ function evalFinish() {
     <div class="complete-title">${EVAL_SECS[EV.sec].name}</div>
     <div class="complete-subtitle">${msg}</div>
     <div class="score-row"><div class="score-chip"><span class="score-num">${c1}/${n}</span><span class="score-lbl">Right first time</span></div>${cf !== c1 ? `<div class="score-chip"><span class="score-num">${cf}/${n}</span><span class="score-lbl">After trying again</span></div>` : ''}</div>`;
-  const back = document.createElement('button'); back.className = 'complete-next-btn'; back.innerHTML = '<span class="cnb-label">Done</span><span class="cnb-name">Back to lessons</span>';
+  const back = document.createElement('button'); back.className = 'complete-next-btn'; back.innerHTML = '<span class="cnb-label">Done</span><span class="cnb-name">Back</span>';
   back.onclick = evalExit; w.appendChild(back); body.appendChild(w);
   try { confetti(); speak(msg); } catch (e) {}
 }
