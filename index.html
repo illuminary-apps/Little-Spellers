@@ -4738,6 +4738,18 @@ const EVAL_EXTRA = {
 "pic": "🧹"
 },
 {
+"q": "The pot on the stove is ___.",
+"lead": "Fill in the missing word.",
+"item": "The pot on the stove is dash.",
+"options": [
+"hot",
+"hat",
+"hut"
+],
+"answer": "hot",
+"sec": "U"
+},
+{
 "q": "The frog sat on a ___.",
 "lead": "Fill in the missing word.",
 "item": "The frog sat on a dash.",
@@ -4878,6 +4890,18 @@ const EVAL_EXTRA = {
 "answer": "cl",
 "sec": "U",
 "pic": "👏"
+},
+{
+"q": "The red signal tells the car to ___.",
+"lead": "Fill in the missing word.",
+"item": "The red signal tells the car to dash.",
+"options": [
+"stop",
+"step",
+"stap"
+],
+"answer": "stop",
+"sec": "U"
 },
 {
 "q": "_ _ ip",
@@ -5547,6 +5571,31 @@ const EVAL_EXTRA = {
 ],
 "magic_e": [
 {
+"q": "Which word is the animal that slithers?",
+"pic": "🐍",
+"options": [
+"snake",
+"snack",
+"snak"
+],
+"answer": "snake",
+"sec": "U",
+"audio": "Which word is the animal that slithers?"
+},
+{
+"q": "The bee lives in a ___.",
+"pic": "🐝",
+"lead": "Fill in the missing word.",
+"item": "The bee lives in a dash.",
+"options": [
+"hive",
+"hide",
+"hiv"
+],
+"answer": "hive",
+"sec": "U"
+},
+{
 "q": "Which word sounds like BONE?",
 "pic": "🦴",
 "options": [
@@ -5569,6 +5618,18 @@ const EVAL_EXTRA = {
 "answer": "cake",
 "sec": "U",
 "audio": "Tap the word where the vowel says its name."
+},
+{
+"q": "Which word has an e but NO magic e?",
+"options": [
+"cube",
+"pet",
+"tube",
+"rope"
+],
+"answer": "pet",
+"sec": "U",
+"audio": "Which word has an e but no magic e?"
 }
 ],
 "sight_words_foundation": [
@@ -10071,7 +10132,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 131;
+const APP_VERSION = 132;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
