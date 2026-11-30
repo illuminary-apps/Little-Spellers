@@ -5901,8 +5901,23 @@ function findLessonById(id) { let f = null; LEVELS.forEach(lv => lv.lessons.forE
 /* one record per assessment attempt:
    { t: ms, d: 'YYYY-MM-DD', l: lessonId, s: 'L'|'P'|'U', n: questions, c1: right first time,
      cf: right after the retry round, m: [ids missed first time] } */
+function evalWorldOf(lessonId) { const lv = LEVELS.find(l => l.lessons.some(x => x.id === lessonId)); return lv ? lv.id : null; }
+function evalStatsAdd(st, lessonId, sec, n, c1) {
+  const w = evalWorldOf(lessonId); if (!w) return;
+  const b = st.byWorld[w] = st.byWorld[w] || { L: 0, P: 0, U: 0, perfect: 0, lessons: {} };
+  b[sec] = (b[sec] || 0) + 1; if (n && c1 === n) b.perfect++;
+  const ls = b.lessons[lessonId] = b.lessons[lessonId] || {}; ls[sec] = (ls[sec] || 0) + 1;
+}
+/* Counts of finished sets, kept for good (the attempt log is capped). Built once from the old log. */
+function evalStatsFor(p) {
+  if (p.evalStats) return p.evalStats;
+  const st = { byWorld: {} };
+  (p.evalLog || []).forEach(a => evalStatsAdd(st, a.l, a.s, a.n, a.c1));
+  return st;
+}
 function evalLogAttempt(lessonId, sec, n, c1, cf, missedIds) {
   const p = getProgress();
+  p.evalStats = evalStatsFor(p); evalStatsAdd(p.evalStats, lessonId, sec, n, c1);
   p.evalLog = p.evalLog || [];
   p.evalLog.push({ t: Date.now(), d: todayStr(), l: lessonId, s: sec, n, c1, cf, m: missedIds });
   if (p.evalLog.length > 600) p.evalLog = p.evalLog.slice(-600);
@@ -8603,11 +8618,6 @@ let ppCurrentLevel = null;
 let ppRoundWords = [];
 let ppLives = 0, ppMaxLives = 0, ppEnded = false, ppGameToken = 0, ppSpare = 0;
 const PP_SPARE_CAP = 3;
-function ppSpareFor(worldId) {
-  const bw = (getProgress().planetPatrol || {}).byWorld || {};
-  const w = bw[worldId] || { heart: 0, spent: 0 };
-  return Math.max(0, Math.min(PP_SPARE_CAP, Math.floor((w.heart || 0) / 3) - (w.spent || 0)));
-}
 const PP_EASY_WORLDS = ['foundation', 'building']; // 5 hearts; later worlds get 3
 let ppMissedWorking = [];
 
@@ -8771,7 +8781,7 @@ function ppRunIntro(myGame, done) {
     <div class="pp-intro-title">Level ${ppLvlIdx + 1} · How to play</div>
     <div class="pp-intro-row" data-i="0"><span class="pp-intro-ico">👆</span><span>Tap the planets with the words you hear<br><b>⭐ Collect points!</b></span></div>
     <div class="pp-intro-row" data-i="1"><span class="pp-intro-ico">🪐</span><span>Watch out for the sneaky planets!</span></div>
-    <div class="pp-intro-row" data-i="2"><span class="pp-intro-ico">🩷</span><span>A wrong tap costs a life<br><b>${hearts}${'<span class="pp-spare-mini">🩷✨</span>'.repeat(ppSpare)}</b></span></div>`;
+    <div class="pp-intro-row" data-i="2"><span class="pp-intro-ico">🩷</span><span>A wrong tap costs a life<br><b>${hearts}${'<span class="pp-spare-mini">💛</span>'.repeat(ppSpare)}</b></span></div>`;
   playArea.appendChild(card);
   card.addEventListener('click', () => { try { synth.cancel(); } catch (e) { } finish(); });
   const rows = card.querySelectorAll('.pp-intro-row');
@@ -9069,7 +9079,6 @@ function ppShowResults() {
     const bw2 = p.planetPatrol.byWorld[ppCurrentLevel.id] = p.planetPatrol.byWorld[ppCurrentLevel.id] || { caught: 0, perfect: 0, heart: 0 };
     if (ppCaught === PP_TARGET_COUNT) bw2.perfect++;
     if (ppClean) bw2.heart++;
-    bw2.spent = (bw2.spent || 0) + Math.max(0, ppSpare - Math.max(0, ppLives));
   }
   if (ppCurrentLevel && !p.planetPatrol.worldsPlayed.includes(ppCurrentLevel.id)) {
     p.planetPatrol.worldsPlayed.push(ppCurrentLevel.id);
@@ -9189,6 +9198,7 @@ function achievementStats() {
     ppHeartRounds: pp.heartRounds || 0,
     ppByWorld: pp.byWorld || {},
     spByWorld: (p.spellathon && p.spellathon.byWorld) || {},
+    evByWorld: evalStatsFor(p).byWorld,
     masteredByWorld: (() => {
       const out = {};
       LEVELS.forEach(l => { out[l.id] = 0; });
@@ -9261,6 +9271,34 @@ function sparkHeartsHtml() {
   if (bank > 0) return '<span class="bg-hearts-n">💛 ×' + bank + '</span> spare ' + (bank === 1 ? 'heart' : 'hearts') + ' saved for the games' + (bank < 3 ? ' · ' + (clean % 5) + ' of 5 clean levels to the next' : ' · full!');
   return '💛 No spare hearts yet · ' + (clean % 5) + ' of 5 clean levels to earn one';
 }
+
+/* Evaluate badges: finishing sets of questions. Every 3 sets of one type earns that type's badge in the world; finishing all three types of a lesson earns a Triple Set. */
+function evalBadgeList(s) {
+  const out = [], by = s.evByWorld || {}; let tL = 0, tP = 0, tU = 0, tPerf = 0;
+  const SECS = [['L', '👂', 'Good Listener', 'Listen & Learn'], ['P', '🔍', 'Pattern Spotter', 'Spot the Pattern'], ['U', '🧩', 'Puzzle Solver', 'Use What You Know']];
+  LEVELS.forEach(lv => {
+    const b = by[lv.id] || { L: 0, P: 0, U: 0, perfect: 0, lessons: {} };
+    tL += b.L; tP += b.P; tU += b.U; tPerf += b.perfect;
+    SECS.forEach(sc => {
+      const r = makeRepeat('Evaluate', sc[1], 'ev-' + lv.id + '-' + sc[0], lv.id, sc[2], 3, b[sc[0]] || 0);
+      r.how = 'Finish 3 ' + sc[3] + ' question sets in ' + (BG_WORLD_NAME[lv.id] || 'this world') + '.';
+      r.earned = 'You finished 3 ' + sc[3] + ' question sets in ' + (BG_WORLD_NAME[lv.id] || 'this world') + '!';
+      out.push(r);
+    });
+    let triple = 0;
+    lv.lessons.forEach(les => { const ls = b.lessons[les.id]; if (!ls) return; const need = EVAL_ORDER.filter(k => evalQs(les, k).length); if (need.length && need.every(k => ls[k] >= 1)) triple++; });
+    const t = makeRepeat('Evaluate', '🌈', 'ev-' + lv.id + '-all', lv.id, 'Triple Set', 1, triple);
+    t.how = 'Finish one set of every question type in a lesson in ' + (BG_WORLD_NAME[lv.id] || 'this world') + '.';
+    t.earned = 'You finished every type of question set in a lesson!';
+    out.push(t);
+  });
+  const types = (tL >= 1) + (tP >= 1) + (tU >= 1), sets = tL + tP + tU;
+  out.push({ category: 'Evaluate', icon: '🧭', id: 'ev-explorer', name: 'Question Explorer', unlocked: types >= 3, current: types, target: 3, how: 'Finish one question set of each type: Listen & Learn, Spot the Pattern and Use What You Know.', earned: 'You tried all three types of questions!' });
+  out.push({ category: 'Evaluate', icon: '⭐', id: 'ev-perfect1', name: 'Perfect Set', unlocked: tPerf >= 1, current: Math.min(tPerf, 1), target: 1, how: 'Get every question right the first time in a set.', earned: 'You got every question right in a set!' });
+  out.push({ category: 'Evaluate', icon: '🌟', id: 'ev-perfect10', name: '10 Perfect Sets', unlocked: tPerf >= 10, current: Math.min(tPerf, 10), target: 10, how: 'Get 10 sets perfect, right the first time.', earned: 'You got 10 perfect question sets!' });
+  out.push({ category: 'Evaluate', icon: '📚', id: 'ev-sets25', name: '25 Sets Finished', unlocked: sets >= 25, current: Math.min(sets, 25), target: 25, how: 'Finish 25 question sets.', earned: 'You finished 25 question sets!' });
+  return out;
+}
 function buildAchievementsList() {
   const s = achievementStats();
   const list = [];
@@ -9299,7 +9337,7 @@ function buildAchievementsList() {
   list.push({ category: 'Games', icon: '🛸', name: 'Perfect Patrol', unlocked: s.ppPerfectRounds >= 1, current: Math.min(s.ppPerfectRounds,1), target: 1 });
   list.push({ category: 'Games', icon: '🌌', name: 'Galaxy Explorer', unlocked: s.ppWorldsPlayed >= 4, current: Math.min(s.ppWorldsPlayed,4), target: 4 });
   list.push({ category: 'Games', icon: '🪐', name: '100 Planets Caught', unlocked: s.ppTotalCaught >= 100, current: Math.min(s.ppTotalCaught,100), target: 100 });
-  list.push({ category: 'Games', icon: '🎖️', name: '5 Perfect Dictation Rounds', unlocked: s.perfectDictationRounds >= 5, current: Math.min(s.perfectDictationRounds,5), target: 5 });
+  list.push({ category: 'Evaluate', icon: '🎖️', name: '5 Perfect Dictation Rounds', unlocked: s.perfectDictationRounds >= 5, current: Math.min(s.perfectDictationRounds,5), target: 5 });
 
   // Per-world Planet Patrol badges — earned again and again
   LEVELS.forEach(lv => {
@@ -9307,19 +9345,19 @@ function buildAchievementsList() {
     list.push(makeRepeat('Games', '🔭', 'pp-' + lv.id + '-catch', lv.id, 'Planet Catcher', 30, bw.caught));
     list.push(makeRepeat('Games', '👂', 'pp-' + lv.id + '-ears', lv.id, 'Sharp Ears', 3, bw.perfect));
     const hk = makeRepeat('Games', '💖', 'pp-' + lv.id + '-heart', lv.id, 'Heart Keeper', 3, bw.heart);
-    hk.spare = Math.max(0, Math.min(PP_SPARE_CAP, hk.count - (bw.spent || 0)));
     list.push(hk);
   });
   // Per-world Spell-a-thon badges
   LEVELS.forEach(lv => {
     const sw = (s.spByWorld || {})[lv.id] || { perfect: 0, comeback: 0 };
-    list.push(makeRepeat('Games', '💎', 'sp-' + lv.id + '-collect', lv.id, 'Word Collector', 10, (s.masteredByWorld || {})[lv.id] || 0));
-    list.push(makeRepeat('Games', '🎯', 'sp-' + lv.id + '-perfect', lv.id, 'Perfect Speller', 3, sw.perfect));
-    list.push(makeRepeat('Games', '🦸', 'sp-' + lv.id + '-comeback', lv.id, 'Comeback Kid', 5, sw.comeback));
+    list.push(makeRepeat('Evaluate', '💎', 'sp-' + lv.id + '-collect', lv.id, 'Word Collector', 10, (s.masteredByWorld || {})[lv.id] || 0));
+    list.push(makeRepeat('Evaluate', '🎯', 'sp-' + lv.id + '-perfect', lv.id, 'Perfect Speller', 3, sw.perfect));
+    list.push(makeRepeat('Evaluate', '🦸', 'sp-' + lv.id + '-comeback', lv.id, 'Comeback Kid', 5, sw.comeback));
     const isChamp = (s.chLevelWorlds || []).includes(lv.id);
-    list.push({ category: 'Games', world: lv.id, id: 'wc-' + lv.id, icon: '👑', name: (WORLD_EMOJI[lv.id] || '') + ' World Champion', short: 'World Champion', unlocked: isChamp, current: isChamp ? 1 : 0, target: 1 });
+    list.push({ category: 'Evaluate', world: lv.id, id: 'wc-' + lv.id, icon: '👑', name: (WORLD_EMOJI[lv.id] || '') + ' World Champion', short: 'World Champion', unlocked: isChamp, current: isChamp ? 1 : 0, target: 1 });
   });
 
+  evalBadgeList(s).forEach(g => list.push(g));
   gameBadgeList().forEach(g => list.push(g));
   return list;
 }
@@ -9332,6 +9370,7 @@ const ACH_CATEGORY_COLOURS = {
   Exploration:  { colour: 'var(--teal)', glow: 'rgba(6,214,160,0.5)' },
   Mastery:      { colour: 'var(--lavender)', glow: 'rgba(199,125,255,0.55)' },
   Games:        { colour: '#ff6ec7', glow: 'rgba(255,110,199,0.55)' },
+  Evaluate:     { colour: '#4dd0e1', glow: 'rgba(77,208,225,0.55)' },
 };
 
 /* ── sticker-unlock popup: fires right when something is earned, then
@@ -9340,6 +9379,7 @@ function checkForNewAchievements() {
   const p = getProgress();
   const seen = new Set(p.seenAchievements || []);
   const list = buildAchievementsList();
+  if (!p.evalBadgesSeeded) { const p1 = getProgress(); p1.evalBadgesSeeded = true; p1.seenAchievements = achievementKeys(list.filter(a => a.id && /^ev-/.test(a.id))).concat(p1.seenAchievements || []); saveProgress(p1); (p.seenAchievements || (p.seenAchievements = [])); achievementKeys(list.filter(a => a.id && /^ev-/.test(a.id))).forEach(k => seen.add(k)); }
   if (!p.gameBadgesSeeded) { list.forEach(a => { if (a.id && /^gm-/.test(a.id) && a.unlocked) seen.add(a.name); }); const p0 = getProgress(); p0.gameBadgesSeeded = true; p0.seenAchievements = Array.from(seen).concat(p0.seenAchievements || []); saveProgress(p0); }
   const newlyUnlocked = [];
   list.forEach(a => {
@@ -10167,7 +10207,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 133;
+const APP_VERSION = 134;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -10944,6 +10984,7 @@ function evalFinish() {
   const n = EV.qs.length, c1 = EV.qs.filter(q => EV.first[q.id]).length, cf = EV.qs.filter(q => EV.final[q.id]).length;
   evalLogAttempt(EV.les.id, EV.sec, n, c1, cf, EV.qs.filter(q => !EV.first[q.id]).map(q => q.id));
   document.getElementById('eval-bar').style.width = '100%';
+  setTimeout(checkForNewAchievements, 1200);
   const body = document.getElementById('eval-body'); body.innerHTML = '';
   const stars = c1 === n ? 3 : c1 >= n * 0.6 ? 2 : 1;
   const w = document.createElement('div'); w.className = 'complete-wrap';
@@ -12250,7 +12291,6 @@ function badgeHowTo(a){
 }
 function badgeReward(a){
   if(a.id&&/^sp-/.test(a.id))return 'Each one you earn gives you 3 hints 💡';
-  if(a.id&&/-heart$/.test(a.id))return 'Each one you earn gives you a spare heart 🩷 for next time';
   return '';
 }
 var _bgSheetTimer=null;
@@ -12300,6 +12340,13 @@ function buildBadgesScreen(){
     pill2.innerHTML='<span class="bg-pill" style="--c:#ff6ec7">🌟 Explorer Badges</span>';sec.appendChild(pill2);
     var g2=document.createElement('div');g2.className='bg-grid';sec.appendChild(g2);
     ex.forEach(function(a){mk(g2,{icon:a.icon,name:a.name,unlocked:a.unlocked,current:a.current,target:a.target,colour:'#ff6ec7',how:badgeHowTo(a),reward:''});});
+  }
+  var ev=all.filter(function(a){return a.category==='Evaluate'&&!a.world;});
+  if(ev.length){
+    var pill3=document.createElement('div');pill3.style.textAlign='center';
+    pill3.innerHTML='<span class="bg-pill" style="--c:#4dd0e1">🧠 Question Badges</span>';sec.appendChild(pill3);
+    var g3=document.createElement('div');g3.className='bg-grid';sec.appendChild(g3);
+    ev.forEach(function(a){mk(g3,{icon:a.icon,name:a.name,unlocked:a.unlocked,current:a.current,target:a.target,colour:'#4dd0e1',how:badgeHowTo(a),reward:''});});
   }
   document.getElementById('bg-total').textContent=earned+' of '+total+' badges';
   document.getElementById('bg-hearts').innerHTML=sparkHeartsHtml();
