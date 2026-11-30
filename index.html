@@ -1230,6 +1230,7 @@ html, body {
 .quiz-lead { text-align: center; font-size: 0.95rem; opacity: 0.75; margin-bottom: 4px; }
 .qgap { display: inline-block; width: 1.1em; height: 1em; border-bottom: 3px solid currentColor; margin: 0 0.1em; vertical-align: -0.1em; }
 .qgap.wide { width: 2.4em; }
+@media (max-height:700px) { .quiz-pic { font-size: 2.6rem; margin-bottom: 0; } .quiz-lead { font-size: 0.85rem; margin-bottom: 2px; } }
 .quiz-question {
   font-family: var(--ff-head);
   font-size: 1.3rem;
@@ -10207,7 +10208,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 134;
+const APP_VERSION = 135;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';

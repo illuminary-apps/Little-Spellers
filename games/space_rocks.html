@@ -143,6 +143,7 @@ button:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
 .btnrow{display:flex;gap:10px;justify-content:center;align-items:center;padding-top:2px}
 .btnrow .go{margin:0;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:12px 22px;font-size:1.08rem;background:var(--gold);color:#3a2a00}
 .go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:400px){.btnrow{gap:6px}.btnrow .go{padding:12px 12px;font-size:.98rem;gap:5px;flex:1 1 auto;min-width:0}.btnrow .round{width:42px;height:42px;flex:0 0 42px}.btnrow .go svg{flex:0 0 18px;width:18px;height:18px}}
 .round{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy3);color:var(--white);cursor:pointer;padding:0;position:relative;flex:0 0 auto;display:grid;place-items:center}
 .btnrow .round svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cele .sub{font:800 1.05rem var(--ff-body);color:#d9d2ff;text-align:center;max-width:300px;margin-top:6px}
