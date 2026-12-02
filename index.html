@@ -8311,7 +8311,7 @@ function renderPractice(body) {
   nextBtn.style.opacity = '0.4';
   nextBtn.addEventListener('click', () => {
     // Go to Word Blocks if this lesson has WB data, otherwise straight to quiz
-    const hasWB = WORD_BLOCKS_DATA.some(r => r.lesson === currentLesson.name && r.level === (WB_LEVEL_LABEL[currentLevel.id] || r.level));
+    const hasWB = WORD_BLOCKS_DATA.some(r => wbRowInLesson(r, currentLesson));
     if (hasWB) {
       lessonPhase = 'wordblocks';
       wbLessonIndex   = 0;
@@ -8351,7 +8351,7 @@ function renderPractice(body) {
           if (wordsHeard === total) {
             nextBtn.disabled = false;
             nextBtn.style.opacity = '1';
-            const hasWB = WORD_BLOCKS_DATA.some(r => r.lesson === currentLesson.name && r.level === (WB_LEVEL_LABEL[currentLevel.id] || r.level));
+            const hasWB = WORD_BLOCKS_DATA.some(r => wbRowInLesson(r, currentLesson));
             nextBtn.textContent = hasWB ? "Now let's build words! 🧩" : 'Ready for the quiz! →';
             confetti();
           }
@@ -10211,7 +10211,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 136;
+const APP_VERSION = 137;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -11091,7 +11091,9 @@ function chOpenSpellAThonLevels() {
 
 function chWordsFor(levelId, lessonName) {
   const label = WB_LEVEL_LABEL[levelId];
-  return CHALLENGE_WORDS.filter(w => w.level === label && (lessonName ? w.lesson === lessonName : true));
+  const lv = LEVELS.find(l => l.id === levelId);
+  const les = lessonName && lv ? lv.lessons.find(x => x.name === lessonName) : null;
+  return CHALLENGE_WORDS.filter(w => w.level === label && (lessonName ? (les ? wbLessonIdOf(w) === les.id : w.lesson === lessonName) : true));
 }
 
 function chLessonStatus(levelId, lessonName) {
@@ -11512,7 +11514,7 @@ let wbShowIntro     = true;
 function renderWordBlocksLesson(body) {
   const lessonName = currentLesson.name;
   const wbLevelLabel = WB_LEVEL_LABEL[currentLevel.id];
-  const questions  = WORD_BLOCKS_DATA.filter(r => r.lesson === lessonName && (wbLevelLabel ? r.level === wbLevelLabel : true));
+  const questions  = WORD_BLOCKS_DATA.filter(r => wbRowInLesson(r, currentLesson));
   if (!questions.length) { lessonPhase = 'quiz'; quizIndex = 0; renderPhase(); return; }
 
   if (wbShowIntro) { wbShowIntro = false; wbRenderIntro(body, questions); }
@@ -11890,6 +11892,16 @@ const WORD_BLOCKS_DATA = [{"level": "Foundation", "lesson": "Short A", "family":
 // so lessons that share a display name (e.g. "⭐ Sight Words" across all
 // 4 levels) only pull their own level's blocks.
 const WB_LEVEL_LABEL = { foundation: 'Foundation', building: 'Beginner', expanding: 'Advanced', mastery: 'Mastery' };
+// Word Blocks / Planet Patrol rows belong to a lesson by ID. A row may carry its own
+// lessonId (needed for split or new lessons); older rows fall back to level label + lesson name.
+// chWordId keeps the old level::lesson::word form so saved word mastery is untouched.
+function wbLessonIdOf(r) {
+  if (r.lessonId) return r.lessonId;
+  const lv = LEVELS.find(l => WB_LEVEL_LABEL[l.id] === r.level);
+  const les = lv && lv.lessons.find(x => x.name === r.lesson);
+  return les ? les.id : null;
+}
+function wbRowInLesson(r, lesson) { return wbLessonIdOf(r) === lesson.id; }
 
 /* ════════════════════════════════════════════
    SPELLING CHALLENGE DATA (source of truth: Words_Wordblocks workbook)
