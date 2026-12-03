@@ -3689,7 +3689,7 @@ const LEVELS = [
         families: [
           { label: 'first tricky words', words: ['the', 'to', 'I', 'no', 'go', 'into', 'he', 'she', 'we', 'me'] },
           { label: 'more tricky words', words: ['be', 'was', 'my', 'you', 'they', 'her', 'all', 'are', 'said', 'have'] },
-          { label: 'and more', words: ['like', 'some', 'come', 'what', 'where', 'who', 'which', 'could', 'would', 'should'] },
+          { label: 'and more', words: ['like', 'some', 'come', 'what', 'where', 'who', 'which'] },
         ],
         quizzes: [
           { q: 'Which of the following is a correct word?', audio: 'Which of the following is a correct word?', options: ['teh', 'het', 'the', 'none of the above'], answer: 'the' },
@@ -3704,9 +3704,7 @@ const LEVELS = [
           { q: 'Find ALL correctly spelled words in this list.', audio: 'Find ALL correctly spelled words in this list.', options: ['the', 'to', 'tze', 'I'], answer: 'the, to, I' },
           { q: 'I ___ happy yesterday.', audio: 'I ___ happy yesterday.', options: ['was', 'wus', 'wes', 'woz'], answer: 'was' },
           { q: '___ are going home.', audio: '___ are going home.', options: ['Thy', 'They', 'Thay', 'Thei'], answer: 'They' },
-          { q: 'I ___ like to come.', audio: 'I ___ like to come.', options: ['wuld', 'woud', 'would', 'wood'], answer: 'would' },
           { q: 'Find ALL correctly spelled words in this list.', audio: 'Find ALL correctly spelled words in this list.', options: ['she', 'waz', 'they', 'the'], answer: 'the, she, they' },
-          { q: 'We ___ go to school.', audio: 'We ___ go to school.', options: ['shoold', 'shuld', 'should', 'shoud'], answer: 'should' }
         ]
       },
     ]
@@ -3926,6 +3924,7 @@ const LEVELS = [
           { label: 'tricky middles', words: ['because', 'people', 'water', 'again', 'friend', 'school', 'beautiful', 'pretty', 'sugar', 'once'] },
           { label: 'tricky vowels', words: ['door', 'floor', 'poor', 'prove', 'move', 'whole', 'hour', 'eye', 'busy', 'every'] },
           { label: 'tricky double letters', words: ['class', 'grass', 'pass', 'mess', 'press', 'pull', 'full', 'bull', 'roll', 'ball'] },
+          { label: 'tricky -ould words', words: ['could', 'would', 'should'] },
         ],
         quizzes: [
           { q: 'Find the word you hear.', audio: 'Find the word you hear. because because', options: ['because', 'becaues', 'becaus', 'becuase'], answer: 'because' },
@@ -3942,7 +3941,9 @@ const LEVELS = [
           { q: 'I go to sleep ___ I am tired.', audio: 'I go to sleep ___ I am tired.', options: ['because', 'becaues', 'becuase', 'becaus'], answer: 'because' },
           { q: 'She is always kind to ____ person.', audio: 'She is always kind to ____ person.', options: ['evry', 'evere', 'every', 'eviry'], answer: 'every' },
           { q: 'Find ALL correctly spelled words in this list.', audio: 'Find ALL correctly spelled words in this list.', options: ['people', 'becuase', 'bzcause', 'because'], answer: 'because, people' },
-          { q: 'The wheels ___ on the ground.', audio: 'The wheels ___ on the ground.', options: ['role', 'roll', 'roel', 'rol'], answer: 'roll' }
+          { q: 'The wheels ___ on the ground.', audio: 'The wheels ___ on the ground.', options: ['role', 'roll', 'roel', 'rol'], answer: 'roll' },
+          { q: 'I ___ like to come.', audio: 'I ___ like to come.', options: ['wuld', 'woud', 'would', 'wood'], answer: 'would' },
+          { q: 'We ___ go to school.', audio: 'We ___ go to school.', options: ['shoold', 'shuld', 'should', 'shoud'], answer: 'should' }
         ]
       },
     ],
@@ -4163,10 +4164,10 @@ const LEVELS = [
         storyWords: ['important', 'different', 'history', 'answer', 'decide'],
         example: 'Longer sight words like different and important show up in books all the time!',
         families: [
-          { label: 'Adjectives', words: ['complete', 'different', 'difficult', 'famous', 'important', 'natural', 'ordinary','mysterious','various','necessary'] },
-          { label: 'Nouns', words: ['accident', 'address', 'history', 'interest', 'material','literature','temperature'] },
+          { label: 'Adjectives', words: ['complete', 'different', 'difficult', 'famous', 'important', 'natural'] },
+          { label: 'Nouns', words: ['accident', 'address', 'history', 'interest'] },
           { label: 'Tricky Vowels and Silent Letters', words: ['answer', 'forward', 'heard', 'notice', 'perhaps','straight','weight','neighbour','though','weigh'] },
-          { label: 'Verbs of Action and Thought', words: ['appear', 'arrive', 'consider', 'continue', 'decide', 'describe', 'exercise','imagine','remember','recognise','develop','achieve'] },
+          { label: 'Verbs of Action and Thought', words: ['appear', 'arrive', 'continue', 'decide', 'describe', 'exercise','imagine','remember'] },
         ],
         quizzes: [
           { q: 'Which of the following is the correct spelling?', audio: 'Which of the following is the correct spelling?', options: ['exersize', 'exercise', 'exercize', 'exersise'], answer: 'exercise' },
@@ -4557,6 +4558,7 @@ const LEVELS = [
           { label: 'Adverbs and Adjectives', words: ['actually', 'certain', 'extreme', 'favourite', 'occasionally', 'opposite', 'particular', 'peculiar'] },
           { label: 'Nouns', words: ['bicycle', 'calendar', 'centre', 'experience', 'February', 'grammar', 'height', 'island', 'knowledge', 'library', 'medicine', 'minute','vocabulary','mathematics','curriculum','biscuit'] },
           { label: 'Spelling Quirks and Silent Letters', words: ['believe', 'caught', 'disappear', 'guard'] },
+          { label: 'Longer words moved up from Expanding', words: ['ordinary', 'mysterious', 'various', 'necessary', 'material', 'literature', 'temperature', 'consider', 'recognise', 'develop', 'achieve'] },
         ],
         quizzes: [
           { q: 'Find the word you hear.', audio: 'Find the word you hear. experience expirience', options: ['experiance','experience','experiense','experyence'], answer: 'experience' },
@@ -10211,7 +10213,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 137;
+const APP_VERSION = 138;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -10779,7 +10781,9 @@ let chRoundResults   = [];     // { word, blocks, typed, correct }
 let chSessionCorrect = new Set(); // word ids already correct THIS session (avoid double-increment)
 
 /* ── progress storage (kept inside the existing single ls_progress key) ── */
-function chWordId(level, lesson, word) { return level + '::' + lesson + '::' + word; }
+// Words moved between worlds keep their saved mastery: the new id points back to the old one.
+const MOVED_WORD_ID = {};
+function chWordId(level, lesson, word) { const k = level + '::' + lesson + '::' + word; return MOVED_WORD_ID[k] || k; }
 
 function loadChallengeProgress() {
   const p = getProgress();
@@ -12442,6 +12446,25 @@ ITEMS.forEach(function(it){
   if(!dupe)CHALLENGE_WORDS.push({level:LABEL[it[0]],lesson:it[1],word:it[3],blocks:it[4]});
 });
 window.__wordTotal=n;
+})();</script>
+<script>(function(){
+// Star Words moved between worlds (nothing removed). Rows keep their old key for saved mastery.
+var MOVES=[
+ {to:'sight_words_building',toLevel:'Beginner',fromLevel:'Foundation',words:['could','would','should']},
+ {to:'sight_words_mastery',toLevel:'Mastery',fromLevel:'Advanced',words:['ordinary','mysterious','various','necessary','material','literature','temperature','consider','recognise','develop','achieve']}
+];
+MOVES.forEach(function(m){
+  var set={};m.words.forEach(function(w){set[w]=1});
+  WORD_BLOCKS_DATA.forEach(function(r){
+    if(r.lesson==='⭐ Sight Words'&&r.level===m.fromLevel&&set[r.word.toLowerCase()]){r.lessonId=m.to;r.level=m.toLevel;}
+  });
+  CHALLENGE_WORDS.forEach(function(r){
+    if(r.lesson==='⭐ Sight Words'&&r.level===m.fromLevel&&set[r.word.toLowerCase()]){
+      MOVED_WORD_ID[m.toLevel+'::'+r.lesson+'::'+r.word]=m.fromLevel+'::'+r.lesson+'::'+r.word;
+      r.lessonId=m.to;r.level=m.toLevel;
+    }
+  });
+});
 })();</script>
 <style>.pd-card.lessons{border-color:rgba(255,209,102,.4)}.pd-card.lessons .pd-card-num{color:var(--gold)}.pd-card.spell{border-color:rgba(6,214,160,.4)}.pd-card.spell .pd-card-num{color:var(--teal)}.pd-card .pd-card-trend{color:#7a9cc0}</style><style>
 .np-sub{font-size:.72rem;line-height:1.45;color:#9db4d6;margin:-4px 0 10px}
