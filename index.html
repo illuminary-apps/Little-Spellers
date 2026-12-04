@@ -1228,6 +1228,25 @@ html, body {
 
 .quiz-pic { font-size: 4rem; text-align: center; line-height: 1.1; margin-bottom: 6px; }
 .quiz-lead { text-align: center; font-size: 0.95rem; opacity: 0.75; margin-bottom: 4px; }
+
+/* drag-and-drop questions (match the following / stanza) */
+.dd-rows { display:flex; flex-direction:column; gap:10px; margin:10px 0 14px; }
+.dd-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; font-family:var(--ff-head); font-size:1.25rem; }
+.dd-row.match { justify-content:flex-start; }
+.dd-pre { min-width:3.2em; text-align:right; }
+.dd-row.match .dd-pre { font-size:2.3rem; line-height:1; }
+.dd-arrow { opacity:.6; }
+.dd-slot { min-width:5.2em; min-height:2.6em; padding:0 .6em; border:3px dashed var(--star-dim); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,.04); transition:border-color .15s, background .15s; }
+.dd-slot.over { border-color:var(--lavender); background:rgba(180,160,255,.18); }
+.dd-slot.filled { border-style:solid; }
+.dd-slot.correct { border-color:var(--teal); background:rgba(6,214,160,.15); }
+.dd-slot.wrong { border-color:var(--coral); background:rgba(255,107,107,.15); animation:shake .4s ease; }
+.dd-tray { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; min-height:3.2em; padding:10px; border-radius:16px; background:rgba(255,255,255,.05); margin-bottom:12px; }
+.dd-chip { background:var(--navy2); border:2px solid var(--lavender); color:var(--white); border-radius:14px; padding:.55em 1em; font-family:var(--ff-head); font-size:1.15rem; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; }
+.dd-chip.sel { border-color:var(--star); box-shadow:0 0 0 3px rgba(255,214,102,.45); }
+.dd-chip.in-slot { border-color:transparent; background:transparent; padding:.3em .2em; }
+.dd-chip.drag { position:fixed; z-index:9999; pointer-events:none; opacity:.92; transform:scale(1.08); cursor:grabbing; }
+.dd-chip.ghost { opacity:.25; }
 .qgap { display: inline-block; width: 1.1em; height: 1em; border-bottom: 3px solid currentColor; margin: 0 0.1em; vertical-align: -0.1em; }
 .qgap.wide { width: 2.4em; }
 @media (max-height:700px) { .quiz-pic { font-size: 2.6rem; margin-bottom: 0; } .quiz-lead { font-size: 0.85rem; margin-bottom: 2px; } }
@@ -3796,16 +3815,31 @@ const LEVELS = [
             "audio": "Find the word you hear. kiss"
           },
           {
-            "q": "miss, toss, fuss — which word belongs with these words?",
-            "options": [
-              "cliff",
-              "fizz",
-              "hill",
-              "moss"
-            ],
-            "answer": "moss",
-            "sec": "P",
-            "audio": "miss, toss, fuss — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🔔",
+                  "ans": "bell"
+                },
+                {
+                  "pre": "⛰️",
+                  "ans": "hill"
+                },
+                {
+                  "pre": "💋",
+                  "ans": "kiss"
+                },
+                {
+                  "pre": "🐚",
+                  "ans": "shell"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Which word rhymes with MESS?",
@@ -4040,16 +4074,31 @@ const LEVELS = [
             "audio": "Find the word you hear. duck"
           },
           {
-            "q": "kick, lick, sick — which word belongs with these words?",
-            "options": [
-              "back",
-              "pick",
-              "rock",
-              "duck"
-            ],
-            "answer": "pick",
-            "sec": "P",
-            "audio": "kick, lick, sick — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🧦",
+                  "ans": "sock"
+                },
+                {
+                  "pre": "🦆",
+                  "ans": "duck"
+                },
+                {
+                  "pre": "🚚",
+                  "ans": "truck"
+                },
+                {
+                  "pre": "🕐",
+                  "ans": "clock"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "clo ______",
@@ -4296,16 +4345,31 @@ const LEVELS = [
             "pic": "🐱"
           },
           {
-            "q": "cap, cub, cup — which word belongs with these words?",
-            "options": [
-              "kit",
-              "skip",
-              "camp",
-              "desk"
-            ],
-            "answer": "camp",
-            "sec": "P",
-            "audio": "cap, cub, cup — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🐱",
+                  "ans": "cat"
+                },
+                {
+                  "pre": "🥤",
+                  "ans": "cup"
+                },
+                {
+                  "pre": "🥛",
+                  "ans": "milk"
+                },
+                {
+                  "pre": "🧢",
+                  "ans": "cap"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Which word rhymes with KIT?",
@@ -4523,16 +4587,31 @@ const LEVELS = [
             "pic": "🤴"
           },
           {
-            "q": "ring, wing, sing — which word belongs with these words?",
-            "options": [
-              "tank",
-              "king",
-              "song",
-              "sink"
-            ],
-            "answer": "king",
-            "sec": "P",
-            "audio": "ring, wing, sing — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "👑",
+                  "ans": "king"
+                },
+                {
+                  "pre": "💍",
+                  "ans": "ring"
+                },
+                {
+                  "pre": "🏦",
+                  "ans": "bank"
+                },
+                {
+                  "pre": "🦨",
+                  "ans": "skunk"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Which word rhymes with TANK?",
@@ -4749,16 +4828,31 @@ const LEVELS = [
             "pic": "🧙"
           },
           {
-            "q": "catch, match — which word belongs with these words?",
-            "options": [
-              "hatch",
-              "hedge",
-              "wedge",
-              "fudge"
-            ],
-            "answer": "hatch",
-            "sec": "P",
-            "audio": "catch, match — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🧙",
+                  "ans": "witch"
+                },
+                {
+                  "pre": "🌉",
+                  "ans": "bridge"
+                },
+                {
+                  "pre": "🍫",
+                  "ans": "fudge"
+                },
+                {
+                  "pre": "🧑‍⚖️",
+                  "ans": "judge"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Which word rhymes with LEDGE?",
@@ -4973,16 +5067,31 @@ const LEVELS = [
             "pic": "🦆"
           },
           {
-            "q": "queen, quick — which word belongs with these words?",
-            "options": [
-              "quiz",
-              "six",
-              "fox",
-              "king"
-            ],
-            "answer": "quiz",
-            "sec": "P",
-            "audio": "queen, quick — which word belongs with these words?"
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "📦",
+                  "ans": "box"
+                },
+                {
+                  "pre": "6️⃣",
+                  "ans": "six"
+                },
+                {
+                  "pre": "👸",
+                  "ans": "queen"
+                },
+                {
+                  "pre": "🦊",
+                  "ans": "fox"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Which letter always comes after Q?",
@@ -11647,7 +11756,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 145;
+const APP_VERSION = 146;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -12440,8 +12549,90 @@ function evalFinish() {
   try { confetti(); speak(msg); } catch (e) {}
 }
 
+
+/* Drag-and-drop question: q.drag = { rows:[{pre, ans, post}], extra:[] }. Words go from the tray into the slots. Tap works too. */
+function evalRenderDrag(q, idx, total) {
+  const body = document.getElementById('eval-body'); body.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'quiz-wrap';
+  const lab = document.createElement('div'); lab.className = 'quiz-q-label'; lab.textContent = (EV.phase === 'first' ? 'Question ' : 'Try again ') + (idx + 1) + ' of ' + total; wrap.appendChild(lab);
+  const qt = document.createElement('div'); qt.className = 'quiz-question'; qt.textContent = q.q; wrap.appendChild(qt);
+  const ab = document.createElement('button'); ab.className = 'quiz-audio-btn'; ab.innerHTML = '🔊 Hear the question';
+  ab.addEventListener('click', () => { ab.classList.add('playing'); speakQuizAudio(q.audio || q.q, () => ab.classList.remove('playing')); }); wrap.appendChild(ab);
+  const rowsEl = document.createElement('div'); rowsEl.className = 'dd-rows';
+  const tray = document.createElement('div'); tray.className = 'dd-tray';
+  const fb = document.createElement('div'); fb.className = 'quiz-feedback';
+  const D = q.drag, isMatch = !!D.match; let answered = false, selChip = null;
+  const slots = [];
+  D.rows.forEach(r => {
+    const row = document.createElement('div'); row.className = 'dd-row' + (isMatch ? ' match' : '');
+    if (r.pre) { const e = document.createElement('span'); e.className = 'dd-pre'; e.textContent = r.pre; row.appendChild(e); }
+    if (isMatch) { const a = document.createElement('span'); a.className = 'dd-arrow'; a.textContent = '→'; row.appendChild(a); }
+    const slot = document.createElement('span'); slot.className = 'dd-slot'; slot.dataset.ans = r.ans; row.appendChild(slot); slots.push(slot);
+    if (r.post) { const e = document.createElement('span'); e.textContent = r.post; row.appendChild(e); }
+    rowsEl.appendChild(row);
+  });
+  const words = D.rows.map(r => r.ans).concat(D.extra || []);
+  for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
+  const check = document.createElement('button'); check.className = 'quiz-submit-btn'; check.textContent = 'Check my answers ✓'; check.disabled = true;
+  const refresh = () => { check.disabled = !slots.every(sl => sl.firstChild); };
+  const place = (chip, slot) => {
+    if (answered) return;
+    const old = slot.firstChild; if (old) { old.classList.remove('in-slot'); tray.appendChild(old); }
+    chip.classList.remove('sel', 'ghost'); chip.classList.add('in-slot'); slot.appendChild(chip); slot.classList.add('filled');
+    slots.forEach(sl => { if (!sl.firstChild) sl.classList.remove('filled'); }); selChip = null; refresh();
+  };
+  const unplace = chip => { if (answered) return; const sl = chip.parentNode; chip.classList.remove('in-slot', 'sel'); tray.appendChild(chip); if (sl && sl.classList) sl.classList.remove('filled'); selChip = null; refresh(); };
+  words.forEach(w => {
+    const chip = document.createElement('div'); chip.className = 'dd-chip'; chip.textContent = w; chip.dataset.w = w;
+    let sx = 0, sy = 0, moved = false, floatEl = null, down = false, ox = 0, oy = 0;
+    const slotAt = (x, y) => { const els = document.elementsFromPoint(x, y); for (const e of els) { const sl = e.closest && e.closest('.dd-slot'); if (sl) return sl; } return null; };
+    chip.addEventListener('pointerdown', e => {
+      if (answered) return; down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      const r = chip.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top;
+      try { chip.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    chip.addEventListener('pointermove', e => {
+      if (!down) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) {
+        moved = true; floatEl = chip.cloneNode(true); floatEl.classList.add('drag'); floatEl.classList.remove('in-slot'); document.body.appendChild(floatEl); chip.classList.add('ghost');
+      }
+      if (moved) {
+        floatEl.style.left = (e.clientX - ox) + 'px'; floatEl.style.top = (e.clientY - oy) + 'px';
+        const t = slotAt(e.clientX, e.clientY); slots.forEach(sl => sl.classList.toggle('over', sl === t));
+      }
+    });
+    const end = e => {
+      if (!down) return; down = false;
+      slots.forEach(sl => sl.classList.remove('over'));
+      if (floatEl) { floatEl.remove(); floatEl = null; }
+      chip.classList.remove('ghost');
+      if (moved) { const t = slotAt(e.clientX, e.clientY); if (t) place(chip, t); return; }
+      if (chip.classList.contains('in-slot')) { unplace(chip); return; }
+      if (selChip === chip) { chip.classList.remove('sel'); selChip = null; }
+      else { if (selChip) selChip.classList.remove('sel'); selChip = chip; chip.classList.add('sel'); try { speak(w); } catch (x) {} }
+    };
+    chip.addEventListener('pointerup', end); chip.addEventListener('pointercancel', end);
+    tray.appendChild(chip);
+  });
+  slots.forEach(sl => sl.addEventListener('click', () => { if (answered || !selChip || sl.firstChild) return; place(selChip, sl); }));
+  check.addEventListener('click', e => {
+    if (answered) return; answered = true; check.disabled = true;
+    let ok = true;
+    slots.forEach(sl => { const good = sl.firstChild && sl.firstChild.dataset.w === sl.dataset.ans; if (!good) ok = false; sl.classList.add(good ? 'correct' : 'wrong'); });
+    const next = v => evalAnswered(q, v);
+    if (ok) { burstStar(e.clientX, e.clientY); renderQuizFeedback(fb, true); setTimeout(() => next(true), 1800); }
+    else {
+      const utt = renderQuizFeedback(fb, false), go = () => setTimeout(() => next(false), 1400);
+      if (utt) { utt.onend = go; utt.onerror = go; } else setTimeout(() => next(false), 2600);
+    }
+  });
+  wrap.appendChild(rowsEl); wrap.appendChild(tray); wrap.appendChild(check); wrap.appendChild(fb); body.appendChild(wrap);
+  setTimeout(() => { if (EV && evalList()[EV.idx] === q) { ab.classList.add('playing'); speakQuizAudio(q.audio || q.q, () => ab.classList.remove('playing')); } }, 500);
+}
+
 /* One question card. Same look and feedback as the old lesson quiz. */
 function evalRenderQ(q, idx, total) {
+  if (q.drag) return evalRenderDrag(q, idx, total);
   const body = document.getElementById('eval-body'); body.innerHTML = '';
   const correctAnswers = q.answer.split(',').map(a => a.trim()).filter(Boolean), isMulti = correctAnswers.length > 1;
   const wrap = document.createElement('div'); wrap.className = 'quiz-wrap';
