@@ -4433,6 +4433,233 @@ const LEVELS = [
         ]
       },
       {
+        "id": "ng_nk",
+        "name": "NG and NK",
+        "icon": "👑",
+        "desc": "ng and nk · king, bank",
+        "rule": "NG and NK",
+        "example": "king · long · bank · pink",
+        "families": [
+          {
+            "label": "ng words",
+            "words": [
+              "ring",
+              "sing",
+              "king",
+              "wing",
+              "long",
+              "song",
+              "gong",
+              "hang",
+              "bang",
+              "swing",
+              "string"
+            ]
+          },
+          {
+            "label": "nk words",
+            "words": [
+              "bank",
+              "tank",
+              "sink",
+              "pink",
+              "think",
+              "drink",
+              "trunk",
+              "junk",
+              "skunk",
+              "thank"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "rink",
+              "rin",
+              "ring",
+              "rign"
+            ],
+            "answer": "ring",
+            "sec": "L",
+            "audio": "Find the word you hear. ring"
+          },
+          {
+            "q": "Which word rhymes with SING?",
+            "options": [
+              "sink",
+              "song",
+              "king",
+              "bank"
+            ],
+            "answer": "king",
+            "sec": "P",
+            "audio": "Which word rhymes with sing?"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "bang",
+              "bank",
+              "bak",
+              "banck"
+            ],
+            "answer": "bank",
+            "sec": "L",
+            "audio": "Find the word you hear. bank"
+          },
+          {
+            "q": "ki _ _",
+            "options": [
+              "ng",
+              "nk",
+              "gn"
+            ],
+            "answer": "ng",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "ki, dash. He wears a crown.",
+            "pic": "🤴"
+          },
+          {
+            "q": "ring, wing, sing — which word belongs with these words?",
+            "options": [
+              "tank",
+              "king",
+              "song",
+              "sink"
+            ],
+            "answer": "king",
+            "sec": "P",
+            "audio": "ring, wing, sing — which word belongs with these words?"
+          },
+          {
+            "q": "Which word rhymes with TANK?",
+            "options": [
+              "bang",
+              "bank",
+              "sink",
+              "song"
+            ],
+            "answer": "bank",
+            "sec": "P",
+            "audio": "Which word rhymes with tank?"
+          },
+          {
+            "q": "ba _ _",
+            "options": [
+              "nk",
+              "ng",
+              "kn"
+            ],
+            "answer": "nk",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "ba, dash. You keep your money there.",
+            "pic": "🏦"
+          },
+          {
+            "q": "pink, sink — which word does NOT belong with these words?",
+            "options": [
+              "drink",
+              "think",
+              "song"
+            ],
+            "answer": "song",
+            "sec": "P",
+            "audio": "pink, sink — which word does NOT belong with these words?"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "jung",
+              "junk",
+              "jank",
+              "junc"
+            ],
+            "answer": "junk",
+            "sec": "L",
+            "audio": "Find the word you hear. junk"
+          },
+          {
+            "q": "ring, king — select ALL words that rhyme with them.",
+            "options": [
+              "sing",
+              "sink",
+              "wing",
+              "bank"
+            ],
+            "answer": "sing, wing",
+            "sec": "P",
+            "audio": "ring, king — select all words that rhyme with them."
+          },
+          {
+            "q": "I like to ___ a happy song.",
+            "options": [
+              "sink",
+              "sing",
+              "sign",
+              "sin"
+            ],
+            "answer": "sing",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "I like to dash a happy song."
+          },
+          {
+            "q": "sku _ _",
+            "options": [
+              "ng",
+              "gn",
+              "nk"
+            ],
+            "answer": "nk",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "sku, dash. It has a very bad smell.",
+            "pic": "🦨"
+          },
+          {
+            "q": "After song and long, which word continues the pattern?",
+            "options": [
+              "sing",
+              "gong",
+              "tank",
+              "pink"
+            ],
+            "answer": "gong",
+            "sec": "P",
+            "audio": "After song and long, which word continues the pattern?"
+          },
+          {
+            "q": "Which word ends with the same letters as DRINK?",
+            "options": [
+              "sink",
+              "sing",
+              "trunk",
+              "tank"
+            ],
+            "answer": "sink",
+            "sec": "P",
+            "audio": "Which word ends with the same letters as drink?"
+          },
+          {
+            "q": "Please say ___ you.",
+            "options": [
+              "think",
+              "thunk",
+              "thank",
+              "thack"
+            ],
+            "answer": "thank",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "Please say dash you."
+          }
+        ]
+      },
+      {
         id: 'sight_words_foundation',
         name: '⭐ Sight Words',
         icon: '⭐',
@@ -10968,7 +11195,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 141;
+const APP_VERSION = 142;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -13202,6 +13429,7 @@ ITEMS.forEach(function(it){
 });
 window.__wordTotal=n;
 })();</script>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "ring", "correctBlocks": ["r", "i", "ng"], "wrongBlocks": ["l", "nk"], "displayBlocks": ["l", "r", "ng", "i", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "sing", "correctBlocks": ["s", "i", "ng"], "wrongBlocks": ["z", "nk"], "displayBlocks": ["i", "s", "nk", "z", "ng"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "king", "correctBlocks": ["k", "i", "ng"], "wrongBlocks": ["c", "nk"], "displayBlocks": ["k", "i", "c", "ng", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "wing", "correctBlocks": ["w", "i", "ng"], "wrongBlocks": ["m", "nk"], "displayBlocks": ["i", "w", "nk", "ng", "m"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "long", "correctBlocks": ["l", "o", "ng"], "wrongBlocks": ["r", "nk"], "displayBlocks": ["l", "nk", "o", "r", "ng"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "song", "correctBlocks": ["s", "o", "ng"], "wrongBlocks": ["z", "nk"], "displayBlocks": ["nk", "ng", "o", "z", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "gong", "correctBlocks": ["g", "o", "ng"], "wrongBlocks": ["q", "nk"], "displayBlocks": ["q", "ng", "g", "o", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "hang", "correctBlocks": ["h", "a", "ng"], "wrongBlocks": ["n", "nk"], "displayBlocks": ["a", "n", "h", "nk", "ng"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "bang", "correctBlocks": ["b", "a", "ng"], "wrongBlocks": ["d", "nk"], "displayBlocks": ["d", "a", "nk", "b", "ng"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "swing", "correctBlocks": ["sw", "i", "ng"], "wrongBlocks": ["sm", "nk"], "displayBlocks": ["sm", "sw", "nk", "ng", "i"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "ng", "word": "string", "correctBlocks": ["str", "i", "ng"], "wrongBlocks": ["spr", "nk"], "displayBlocks": ["str", "i", "spr", "nk", "ng"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "bank", "correctBlocks": ["b", "a", "nk"], "wrongBlocks": ["d", "ng"], "displayBlocks": ["ng", "b", "nk", "a", "d"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "tank", "correctBlocks": ["t", "a", "nk"], "wrongBlocks": ["d", "ng"], "displayBlocks": ["a", "ng", "d", "nk", "t"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "sink", "correctBlocks": ["s", "i", "nk"], "wrongBlocks": ["z", "ng"], "displayBlocks": ["z", "nk", "ng", "i", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "pink", "correctBlocks": ["p", "i", "nk"], "wrongBlocks": ["q", "ng"], "displayBlocks": ["ng", "i", "q", "p", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "think", "correctBlocks": ["th", "i", "nk"], "wrongBlocks": ["sh", "ng"], "displayBlocks": ["i", "sh", "th", "ng", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "drink", "correctBlocks": ["dr", "i", "nk"], "wrongBlocks": ["br", "ng"], "displayBlocks": ["dr", "i", "nk", "ng", "br"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "trunk", "correctBlocks": ["tr", "u", "nk"], "wrongBlocks": ["dr", "ng"], "displayBlocks": ["tr", "ng", "u", "dr", "nk"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "junk", "correctBlocks": ["j", "u", "nk"], "wrongBlocks": ["g", "ng"], "displayBlocks": ["g", "nk", "u", "ng", "j"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "skunk", "correctBlocks": ["sk", "u", "nk"], "wrongBlocks": ["sc", "ng"], "displayBlocks": ["u", "ng", "sk", "nk", "sc"], "prompt": ""}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "family": "nk", "word": "thank", "correctBlocks": ["th", "a", "nk"], "wrongBlocks": ["sh", "ng"], "displayBlocks": ["ng", "a", "nk", "sh", "th"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "ring", "blocks": ["r", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "sing", "blocks": ["s", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "king", "blocks": ["k", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "wing", "blocks": ["w", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "long", "blocks": ["l", "ong"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "song", "blocks": ["s", "ong"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "gong", "blocks": ["g", "ong"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "hang", "blocks": ["h", "ang"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "bang", "blocks": ["b", "ang"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "swing", "blocks": ["sw", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "string", "blocks": ["str", "ing"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "bank", "blocks": ["b", "ank"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "tank", "blocks": ["t", "ank"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "sink", "blocks": ["s", "ink"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "pink", "blocks": ["p", "ink"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "think", "blocks": ["th", "ink"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "drink", "blocks": ["dr", "ink"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "trunk", "blocks": ["tr", "unk"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "junk", "blocks": ["j", "unk"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "skunk", "blocks": ["sk", "unk"]}, {"level": "Foundation", "lesson": "NG and NK", "lessonId": "ng_nk", "word": "thank", "blocks": ["th", "ank"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Foundation", "lesson": "Short A", "family": "-at words", "word": "cat", "correctBlocks": ["c", "at"], "wrongBlocks": ["k", "ag", "et"], "displayBlocks": ["at", "et", "c", "ag", "k"], "prompt": "", "example": true, "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short A", "family": "-ap words", "word": "cap", "correctBlocks": ["c", "ap"], "wrongBlocks": ["k", "ad", "ot"], "displayBlocks": ["k", "ap", "ot", "c", "ad"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short O", "family": "-ot words", "word": "cot", "correctBlocks": ["c", "ot"], "wrongBlocks": ["k", "at", "ob"], "displayBlocks": ["at", "c", "ob", "ot", "k"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "cub", "correctBlocks": ["c", "ub"], "wrongBlocks": ["k", "ug", "um"], "displayBlocks": ["c", "um", "k", "ug", "ub"], "prompt": ""}, {"level": "Foundation", "lesson": "Short U", "family": "-up words", "word": "cup", "correctBlocks": ["c", "up"], "wrongBlocks": ["k", "ut", "ub"], "displayBlocks": ["ut", "c", "ub", "up", "k"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short U", "family": "-ut words", "word": "cut", "correctBlocks": ["c", "ut"], "wrongBlocks": ["k", "at", "et"], "displayBlocks": ["at", "c", "ut", "k", "et"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "camp", "correctBlocks": ["c", "amp"], "wrongBlocks": ["k", "ump", "and"], "displayBlocks": ["and", "amp", "c", "ump", "k"], "prompt": ""}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "cost", "correctBlocks": ["c", "ost"], "wrongBlocks": ["k", "ist", "ast"], "displayBlocks": ["ist", "c", "k", "ost", "ast"], "prompt": ""}, {"level": "Foundation", "lesson": "Short I", "family": "-it words", "word": "kit", "correctBlocks": ["k", "it"], "wrongBlocks": ["c", "in", "e"], "displayBlocks": ["it", "c", "k", "in", "e"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "kid", "correctBlocks": ["k", "id"], "wrongBlocks": ["c", "ig", "ed"], "displayBlocks": ["ig", "c", "id", "ed", "k"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "c_or_k", "family": "ck", "word": "kick", "correctBlocks": ["k", "i", "ck"], "wrongBlocks": ["g", "c"], "displayBlocks": ["i", "c", "ck", "k", "g"], "prompt": ""}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "kept", "correctBlocks": ["k", "ept"], "wrongBlocks": ["c", "ent", "apt"], "displayBlocks": ["ent", "c", "apt", "ept", "k"], "prompt": ""}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "skip", "correctBlocks": ["sk", "ip"], "wrongBlocks": ["sc", "it", "op"], "displayBlocks": ["op", "ip", "sc", "it", "sk"], "prompt": ""}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "skin", "correctBlocks": ["sk", "in"], "wrongBlocks": ["sc", "ip", "an"], "displayBlocks": ["sc", "in", "sk", "ip", "an"], "prompt": ""}, {"level": "Foundation", "lesson": "Short I", "family": "-ill words", "word": "skill", "correctBlocks": ["sk", "i", "ll"], "wrongBlocks": ["ck", "i"], "displayBlocks": ["ll", "ck", "sk", "i", "e"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "desk", "correctBlocks": ["d", "esk"], "wrongBlocks": ["b", "isk", "ask"], "displayBlocks": ["esk", "d", "b", "isk", "ask"], "prompt": ""}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "family": "c or k", "word": "milk", "correctBlocks": ["m", "ilk"], "wrongBlocks": ["n", "ilt", "elk"], "displayBlocks": ["ilk", "elk", "ilt", "m", "n"], "prompt": ""}, {"level": "Foundation", "lesson": "Short A", "family": "-an words", "word": "can", "correctBlocks": ["c", "an"], "wrongBlocks": ["k", "ad", "it"], "displayBlocks": ["ad", "c", "it", "an", "k"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short E", "family": "-eg words", "word": "keg", "correctBlocks": ["k", "eg"], "wrongBlocks": ["c", "ag", "ig"], "displayBlocks": ["ag", "k", "c", "eg", "ig"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short I", "family": "-id words", "word": "skid", "correctBlocks": ["s", "kid"], "wrongBlocks": ["t", "it", "e"], "displayBlocks": ["kid", "t", "s", "it", "e"], "prompt": "", "lessonId": "c_or_k"}, {"level": "Foundation", "lesson": "Short O", "family": "-op words", "word": "cop", "correctBlocks": ["c", "op"], "wrongBlocks": ["k", "at", "ob"], "displayBlocks": ["at", "c", "ob", "op", "k"], "prompt": "", "lessonId": "c_or_k"}]);CHALLENGE_WORDS.push(...[{"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "cub", "blocks": ["c", "ub"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "camp", "blocks": ["c", "amp"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "cost", "blocks": ["c", "ost"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "kid", "blocks": ["k", "id"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "kept", "blocks": ["k", "ept"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "skip", "blocks": ["sk", "ip"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "skin", "blocks": ["sk", "in"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "desk", "blocks": ["d", "esk"]}, {"level": "Foundation", "lesson": "C or K?", "lessonId": "c_or_k", "word": "milk", "blocks": ["m", "ilk"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "back", "correctBlocks": ["b", "a", "ck"], "wrongBlocks": ["d", "c"], "displayBlocks": ["ck", "b", "a", "c", "d"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "pack", "correctBlocks": ["p", "a", "ck"], "wrongBlocks": ["q", "k"], "displayBlocks": ["k", "p", "ck", "q", "a"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "sack", "correctBlocks": ["s", "a", "ck"], "wrongBlocks": ["z", "c"], "displayBlocks": ["ck", "c", "a", "z", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "black", "correctBlocks": ["bl", "a", "ck"], "wrongBlocks": ["br", "k"], "displayBlocks": ["br", "a", "ck", "k", "bl"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "track", "correctBlocks": ["tr", "a", "ck"], "wrongBlocks": ["dr", "c"], "displayBlocks": ["c", "tr", "ck", "a", "dr"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "snack", "correctBlocks": ["sn", "a", "ck"], "wrongBlocks": ["sm", "k"], "displayBlocks": ["a", "ck", "sm", "sn", "k"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "neck", "correctBlocks": ["n", "e", "ck"], "wrongBlocks": ["m", "c"], "displayBlocks": ["m", "n", "ck", "c", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "deck", "correctBlocks": ["d", "e", "ck"], "wrongBlocks": ["b", "k"], "displayBlocks": ["k", "d", "e", "ck", "b"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "peck", "correctBlocks": ["p", "e", "ck"], "wrongBlocks": ["q", "c"], "displayBlocks": ["p", "q", "ck", "e", "c"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "kick", "correctBlocks": ["k", "i", "ck"], "wrongBlocks": ["g", "c"], "displayBlocks": ["i", "c", "ck", "k", "g"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "lick", "correctBlocks": ["l", "i", "ck"], "wrongBlocks": ["r", "c"], "displayBlocks": ["c", "l", "i", "ck", "r"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "sick", "correctBlocks": ["s", "i", "ck"], "wrongBlocks": ["z", "k"], "displayBlocks": ["z", "i", "s", "k", "ck"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "pick", "correctBlocks": ["p", "i", "ck"], "wrongBlocks": ["b", "c"], "displayBlocks": ["i", "b", "ck", "c", "p"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "trick", "correctBlocks": ["tr", "i", "ck"], "wrongBlocks": ["dr", "k"], "displayBlocks": ["k", "ck", "i", "tr", "dr"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "stick", "correctBlocks": ["st", "i", "ck"], "wrongBlocks": ["sp", "c"], "displayBlocks": ["i", "sp", "ck", "c", "st"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "rock", "correctBlocks": ["r", "o", "ck"], "wrongBlocks": ["l", "k"], "displayBlocks": ["ck", "l", "r", "k", "o"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "sock", "correctBlocks": ["s", "o", "ck"], "wrongBlocks": ["z", "c"], "displayBlocks": ["ck", "s", "o", "c", "z"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "lock", "correctBlocks": ["l", "o", "ck"], "wrongBlocks": ["r", "k"], "displayBlocks": ["l", "r", "ck", "o", "k"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "clock", "correctBlocks": ["cl", "o", "ck"], "wrongBlocks": ["gl", "c"], "displayBlocks": ["gl", "c", "o", "cl", "ck"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "block", "correctBlocks": ["bl", "o", "ck"], "wrongBlocks": ["pl", "k"], "displayBlocks": ["o", "ck", "k", "pl", "bl"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "duck", "correctBlocks": ["d", "u", "ck"], "wrongBlocks": ["b", "c"], "displayBlocks": ["c", "ck", "b", "d", "u"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "luck", "correctBlocks": ["l", "u", "ck"], "wrongBlocks": ["r", "k"], "displayBlocks": ["u", "ck", "l", "k", "r"], "prompt": ""}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "family": "ck", "word": "truck", "correctBlocks": ["tr", "u", "ck"], "wrongBlocks": ["dr", "c"], "displayBlocks": ["c", "tr", "ck", "u", "dr"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "back", "blocks": ["b", "ack"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "pack", "blocks": ["p", "ack"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "sack", "blocks": ["s", "ack"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "track", "blocks": ["tr", "ack"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "snack", "blocks": ["sn", "ack"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "neck", "blocks": ["n", "eck"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "deck", "blocks": ["d", "eck"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "peck", "blocks": ["p", "eck"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "kick", "blocks": ["k", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "lick", "blocks": ["l", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "sick", "blocks": ["s", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "pick", "blocks": ["p", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "trick", "blocks": ["tr", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "stick", "blocks": ["st", "ick"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "rock", "blocks": ["r", "ock"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "sock", "blocks": ["s", "ock"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "lock", "blocks": ["l", "ock"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "block", "blocks": ["bl", "ock"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "duck", "blocks": ["d", "uck"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "luck", "blocks": ["l", "uck"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "truck", "blocks": ["tr", "uck"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "puff", "correctBlocks": ["p", "u", "ff"], "wrongBlocks": ["q", "f"], "displayBlocks": ["f", "p", "q", "u", "ff"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "huff", "correctBlocks": ["h", "u", "ff"], "wrongBlocks": ["n", "f"], "displayBlocks": ["ff", "n", "u", "f", "h"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "cuff", "correctBlocks": ["c", "u", "ff"], "wrongBlocks": ["k", "f"], "displayBlocks": ["k", "ff", "c", "u", "f"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "stuff", "correctBlocks": ["st", "u", "ff"], "wrongBlocks": ["sp", "f"], "displayBlocks": ["u", "ff", "st", "f", "sp"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "fluff", "correctBlocks": ["fl", "u", "ff"], "wrongBlocks": ["fr", "f"], "displayBlocks": ["u", "ff", "f", "fr", "fl"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "gruff", "correctBlocks": ["gr", "u", "ff"], "wrongBlocks": ["cr", "f"], "displayBlocks": ["cr", "f", "ff", "gr", "u"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "cliff", "correctBlocks": ["cl", "i", "ff"], "wrongBlocks": ["gl", "f"], "displayBlocks": ["gl", "ff", "f", "i", "cl"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "sniff", "correctBlocks": ["sn", "i", "ff"], "wrongBlocks": ["sm", "f"], "displayBlocks": ["i", "f", "sn", "sm", "ff"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ff", "word": "stiff", "correctBlocks": ["st", "i", "ff"], "wrongBlocks": ["sl", "f"], "displayBlocks": ["i", "st", "sl", "ff", "f"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll", "word": "hill", "correctBlocks": ["h", "i", "ll"], "wrongBlocks": ["n", "l"], "displayBlocks": ["ll", "l", "n", "i", "h"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll", "word": "doll", "correctBlocks": ["d", "o", "ll"], "wrongBlocks": ["b", "l"], "displayBlocks": ["o", "b", "ll", "d", "l"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll", "word": "spill", "correctBlocks": ["sp", "i", "ll"], "wrongBlocks": ["st", "l"], "displayBlocks": ["sp", "ll", "st", "i", "l"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll", "word": "drill", "correctBlocks": ["dr", "i", "ll"], "wrongBlocks": ["br", "l"], "displayBlocks": ["dr", "i", "l", "br", "ll"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll", "word": "smell", "correctBlocks": ["sm", "e", "ll"], "wrongBlocks": ["sn", "l"], "displayBlocks": ["e", "sn", "sm", "l", "ll"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "mess", "correctBlocks": ["m", "e", "ss"], "wrongBlocks": ["n", "s"], "displayBlocks": ["n", "s", "ss", "m", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "kiss", "correctBlocks": ["k", "i", "ss"], "wrongBlocks": ["c", "s"], "displayBlocks": ["k", "ss", "i", "c", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "miss", "correctBlocks": ["m", "i", "ss"], "wrongBlocks": ["w", "s"], "displayBlocks": ["s", "i", "w", "m", "ss"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "boss", "correctBlocks": ["b", "o", "ss"], "wrongBlocks": ["d", "s"], "displayBlocks": ["d", "s", "b", "ss", "o"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "moss", "correctBlocks": ["m", "o", "ss"], "wrongBlocks": ["n", "s"], "displayBlocks": ["o", "s", "ss", "m", "n"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "toss", "correctBlocks": ["t", "o", "ss"], "wrongBlocks": ["d", "s"], "displayBlocks": ["t", "d", "o", "ss", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "dress", "correctBlocks": ["dr", "e", "ss"], "wrongBlocks": ["br", "s"], "displayBlocks": ["dr", "e", "ss", "br", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss", "word": "fuss", "correctBlocks": ["f", "u", "ss"], "wrongBlocks": ["v", "s"], "displayBlocks": ["v", "ss", "u", "s", "f"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "zz", "word": "buzz", "correctBlocks": ["b", "u", "zz"], "wrongBlocks": ["d", "z"], "displayBlocks": ["d", "u", "zz", "z", "b"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "zz", "word": "fizz", "correctBlocks": ["f", "i", "zz"], "wrongBlocks": ["v", "z"], "displayBlocks": ["f", "zz", "i", "v", "z"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "zz", "word": "fuzz", "correctBlocks": ["f", "u", "zz"], "wrongBlocks": ["v", "z"], "displayBlocks": ["v", "z", "u", "f", "zz"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "zz", "word": "jazz", "correctBlocks": ["j", "a", "zz"], "wrongBlocks": ["g", "z"], "displayBlocks": ["zz", "g", "z", "j", "a"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "bell", "correctBlocks": ["b", "e", "ll"], "wrongBlocks": ["d", "l"], "displayBlocks": ["l", "d", "b", "ll", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "fell", "correctBlocks": ["f", "e", "ll"], "wrongBlocks": ["v", "l"], "displayBlocks": ["ll", "f", "e", "l", "v"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "sell", "correctBlocks": ["s", "e", "ll"], "wrongBlocks": ["z", "l"], "displayBlocks": ["s", "ll", "l", "z", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "tell", "correctBlocks": ["t", "e", "ll"], "wrongBlocks": ["d", "l"], "displayBlocks": ["t", "l", "ll", "d", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "well", "correctBlocks": ["w", "e", "ll"], "wrongBlocks": ["m", "l"], "displayBlocks": ["w", "e", "l", "ll", "m"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "yell", "correctBlocks": ["y", "e", "ll"], "wrongBlocks": ["j", "l"], "displayBlocks": ["j", "ll", "y", "l", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "shell", "correctBlocks": ["sh", "e", "ll"], "wrongBlocks": ["ch", "l"], "displayBlocks": ["ch", "sh", "ll", "l", "e"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "spell", "correctBlocks": ["sp", "e", "ll"], "wrongBlocks": ["st", "l"], "displayBlocks": ["e", "l", "ll", "st", "sp"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "swell", "correctBlocks": ["sw", "e", "ll"], "wrongBlocks": ["sm", "l"], "displayBlocks": ["e", "sm", "sw", "l", "ll"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "fill", "correctBlocks": ["f", "i", "ll"], "wrongBlocks": ["v", "l"], "displayBlocks": ["f", "i", "l", "ll", "v"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "bill", "correctBlocks": ["b", "i", "ll"], "wrongBlocks": ["d", "l"], "displayBlocks": ["d", "ll", "l", "b", "i"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "mill", "correctBlocks": ["m", "i", "ll"], "wrongBlocks": ["n", "l"], "displayBlocks": ["ll", "m", "i", "l", "n"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "pill", "correctBlocks": ["p", "i", "ll"], "wrongBlocks": ["q", "l"], "displayBlocks": ["i", "ll", "p", "l", "q"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "will", "correctBlocks": ["w", "i", "ll"], "wrongBlocks": ["m", "l"], "displayBlocks": ["ll", "l", "m", "i", "w"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "grill", "correctBlocks": ["gr", "i", "ll"], "wrongBlocks": ["cr", "l"], "displayBlocks": ["i", "l", "cr", "ll", "gr"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ll (more)", "word": "skill", "correctBlocks": ["sk", "i", "ll"], "wrongBlocks": ["sc", "l"], "displayBlocks": ["i", "sc", "ll", "l", "sk"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss (more)", "word": "chess", "correctBlocks": ["ch", "e", "ss"], "wrongBlocks": ["sh", "s"], "displayBlocks": ["ss", "sh", "e", "ch", "s"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss (more)", "word": "class", "correctBlocks": ["cl", "a", "ss"], "wrongBlocks": ["gl", "s"], "displayBlocks": ["s", "gl", "ss", "a", "cl"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss (more)", "word": "grass", "correctBlocks": ["gr", "a", "ss"], "wrongBlocks": ["cr", "s"], "displayBlocks": ["gr", "cr", "s", "ss", "a"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss (more)", "word": "pass", "correctBlocks": ["p", "a", "ss"], "wrongBlocks": ["q", "s"], "displayBlocks": ["ss", "a", "s", "p", "q"], "prompt": ""}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "family": "ss (more)", "word": "press", "correctBlocks": ["pr", "e", "ss"], "wrongBlocks": ["br", "s"], "displayBlocks": ["pr", "ss", "e", "s", "br"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "puff", "blocks": ["p", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "huff", "blocks": ["h", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "cuff", "blocks": ["c", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "stuff", "blocks": ["st", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "fluff", "blocks": ["fl", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "gruff", "blocks": ["gr", "uff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "cliff", "blocks": ["cl", "iff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "sniff", "blocks": ["sn", "iff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "stiff", "blocks": ["st", "iff"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "doll", "blocks": ["d", "oll"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "spill", "blocks": ["sp", "ill"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "drill", "blocks": ["dr", "ill"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "kiss", "blocks": ["k", "iss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "miss", "blocks": ["m", "iss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "boss", "blocks": ["b", "oss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "moss", "blocks": ["m", "oss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "toss", "blocks": ["t", "oss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "dress", "blocks": ["dr", "ess"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "fuss", "blocks": ["f", "uss"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "buzz", "blocks": ["b", "uzz"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "fizz", "blocks": ["f", "izz"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "fuzz", "blocks": ["f", "uzz"]}, {"level": "Foundation", "lesson": "Double Final Letters", "lessonId": "double_letters", "word": "jazz", "blocks": ["j", "azz"]}, {"level": "Foundation", "lesson": "CK", "lessonId": "ck", "word": "clock", "blocks": ["cl", "ock"]}]);</script>
