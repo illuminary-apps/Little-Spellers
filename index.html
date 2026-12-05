@@ -7209,6 +7209,243 @@ const LEVELS = [
         ]
       },
       {
+        "id": "all_alk",
+        "name": "ALL and ALK",
+        "icon": "🏀",
+        "desc": "all and alk · ball, walk",
+        "rule": "ALL and ALK",
+        "example": "all · ball · walk · talk",
+        "families": [
+          {
+            "label": "all words",
+            "words": [
+              "all",
+              "ball",
+              "call",
+              "fall",
+              "hall",
+              "mall",
+              "small",
+              "stall",
+              "tall",
+              "wall"
+            ]
+          },
+          {
+            "label": "alk and alt words",
+            "words": [
+              "walk",
+              "talk",
+              "chalk",
+              "stalk",
+              "salt",
+              "halt"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "tal",
+              "tall",
+              "tawl",
+              "toll"
+            ],
+            "answer": "tall",
+            "sec": "L",
+            "audio": "Find the word you hear. tall"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🏀",
+                  "ans": "ball"
+                },
+                {
+                  "pre": "🧱",
+                  "ans": "wall"
+                },
+                {
+                  "pre": "🚶",
+                  "ans": "walk"
+                },
+                {
+                  "pre": "🧂",
+                  "ans": "salt"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "wok",
+              "walk",
+              "wak",
+              "wawk"
+            ],
+            "answer": "walk",
+            "sec": "L",
+            "audio": "Find the word you hear. walk"
+          },
+          {
+            "q": "A house has four of these: w ______ ll",
+            "options": [
+              "a",
+              "o",
+              "aw"
+            ],
+            "answer": "a",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "A house has four of these: w, dash, l, l.",
+            "pic": "🧱"
+          },
+          {
+            "q": "Which word rhymes with TALL?",
+            "options": [
+              "wall",
+              "tell",
+              "tail",
+              "toll"
+            ],
+            "answer": "wall",
+            "sec": "P",
+            "audio": "Which word rhymes with tall?"
+          },
+          {
+            "q": "Select ALL words that end like BALL.",
+            "options": [
+              "fall",
+              "walk",
+              "wall",
+              "talk"
+            ],
+            "answer": "fall, wall",
+            "sec": "P",
+            "audio": "Select all words that end like ball."
+          },
+          {
+            "q": "We use our mouth to t ______ k",
+            "options": [
+              "alk",
+              "olk",
+              "awk"
+            ],
+            "answer": "alk",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "We use our mouth to t, dash, k.",
+            "pic": "🗣️"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "smal",
+              "small",
+              "smawl",
+              "smoll"
+            ],
+            "answer": "small",
+            "sec": "L",
+            "audio": "Find the word you hear. small"
+          },
+          {
+            "q": "Select ALL words that end like WALK.",
+            "options": [
+              "talk",
+              "tall",
+              "chalk",
+              "call"
+            ],
+            "answer": "talk, chalk",
+            "sec": "P",
+            "audio": "Select all words that end like walk."
+          },
+          {
+            "q": "walk, talk, chalk — which word does NOT belong with these words?",
+            "options": [
+              "stalk",
+              "fall",
+              "chalk"
+            ],
+            "answer": "fall",
+            "sec": "P",
+            "audio": "walk, talk, chalk — which word does NOT belong with these words?"
+          },
+          {
+            "q": "He drew a house with a piece of ___.",
+            "options": [
+              "chalk",
+              "chock",
+              "chawk",
+              "chauk"
+            ],
+            "answer": "chalk",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "He drew a house with a piece of dash."
+          },
+          {
+            "q": "Unscramble the letters: l c l a",
+            "options": [
+              "call",
+              "cell",
+              "coil",
+              "calm"
+            ],
+            "answer": "call",
+            "sec": "P",
+            "audio": "Unscramble the letters: l, c, l, a."
+          },
+          {
+            "q": "Put some s ______ t on your food.",
+            "options": [
+              "alt",
+              "olt",
+              "awlt"
+            ],
+            "answer": "alt",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "Put some s, dash, t on your food.",
+            "pic": "🧂"
+          },
+          {
+            "q": "After ball and call, which word continues the pattern?",
+            "options": [
+              "fall",
+              "walk",
+              "salt",
+              "talk"
+            ],
+            "answer": "fall",
+            "sec": "P",
+            "audio": "After ball and call, which word continues the pattern?"
+          },
+          {
+            "q": "I will ___ you on the phone.",
+            "options": [
+              "call",
+              "caul",
+              "kall",
+              "cawl"
+            ],
+            "answer": "call",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "I will dash you on the phone."
+          }
+        ]
+      },
+      {
         id: 'sight_words_building',
         name: '⭐ Sight Words',
         icon: '⭐',
@@ -13523,7 +13760,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 156;
+const APP_VERSION = 157;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -15839,6 +16076,7 @@ ITEMS.forEach(function(it){
 });
 window.__wordTotal=n;
 })();</script>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Beginner", "lesson": "ALL and ALK", "family": "all", "word": "all", "correctBlocks": ["a", "ll"], "wrongBlocks": ["al", "ol", "l"], "displayBlocks": ["al", "a", "ll", "ol", "l"], "prompt": "We are _____ here.", "lessonId": "all_alk"}, {"level": "Beginner", "lesson": "ALL and ALK", "family": "all", "word": "ball", "correctBlocks": ["b", "all"], "wrongBlocks": ["al", "bal", "bl"], "displayBlocks": ["al", "b", "all", "bal", "bl"], "prompt": "", "lessonId": "all_alk"}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "call", "correctBlocks": ["c", "a", "ll"], "wrongBlocks": ["k", "l"], "displayBlocks": ["k", "a", "ll", "c", "l"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "fall", "correctBlocks": ["f", "a", "ll"], "wrongBlocks": ["v", "l"], "displayBlocks": ["ll", "l", "f", "v", "a"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "hall", "correctBlocks": ["h", "a", "ll"], "wrongBlocks": ["n", "l"], "displayBlocks": ["n", "a", "ll", "h", "l"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "mall", "correctBlocks": ["m", "a", "ll"], "wrongBlocks": ["n", "l"], "displayBlocks": ["m", "ll", "l", "a", "n"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "small", "correctBlocks": ["sm", "a", "ll"], "wrongBlocks": ["sn", "l"], "displayBlocks": ["a", "sm", "ll", "sn", "l"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "stall", "correctBlocks": ["st", "a", "ll"], "wrongBlocks": ["sp", "l"], "displayBlocks": ["sp", "st", "l", "ll", "a"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "tall", "correctBlocks": ["t", "a", "ll"], "wrongBlocks": ["d", "l"], "displayBlocks": ["t", "d", "a", "ll", "l"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "wall", "correctBlocks": ["w", "a", "ll"], "wrongBlocks": ["m", "l"], "displayBlocks": ["w", "l", "a", "m", "ll"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "family": "all", "word": "walk", "correctBlocks": ["wa", "lk"], "wrongBlocks": ["k", "wak", "va"], "displayBlocks": ["wak", "wa", "lk", "k", "va"], "prompt": "", "lessonId": "all_alk"}, {"level": "Beginner", "lesson": "ALL and ALK", "family": "all", "word": "talk", "correctBlocks": ["ta", "lk"], "wrongBlocks": ["k", "tak", "ke"], "displayBlocks": ["tak", "ta", "lk", "k", "ke"], "prompt": "", "lessonId": "all_alk"}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "chalk", "correctBlocks": ["ch", "a", "lk"], "wrongBlocks": ["sh", "k"], "displayBlocks": ["lk", "ch", "sh", "k", "a"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "stalk", "correctBlocks": ["st", "a", "lk"], "wrongBlocks": ["sp", "k"], "displayBlocks": ["st", "a", "lk", "sp", "k"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "salt", "correctBlocks": ["s", "a", "lt"], "wrongBlocks": ["z", "l"], "displayBlocks": ["lt", "a", "z", "l", "s"], "prompt": ""}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "family": "all", "word": "halt", "correctBlocks": ["h", "a", "lt"], "wrongBlocks": ["n", "l"], "displayBlocks": ["l", "a", "n", "lt", "h"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "all", "blocks": ["a", "ll"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "ball", "blocks": ["b", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "call", "blocks": ["c", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "fall", "blocks": ["f", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "hall", "blocks": ["h", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "mall", "blocks": ["m", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "small", "blocks": ["sm", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "stall", "blocks": ["st", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "tall", "blocks": ["t", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "wall", "blocks": ["w", "all"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "walk", "blocks": ["wa", "lk"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "talk", "blocks": ["ta", "lk"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "chalk", "blocks": ["ch", "alk"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "stalk", "blocks": ["st", "alk"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "salt", "blocks": ["s", "alt"]}, {"level": "Beginner", "lesson": "ALL and ALK", "lessonId": "all_alk", "word": "halt", "blocks": ["h", "alt"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "saw", "correctBlocks": ["s", "aw"], "wrongBlocks": ["z", "au"], "displayBlocks": ["au", "s", "aw", "z"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "paw", "correctBlocks": ["p", "aw"], "wrongBlocks": ["b", "au"], "displayBlocks": ["b", "p", "aw", "au"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "jaw", "correctBlocks": ["j", "aw"], "wrongBlocks": ["g", "au"], "displayBlocks": ["g", "aw", "j", "au"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "claw", "correctBlocks": ["cl", "aw"], "wrongBlocks": ["gl", "au"], "displayBlocks": ["aw", "au", "gl", "cl"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "draw", "correctBlocks": ["dr", "aw"], "wrongBlocks": ["br", "au"], "displayBlocks": ["dr", "au", "br", "aw"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "straw", "correctBlocks": ["str", "aw"], "wrongBlocks": ["scr", "au"], "displayBlocks": ["aw", "str", "scr", "au"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "yawn", "correctBlocks": ["y", "aw", "n"], "wrongBlocks": ["j", "au"], "displayBlocks": ["au", "j", "n", "y", "aw"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "lawn", "correctBlocks": ["l", "aw", "n"], "wrongBlocks": ["r", "au"], "displayBlocks": ["l", "au", "n", "aw", "r"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "dawn", "correctBlocks": ["d", "aw", "n"], "wrongBlocks": ["b", "au"], "displayBlocks": ["b", "aw", "n", "au", "d"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "hawk", "correctBlocks": ["h", "aw", "k"], "wrongBlocks": ["n", "au"], "displayBlocks": ["aw", "h", "au", "n", "k"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "crawl", "correctBlocks": ["cr", "aw", "l"], "wrongBlocks": ["gr", "au"], "displayBlocks": ["au", "l", "gr", "cr", "aw"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "sauce", "correctBlocks": ["s", "au", "ce"], "wrongBlocks": ["z", "aw"], "displayBlocks": ["z", "au", "s", "ce", "aw"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "pause", "correctBlocks": ["p", "au", "se"], "wrongBlocks": ["b", "aw"], "displayBlocks": ["p", "b", "se", "aw", "au"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "haunt", "correctBlocks": ["h", "au", "nt"], "wrongBlocks": ["n", "aw"], "displayBlocks": ["au", "n", "aw", "h", "nt"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "launch", "correctBlocks": ["l", "au", "nch"], "wrongBlocks": ["r", "aw"], "displayBlocks": ["au", "aw", "l", "nch", "r"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "haul", "correctBlocks": ["h", "au", "l"], "wrongBlocks": ["n", "aw"], "displayBlocks": ["l", "h", "aw", "au", "n"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "cause", "correctBlocks": ["c", "au", "se"], "wrongBlocks": ["k", "aw"], "displayBlocks": ["se", "c", "aw", "au", "k"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "fault", "correctBlocks": ["f", "au", "lt"], "wrongBlocks": ["v", "aw"], "displayBlocks": ["au", "lt", "f", "v", "aw"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "vault", "correctBlocks": ["v", "au", "lt"], "wrongBlocks": ["f", "aw"], "displayBlocks": ["v", "lt", "au", "aw", "f"], "prompt": ""}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "family": "aw_au", "word": "taunt", "correctBlocks": ["t", "au", "nt"], "wrongBlocks": ["d", "aw"], "displayBlocks": ["d", "t", "aw", "nt", "au"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "saw", "blocks": ["s", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "paw", "blocks": ["p", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "jaw", "blocks": ["j", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "claw", "blocks": ["cl", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "draw", "blocks": ["dr", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "straw", "blocks": ["str", "aw"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "yawn", "blocks": ["y", "awn"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "lawn", "blocks": ["l", "awn"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "dawn", "blocks": ["d", "awn"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "hawk", "blocks": ["h", "awk"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "crawl", "blocks": ["cr", "awl"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "sauce", "blocks": ["s", "auce"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "pause", "blocks": ["p", "ause"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "haunt", "blocks": ["h", "aunt"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "launch", "blocks": ["l", "aunch"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "haul", "blocks": ["h", "aul"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "cause", "blocks": ["c", "ause"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "fault", "blocks": ["f", "ault"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "vault", "blocks": ["v", "ault"]}, {"level": "Beginner", "lesson": "AW and AU", "lessonId": "aw_au", "word": "taunt", "blocks": ["t", "aunt"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "bread", "correctBlocks": ["br", "ea", "d"], "wrongBlocks": ["dr", "ei"], "displayBlocks": ["ei", "dr", "d", "ea", "br"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "head", "correctBlocks": ["h", "ea", "d"], "wrongBlocks": ["n", "e"], "displayBlocks": ["h", "d", "n", "e", "ea"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "thread", "correctBlocks": ["thr", "ea", "d"], "wrongBlocks": ["str", "e"], "displayBlocks": ["d", "e", "thr", "str", "ea"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "breath", "correctBlocks": ["br", "ea", "th"], "wrongBlocks": ["dr", "e"], "displayBlocks": ["dr", "th", "e", "br", "ea"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "spread", "correctBlocks": ["spr", "ea", "d"], "wrongBlocks": ["str", "e"], "displayBlocks": ["ea", "spr", "e", "str", "d"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "sweat", "correctBlocks": ["sw", "ea", "t"], "wrongBlocks": ["sm", "e"], "displayBlocks": ["sm", "e", "sw", "t", "ea"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "health", "correctBlocks": ["h", "ea", "lth"], "wrongBlocks": ["n", "e"], "displayBlocks": ["n", "ea", "e", "lth", "h"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "wealth", "correctBlocks": ["w", "ea", "lth"], "wrongBlocks": ["m", "e"], "displayBlocks": ["lth", "ea", "w", "m", "e"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "ready", "correctBlocks": ["r", "ea", "dy"], "wrongBlocks": ["l", "e"], "displayBlocks": ["ea", "dy", "e", "l", "r"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "heavy", "correctBlocks": ["h", "ea", "vy"], "wrongBlocks": ["n", "e"], "displayBlocks": ["h", "e", "ea", "n", "vy"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "weather", "correctBlocks": ["w", "ea", "ther"], "wrongBlocks": ["m", "e"], "displayBlocks": ["ea", "m", "ther", "w", "e"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "feather", "correctBlocks": ["f", "ea", "ther"], "wrongBlocks": ["v", "e"], "displayBlocks": ["v", "e", "ea", "ther", "f"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "meant", "correctBlocks": ["m", "ea", "nt"], "wrongBlocks": ["n", "e"], "displayBlocks": ["n", "nt", "m", "ea", "e"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "steady", "correctBlocks": ["st", "ea", "dy"], "wrongBlocks": ["sp", "e"], "displayBlocks": ["e", "sp", "dy", "ea", "st"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "steak", "correctBlocks": ["st", "ea", "k"], "wrongBlocks": ["sp", "ai"], "displayBlocks": ["ai", "st", "k", "sp", "ea"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "great", "correctBlocks": ["gr", "ea", "t"], "wrongBlocks": ["cr", "ai"], "displayBlocks": ["cr", "t", "ai", "ea", "gr"], "prompt": ""}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "family": "ea", "word": "break", "correctBlocks": ["br", "ea", "k"], "wrongBlocks": ["dr", "ai"], "displayBlocks": ["dr", "br", "k", "ea", "ai"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "bread", "blocks": ["br", "ead"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "head", "blocks": ["h", "ead"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "thread", "blocks": ["thr", "ead"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "breath", "blocks": ["br", "eath"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "spread", "blocks": ["spr", "ead"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "sweat", "blocks": ["sw", "eat"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "health", "blocks": ["h", "ealth"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "wealth", "blocks": ["w", "ealth"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "ready", "blocks": ["r", "eady"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "heavy", "blocks": ["h", "eavy"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "weather", "blocks": ["w", "eather"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "feather", "blocks": ["f", "eather"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "meant", "blocks": ["m", "eant"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "steady", "blocks": ["st", "eady"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "steak", "blocks": ["st", "eak"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "great", "blocks": ["gr", "eat"]}, {"level": "Beginner", "lesson": "EA Alternatives", "lessonId": "ea_alt", "word": "break", "blocks": ["br", "eak"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "pie", "correctBlocks": ["p", "ie"], "wrongBlocks": ["b", "ei"], "displayBlocks": ["p", "b", "ei", "ie"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "tie", "correctBlocks": ["t", "ie"], "wrongBlocks": ["d", "ei"], "displayBlocks": ["t", "d", "ei", "ie"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "lie", "correctBlocks": ["l", "ie"], "wrongBlocks": ["r", "ei"], "displayBlocks": ["ei", "l", "r", "ie"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "cried", "correctBlocks": ["cr", "ie", "d"], "wrongBlocks": ["gr", "ei"], "displayBlocks": ["d", "ei", "cr", "ie", "gr"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "tried", "correctBlocks": ["tr", "ie", "d"], "wrongBlocks": ["dr", "ei"], "displayBlocks": ["tr", "ie", "d", "ei", "dr"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "fried", "correctBlocks": ["fr", "ie", "d"], "wrongBlocks": ["br", "ei"], "displayBlocks": ["fr", "ei", "d", "ie", "br"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "flies", "correctBlocks": ["fl", "ie", "s"], "wrongBlocks": ["pl", "ei"], "displayBlocks": ["s", "ei", "ie", "fl", "pl"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "dries", "correctBlocks": ["dr", "ie", "s"], "wrongBlocks": ["br", "ei"], "displayBlocks": ["s", "dr", "ie", "br", "ei"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "skies", "correctBlocks": ["sk", "ie", "s"], "wrongBlocks": ["sp", "ei"], "displayBlocks": ["s", "ei", "ie", "sk", "sp"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "tries", "correctBlocks": ["tr", "ie", "s"], "wrongBlocks": ["dr", "ei"], "displayBlocks": ["ei", "ie", "tr", "dr", "s"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "field", "correctBlocks": ["f", "ie", "ld"], "wrongBlocks": ["v", "ei"], "displayBlocks": ["ei", "v", "ld", "f", "ie"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "chief", "correctBlocks": ["ch", "ie", "f"], "wrongBlocks": ["sh", "ei"], "displayBlocks": ["ch", "ie", "ei", "f", "sh"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "thief", "correctBlocks": ["th", "ie", "f"], "wrongBlocks": ["d", "ei"], "displayBlocks": ["ie", "th", "f", "ei", "d"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "brief", "correctBlocks": ["br", "ie", "f"], "wrongBlocks": ["dr", "ei"], "displayBlocks": ["dr", "f", "br", "ie", "ei"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "piece", "correctBlocks": ["p", "ie", "ce"], "wrongBlocks": ["b", "ei"], "displayBlocks": ["ie", "p", "ce", "ei", "b"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "niece", "correctBlocks": ["n", "ie", "ce"], "wrongBlocks": ["m", "ei"], "displayBlocks": ["ei", "n", "m", "ie", "ce"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "shield", "correctBlocks": ["sh", "ie", "ld"], "wrongBlocks": ["ch", "ei"], "displayBlocks": ["sh", "ei", "ld", "ch", "ie"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "yield", "correctBlocks": ["y", "ie", "ld"], "wrongBlocks": ["j", "ei"], "displayBlocks": ["j", "ld", "ei", "ie", "y"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "grief", "correctBlocks": ["gr", "ie", "f"], "wrongBlocks": ["cr", "ei"], "displayBlocks": ["cr", "gr", "ie", "f", "ei"], "prompt": ""}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "family": "ie", "word": "priest", "correctBlocks": ["pr", "ie", "st"], "wrongBlocks": ["br", "ei"], "displayBlocks": ["st", "ei", "ie", "pr", "br"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "pie", "blocks": ["p", "ie"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "tie", "blocks": ["t", "ie"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "lie", "blocks": ["l", "ie"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "cried", "blocks": ["cr", "ied"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "tried", "blocks": ["tr", "ied"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "fried", "blocks": ["fr", "ied"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "flies", "blocks": ["fl", "ies"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "dries", "blocks": ["dr", "ies"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "skies", "blocks": ["sk", "ies"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "tries", "blocks": ["tr", "ies"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "field", "blocks": ["f", "ield"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "chief", "blocks": ["ch", "ief"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "thief", "blocks": ["th", "ief"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "brief", "blocks": ["br", "ief"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "piece", "blocks": ["p", "iece"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "niece", "blocks": ["n", "iece"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "shield", "blocks": ["sh", "ield"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "yield", "blocks": ["y", "ield"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "grief", "blocks": ["gr", "ief"]}, {"level": "Beginner", "lesson": "IE", "lessonId": "ie", "word": "priest", "blocks": ["pr", "iest"]}]);</script>
