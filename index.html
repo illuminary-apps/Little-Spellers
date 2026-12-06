@@ -6127,45 +6127,809 @@ const LEVELS = [
 ]
       },
       {
-        id: 'vowel_teams',
-        name: 'Vowel Teams',
-        icon: '👫',
-        desc: 'ai, ay, ee, ea, oa, ow · rain, feet, boat',
-        rule: 'Two vowels together — the first one speaks!',
-        example: 'When two vowels go walking, the first one does the talking!',
-        storyType: 'vowelteam',
-        story: [
-          { word: 'rain', talkIdx: 1, quietIdx: 2 },
-          { word: 'day', talkIdx: 1, quietIdx: 2, note: 'Here, "y" acts like a vowel! We write "ay" at the end of a word, but "ai" in the middle — like in "rain"!' },
-          { word: 'tree', talkIdx: 2, quietIdx: 3 },
-          { word: 'dream', talkIdx: 2, quietIdx: 3 },
-          { word: 'boat', talkIdx: 1, quietIdx: 2 },
-          { word: 'snow', talkIdx: 2, quietIdx: 3, note: 'Here, "w" acts like a vowel! We write "ow" at the end of a word, but "oa" in the middle — like in "boat"!' }
+        "id": "vowel_teams",
+        "name": "Long A Teams",
+        "icon": "🌧️",
+        "desc": "ai, ay · rain, play",
+        "rule": "Two vowels together — the first one speaks!",
+        "example": "When two vowels go walking, the first one does the talking!",
+        "storyType": "vowelteam",
+        "story": [
+          {
+            "word": "rain",
+            "talkIdx": 1,
+            "quietIdx": 2
+          },
+          {
+            "word": "day",
+            "talkIdx": 1,
+            "quietIdx": 2,
+            "note": "Here, \"y\" acts like a vowel! We write \"ay\" at the end of a word, but \"ai\" in the middle — like in \"rain\"!"
+          }
         ],
-        families: [
-          { label: 'ai words', words: ['rain','wait','mail','sail','tail','train','brain','chain','plain','snail'] },
-          { label: 'ay words', words: ['play','stay','day','way','say','clay','spray','tray','stray','sway'] },
-          { label: 'ee words', words: ['feet','need','seed','tree','free','sleep','sweep','green','screen','street'] },
-          { label: 'ea words', words: ['dream','leaf','seat','meat','beach','reach','teach','steam','cream','wheat'] },
-          { label: 'oa · ow words', words: ['boat','coat','road','load','snow','flow','crow','grow','below','elbow'] },
+        "families": [
+          {
+            "label": "ai words",
+            "words": [
+              "rain",
+              "wait",
+              "mail",
+              "sail",
+              "tail",
+              "train",
+              "brain",
+              "chain",
+              "plain",
+              "snail"
+            ]
+          },
+          {
+            "label": "ay words",
+            "words": [
+              "play",
+              "stay",
+              "day",
+              "way",
+              "say",
+              "clay",
+              "spray",
+              "tray",
+              "stray",
+              "sway"
+            ]
+          }
         ],
-        quizzes: [
-          { q: 'Which word rhymes with RAIN?', audio: 'Which word rhymes with rain?', options: ['ran','run','pen','pain'], answer: 'pain' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. mail', options: ['mail','muil','meil','moil'], answer: 'mail' },
-          { q: 'rain, wait, mail — which word belongs with these words?', audio: 'rain, wait, mail — which word belongs with these words?', options: ['eight','cake','day','tail'], answer: 'tail' },
-          { q: 'Which word rhymes with PLAY?', audio: 'Which word rhymes with play?', options: ['goat','seed','cloud','stay'], answer: 'stay' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. day', options: ['doy','dey','duy','day'], answer: 'day' },
-          { q: 'play, stay, day — which word belongs with these words?', audio: 'play, stay, day — which word belongs with these words?', options: ['coat','train','way','moon'], answer: 'way' },
-          { q: 'Which word rhymes with FEET?', audio: 'Which word rhymes with feet?', options: ['spoon','cloud','meet','road'], answer: 'meet' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. seed', options: ['sued','seed','soed','sead'], answer: 'seed' },
-          { q: 'feet, seed, tree — select ALL words that belong with these words.', audio: 'feet, seed, tree — select all words that belong with these words.', options: ['home','free','chief','sell'], answer: 'chief, free' },
-          { q: 'Which word rhymes with DREAM?', audio: 'Which word rhymes with dream?', options: ['stream','light','stone','bread'], answer: 'stream' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. seat', options: ['soat','suat','sead','seat'], answer: 'seat' },
-          { q: 'dream, leaf, seat — which word belongs with these words?', audio: 'dream, leaf, seat — which word belongs with these words?', options: ['brick','meat','float','shirt'], answer: 'meat' },
-          { q: 'Which word rhymes with BOAT?', audio: 'Which word rhymes with boat?', options: ['tune','fish','coat','sand'], answer: 'coat' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. road', options: ['read','road','ruad','rod'], answer: 'road' },
-          { q: 'boat, coat, road — which word belongs with these words?', audio: 'boat, coat, road — which word belongs with these words?', options: ['seed','load','brush','frog'], answer: 'load' }
-]
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. mail",
+            "options": [
+              "mail",
+              "muil",
+              "meil",
+              "moil"
+            ],
+            "answer": "mail",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. day",
+            "options": [
+              "doy",
+              "dey",
+              "duy",
+              "day"
+            ],
+            "answer": "day",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. chain",
+            "options": [
+              "chane",
+              "cheen",
+              "chain",
+              "chayn"
+            ],
+            "answer": "chain",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with RAIN?",
+            "audio": "Which word rhymes with rain?",
+            "options": [
+              "ran",
+              "run",
+              "pen",
+              "pain"
+            ],
+            "answer": "pain",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with PLAY?",
+            "audio": "Which word rhymes with play?",
+            "options": [
+              "goat",
+              "seed",
+              "cloud",
+              "stay"
+            ],
+            "answer": "stay",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🐌",
+                  "ans": "snail"
+                },
+                {
+                  "pre": "🚂",
+                  "ans": "train"
+                },
+                {
+                  "pre": "🌧️",
+                  "ans": "rain"
+                },
+                {
+                  "pre": "⛵",
+                  "ans": "sail"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "rain",
+                  "ans": "train"
+                },
+                {
+                  "pre": "play",
+                  "ans": "day"
+                },
+                {
+                  "pre": "snail",
+                  "ans": "tail"
+                },
+                {
+                  "pre": "stay",
+                  "ans": "way"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with TRAIN?",
+            "audio": "Which word rhymes with train?",
+            "options": [
+              "brain",
+              "barn",
+              "bean",
+              "born"
+            ],
+            "answer": "brain",
+            "sec": "P"
+          },
+          {
+            "q": "play, stay, day — which word belongs with these words?",
+            "audio": "play, stay, day — which word belongs with these words?",
+            "options": [
+              "spray",
+              "spoon",
+              "speed",
+              "spell"
+            ],
+            "answer": "spray",
+            "sec": "P"
+          },
+          {
+            "q": "rain, tail, train — select ALL words that belong with these words.",
+            "audio": "rain, tail, train — select all words that belong with these words.",
+            "options": [
+              "pen",
+              "plain",
+              "sail",
+              "sell"
+            ],
+            "answer": "sail, plain",
+            "sec": "P"
+          },
+          {
+            "q": "Unscramble the letters: n i a r t",
+            "audio": "Unscramble the letters: n i a r t",
+            "options": [
+              "trail",
+              "brain",
+              "drain",
+              "train"
+            ],
+            "answer": "train",
+            "sec": "P"
+          },
+          {
+            "q": "r ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "r, dash, n. It falls from the clouds.",
+            "options": [
+              "ai",
+              "ee",
+              "oa"
+            ],
+            "answer": "ai",
+            "sec": "U",
+            "pic": "🌧️"
+          },
+          {
+            "q": "tr ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "tr, dash, n. It runs on a track.",
+            "options": [
+              "ee",
+              "ai",
+              "ay"
+            ],
+            "answer": "ai",
+            "sec": "U",
+            "pic": "🚂"
+          },
+          {
+            "q": "sn ______ l",
+            "lead": "Fill in the missing letters.",
+            "item": "sn, dash, l. It has a shell and moves slowly.",
+            "options": [
+              "ai",
+              "ay",
+              "oa"
+            ],
+            "answer": "ai",
+            "sec": "U",
+            "pic": "🐌"
+          },
+          {
+            "q": "I like to ___ in the park.",
+            "lead": "Fill in the missing word.",
+            "item": "I like to dash in the park.",
+            "options": [
+              "play",
+              "plai",
+              "plae"
+            ],
+            "answer": "play",
+            "sec": "U"
+          },
+          {
+            "q": "Today is a sunny ___.",
+            "lead": "Fill in the missing word.",
+            "item": "Today is a sunny dash.",
+            "options": [
+              "dae",
+              "dai",
+              "day"
+            ],
+            "answer": "day",
+            "sec": "U"
+          }
+        ]
+      },
+      {
+        "id": "long_e_teams",
+        "name": "Long E Teams",
+        "icon": "🌳",
+        "desc": "ee, ea · feet, dream",
+        "rule": "Two vowels together — the first one speaks!",
+        "example": "When two vowels go walking, the first one does the talking!",
+        "storyType": "vowelteam",
+        "story": [
+          {
+            "word": "tree",
+            "talkIdx": 2,
+            "quietIdx": 3
+          },
+          {
+            "word": "dream",
+            "talkIdx": 2,
+            "quietIdx": 3
+          }
+        ],
+        "families": [
+          {
+            "label": "ee words",
+            "words": [
+              "feet",
+              "need",
+              "seed",
+              "tree",
+              "free",
+              "sleep",
+              "sweep",
+              "green",
+              "screen",
+              "street"
+            ]
+          },
+          {
+            "label": "ea words",
+            "words": [
+              "dream",
+              "leaf",
+              "seat",
+              "meat",
+              "beach",
+              "reach",
+              "teach",
+              "steam",
+              "cream",
+              "wheat"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. seed",
+            "options": [
+              "sued",
+              "seed",
+              "soed",
+              "sead"
+            ],
+            "answer": "seed",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. seat",
+            "options": [
+              "soat",
+              "suat",
+              "sead",
+              "seat"
+            ],
+            "answer": "seat",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. green",
+            "options": [
+              "grene",
+              "grein",
+              "green",
+              "grean"
+            ],
+            "answer": "green",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with FEET?",
+            "audio": "Which word rhymes with feet?",
+            "options": [
+              "spoon",
+              "cloud",
+              "meet",
+              "road"
+            ],
+            "answer": "meet",
+            "sec": "P"
+          },
+          {
+            "q": "feet, seed, tree — select ALL words that belong with these words.",
+            "audio": "feet, seed, tree — select all words that belong with these words.",
+            "options": [
+              "home",
+              "free",
+              "chief",
+              "sell"
+            ],
+            "answer": "chief, free",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with DREAM?",
+            "audio": "Which word rhymes with dream?",
+            "options": [
+              "stream",
+              "light",
+              "stone",
+              "bread"
+            ],
+            "answer": "stream",
+            "sec": "P"
+          },
+          {
+            "q": "dream, leaf, seat — which word belongs with these words?",
+            "audio": "dream, leaf, seat — which word belongs with these words?",
+            "options": [
+              "brick",
+              "meat",
+              "float",
+              "shirt"
+            ],
+            "answer": "meat",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🌱",
+                  "ans": "seed"
+                },
+                {
+                  "pre": "🍃",
+                  "ans": "leaf"
+                },
+                {
+                  "pre": "🌳",
+                  "ans": "tree"
+                },
+                {
+                  "pre": "🍦",
+                  "ans": "cream"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "tree",
+                  "ans": "free"
+                },
+                {
+                  "pre": "dream",
+                  "ans": "cream"
+                },
+                {
+                  "pre": "beach",
+                  "ans": "teach"
+                },
+                {
+                  "pre": "feet",
+                  "ans": "street"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with SEED?",
+            "audio": "Which word rhymes with seed?",
+            "options": [
+              "nod",
+              "need",
+              "nest",
+              "noon"
+            ],
+            "answer": "need",
+            "sec": "P"
+          },
+          {
+            "q": "I can ___ with my eyes.",
+            "lead": "Fill in the missing word.",
+            "item": "I can dash with my eyes.",
+            "options": [
+              "see",
+              "sea",
+              "sae"
+            ],
+            "answer": "see",
+            "sec": "U"
+          },
+          {
+            "q": "tr ______",
+            "lead": "Fill in the missing letters.",
+            "item": "tr, dash. It grows leaves.",
+            "options": [
+              "ee",
+              "ai",
+              "oa"
+            ],
+            "answer": "ee",
+            "sec": "U",
+            "pic": "🌳"
+          },
+          {
+            "q": "The ___ is wet and blue.",
+            "lead": "Fill in the missing word.",
+            "item": "The dash is wet and blue.",
+            "options": [
+              "sea",
+              "see",
+              "sey"
+            ],
+            "answer": "sea",
+            "sec": "U"
+          },
+          {
+            "q": "gr ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "gr, dash, n. It is the color of grass.",
+            "options": [
+              "ee",
+              "ea",
+              "ai"
+            ],
+            "answer": "ee",
+            "sec": "U",
+            "pic": "🟩"
+          },
+          {
+            "q": "We go to the ___ to build sandcastles.",
+            "lead": "Fill in the missing word.",
+            "item": "We go to the dash to build sandcastles.",
+            "options": [
+              "beatch",
+              "beetch",
+              "beach"
+            ],
+            "answer": "beach",
+            "sec": "U",
+            "pic": "🏖️"
+          }
+        ]
+      },
+      {
+        "id": "long_o_teams",
+        "name": "Long O Teams",
+        "icon": "🛶",
+        "desc": "oa, ow · boat, snow",
+        "rule": "Two vowels together — the first one speaks!",
+        "example": "When two vowels go walking, the first one does the talking!",
+        "storyType": "vowelteam",
+        "story": [
+          {
+            "word": "boat",
+            "talkIdx": 1,
+            "quietIdx": 2
+          },
+          {
+            "word": "snow",
+            "talkIdx": 2,
+            "quietIdx": 3,
+            "note": "Here, \"w\" acts like a vowel! We write \"ow\" at the end of a word, but \"oa\" in the middle — like in \"boat\"!"
+          }
+        ],
+        "families": [
+          {
+            "label": "oa · ow words",
+            "words": [
+              "boat",
+              "coat",
+              "road",
+              "load",
+              "snow",
+              "flow",
+              "crow",
+              "grow",
+              "below",
+              "elbow"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. road",
+            "options": [
+              "read",
+              "road",
+              "ruad",
+              "rod"
+            ],
+            "answer": "road",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. coat",
+            "options": [
+              "coate",
+              "cote",
+              "coat",
+              "coet"
+            ],
+            "answer": "coat",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. snow",
+            "options": [
+              "sno",
+              "snow",
+              "snoe",
+              "snoa"
+            ],
+            "answer": "snow",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with BOAT?",
+            "audio": "Which word rhymes with boat?",
+            "options": [
+              "tune",
+              "fish",
+              "coat",
+              "sand"
+            ],
+            "answer": "coat",
+            "sec": "P"
+          },
+          {
+            "q": "boat, coat, road — which word belongs with these words?",
+            "audio": "boat, coat, road — which word belongs with these words?",
+            "options": [
+              "seed",
+              "load",
+              "brush",
+              "frog"
+            ],
+            "answer": "load",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🧥",
+                  "ans": "coat"
+                },
+                {
+                  "pre": "🛣️",
+                  "ans": "road"
+                },
+                {
+                  "pre": "❄️",
+                  "ans": "snow"
+                },
+                {
+                  "pre": "🚤",
+                  "ans": "boat"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "boat",
+                  "ans": "coat"
+                },
+                {
+                  "pre": "road",
+                  "ans": "load"
+                },
+                {
+                  "pre": "snow",
+                  "ans": "flow"
+                },
+                {
+                  "pre": "crow",
+                  "ans": "grow"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with SNOW?",
+            "audio": "Which word rhymes with snow?",
+            "options": [
+              "flow",
+              "float",
+              "flew",
+              "flaw"
+            ],
+            "answer": "flow",
+            "sec": "P"
+          },
+          {
+            "q": "snow, flow, grow — select ALL words that belong with these words.",
+            "audio": "snow, flow, grow — select all words that belong with these words.",
+            "options": [
+              "clown",
+              "below",
+              "cow",
+              "crow"
+            ],
+            "answer": "crow, below",
+            "sec": "P"
+          },
+          {
+            "q": "Unscramble the letters: o a b t",
+            "audio": "Unscramble the letters: o a b t",
+            "options": [
+              "bath",
+              "boot",
+              "bolt",
+              "boat"
+            ],
+            "answer": "boat",
+            "sec": "P"
+          },
+          {
+            "q": "b ______ t",
+            "lead": "Fill in the missing letters.",
+            "item": "b, dash, t. It floats on water.",
+            "options": [
+              "oa",
+              "ai",
+              "ee"
+            ],
+            "answer": "oa",
+            "sec": "U",
+            "pic": "⛵"
+          },
+          {
+            "q": "sn ______",
+            "lead": "Fill in the missing letters.",
+            "item": "sn, dash. It is cold and white and falls in winter.",
+            "options": [
+              "ow",
+              "ew",
+              "oa"
+            ],
+            "answer": "ow",
+            "sec": "U",
+            "pic": "❄️"
+          },
+          {
+            "q": "I wear a warm ___ in winter.",
+            "lead": "Fill in the missing word.",
+            "item": "I wear a warm dash in winter.",
+            "options": [
+              "coat",
+              "coet",
+              "cote"
+            ],
+            "answer": "coat",
+            "sec": "U",
+            "pic": "🧥"
+          },
+          {
+            "q": "A seed will ___ into a plant.",
+            "lead": "Fill in the missing word.",
+            "item": "A seed will dash into a plant.",
+            "options": [
+              "groe",
+              "grow",
+              "groa"
+            ],
+            "answer": "grow",
+            "sec": "U",
+            "pic": "🌱"
+          },
+          {
+            "q": "The car drives on the ___.",
+            "lead": "Fill in the missing word.",
+            "item": "The car drives on the dash.",
+            "options": [
+              "roed",
+              "road",
+              "roud"
+            ],
+            "answer": "road",
+            "sec": "U",
+            "pic": "🛣️"
+          }
+        ]
       },
       {
         "id": "y_vowel",
@@ -6890,82 +7654,1120 @@ const LEVELS = [
         ]
       },
       {
-        id: 'bossy_r',
-        name: 'Bossy R',
-        icon: '👑',
-        desc: 'ar, or, er, ir, ur · star, corn, bird',
-        rule: 'R is bossy — it changes the vowel sound!',
-        example: 'The R takes over — star · corn · fern · bird · burn',
-        storyType: 'reveal',
-        story: [
-          { mode: 'bossy', word: 'star', vowelIdx: 2, rIdx: 3 },
-          { mode: 'bossy', word: 'corn', vowelIdx: 1, rIdx: 2 },
-          { mode: 'bossy', word: 'fern', vowelIdx: 1, rIdx: 2 },
-          { mode: 'bossy', word: 'bird', vowelIdx: 1, rIdx: 2 },
-          { mode: 'bossy', word: 'burn', vowelIdx: 1, rIdx: 2 }
+        "id": "bossy_r",
+        "name": "AR and OR",
+        "icon": "👑",
+        "desc": "ar, or · star, corn",
+        "rule": "R is bossy — it changes the vowel sound!",
+        "example": "The R takes over — star · corn · fern · bird · burn",
+        "storyType": "reveal",
+        "story": [
+          {
+            "mode": "bossy",
+            "word": "star",
+            "vowelIdx": 2,
+            "rIdx": 3
+          },
+          {
+            "mode": "bossy",
+            "word": "corn",
+            "vowelIdx": 1,
+            "rIdx": 2
+          }
         ],
-        families: [
-          { label: 'ar words', words: ['star','farm','bark','card','hard','park','dark','sharp','scarf','marsh'] },
-          { label: 'or words', words: ['corn','fort','born','port','sort','sport','storm','short','torch','north'] },
-          { label: 'er words', words: ['fern','her','verb','herd','stern','germ','term','perch','nerve','verse'] },
-          { label: 'ir words', words: ['bird','girl','stir','first','shirt','third','birth','chirp','swirl','twirl'] },
-          { label: 'ur words', words: ['burn','turn','hurt','curl','surf','purse','burst','nurse','curve','turkey'] },
+        "families": [
+          {
+            "label": "ar words",
+            "words": [
+              "star",
+              "farm",
+              "bark",
+              "card",
+              "hard",
+              "park",
+              "dark",
+              "sharp",
+              "scarf",
+              "marsh"
+            ]
+          },
+          {
+            "label": "or words",
+            "words": [
+              "corn",
+              "fort",
+              "born",
+              "port",
+              "sort",
+              "sport",
+              "storm",
+              "short",
+              "torch",
+              "north"
+            ]
+          }
         ],
-        quizzes: [
-          { q: 'Which word rhymes with STAR?', audio: 'Which word rhymes with star?', options: ['fern','jar','north','port'], answer: 'jar' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. bark', options: ['berk','burk','bork','bark'], answer: 'bark' },
-          { q: 'star, farm, bark — which word belongs with these words?', audio: 'star, farm, bark — which word belongs with these words?', options: ['fern','corn','storm','card'], answer: 'card' },
-          { q: 'Which word rhymes with CORN?', audio: 'Which word rhymes with corn?', options: ['brick','thorn','spoon','plant'], answer: 'thorn' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. born', options: ['boen','bern','born','burn'], answer: 'born' },
-          { q: 'corn, fort, born — which word belongs with these words?', audio: 'corn, fort, born — which word belongs with these words?', options: ['harsh','herd','port','yard'], answer: 'port' },
-          { q: 'Which word rhymes with FERN?', audio: 'Which word rhymes with fern?', options: ['cloud','beach','stern','stone'], answer: 'stern' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. verb', options: ['vorb','varb','verb','vurb'], answer: 'verb' },
-          { q: 'fern, her, verb — which word belongs with these words?', audio: 'fern, her, verb — which word belongs with these words?', options: ['bird','yard','herd','hard'], answer: 'herd' },
-          { q: 'Find ALL words that rhyme with BIRD.', audio: 'Find all words that rhyme with bird.', options: ['word','third','nerd','lord'], answer: 'word, third, nerd' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. stir', options: ['suir','seir','stir','soir'], answer: 'stir' },
-          { q: 'bird, girl, stir — which word belongs with these words?', audio: 'bird, girl, stir — which word belongs with these words?', options: ['shard','corn','yard','first'], answer: 'first' },
-          { q: 'Which word rhymes with BURN?', audio: 'Which word rhymes with burn?', options: ['turn','spoon','beach','card'], answer: 'turn' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. hurt', options: ['hort','hert','hart','hurt'], answer: 'hurt' },
-          { q: 'burn, turn, curl — which word belongs with these words?', audio: 'burn, turn, curl — which word belongs with these words?', options: ['sword','third','surf','ward'], answer: 'surf' }
-]
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. bark",
+            "options": [
+              "berk",
+              "burk",
+              "bork",
+              "bark"
+            ],
+            "answer": "bark",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. born",
+            "options": [
+              "boen",
+              "bern",
+              "born",
+              "burn"
+            ],
+            "answer": "born",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. farm",
+            "options": [
+              "fram",
+              "furm",
+              "farm",
+              "ferm"
+            ],
+            "answer": "farm",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with STAR?",
+            "audio": "Which word rhymes with star?",
+            "options": [
+              "fern",
+              "jar",
+              "north",
+              "port"
+            ],
+            "answer": "jar",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with CORN?",
+            "audio": "Which word rhymes with corn?",
+            "options": [
+              "brick",
+              "thorn",
+              "spoon",
+              "plant"
+            ],
+            "answer": "thorn",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "⭐",
+                  "ans": "star"
+                },
+                {
+                  "pre": "🌽",
+                  "ans": "corn"
+                },
+                {
+                  "pre": "🏞️",
+                  "ans": "park"
+                },
+                {
+                  "pre": "🍴",
+                  "ans": "fork"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "card",
+                  "ans": "yard"
+                },
+                {
+                  "pre": "corn",
+                  "ans": "thorn"
+                },
+                {
+                  "pre": "fork",
+                  "ans": "cork"
+                },
+                {
+                  "pre": "star",
+                  "ans": "jar"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "star, farm, bark — select ALL words that belong with these words.",
+            "audio": "star, farm, bark — select all words that belong with these words.",
+            "options": [
+              "fern",
+              "park",
+              "corn",
+              "card"
+            ],
+            "answer": "card, park",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with FORT?",
+            "audio": "Which word rhymes with fort?",
+            "options": [
+              "pert",
+              "part",
+              "port",
+              "punt"
+            ],
+            "answer": "port",
+            "sec": "P"
+          },
+          {
+            "q": "corn, fort, born — which word belongs with these words?",
+            "audio": "corn, fort, born — which word belongs with these words?",
+            "options": [
+              "star",
+              "stir",
+              "storm",
+              "stern"
+            ],
+            "answer": "storm",
+            "sec": "P"
+          },
+          {
+            "q": "c ______",
+            "lead": "Fill in the missing letters.",
+            "item": "c, dash. You drive it.",
+            "options": [
+              "ar",
+              "or",
+              "er"
+            ],
+            "answer": "ar",
+            "sec": "U",
+            "pic": "🚗"
+          },
+          {
+            "q": "f ______ k",
+            "lead": "Fill in the missing letters.",
+            "item": "f, dash, k. You eat with it.",
+            "options": [
+              "or",
+              "ar",
+              "ir"
+            ],
+            "answer": "or",
+            "sec": "U",
+            "pic": "🍴"
+          },
+          {
+            "q": "The ___ is a bright star in the sky.",
+            "lead": "Fill in the missing word.",
+            "item": "The dash is a bright star in the sky.",
+            "options": [
+              "star",
+              "stor",
+              "stur"
+            ],
+            "answer": "star",
+            "sec": "U"
+          },
+          {
+            "q": "f ______ m",
+            "lead": "Fill in the missing letters.",
+            "item": "f, dash, m. Cows live on it.",
+            "options": [
+              "ar",
+              "or",
+              "er"
+            ],
+            "answer": "ar",
+            "sec": "U",
+            "pic": "🚜"
+          },
+          {
+            "q": "A dog can ___ loudly.",
+            "lead": "Fill in the missing word.",
+            "item": "A dog can dash loudly.",
+            "options": [
+              "bark",
+              "burk",
+              "bork"
+            ],
+            "answer": "bark",
+            "sec": "U"
+          }
+        ]
       },
       {
-        id: 'diphthongs',
-        name: 'Diphthongs',
-        icon: '🎢',
-        desc: 'oi, oy, ou, ow · coin, toy, cloud, howl',
-        rule: 'Your mouth slides from one sound to another!',
-        example: 'Feel the glide — coin · toy · cloud · howl',
-        storyType: 'blend',
-        storyUnits: [
-          { letters: 'oi', words: ['coin','soil','foil'] },
-          { letters: 'oy', words: ['toy','boy','joy'], note: "Sometimes the same sound is spelled a different way — at the end of a word, oi becomes oy!" },
-          { letters: 'ou', words: ['cloud','shout','round'] },
-          { letters: 'ow', words: ['howl','crown','brown'], note: "Sometimes the same sound is spelled a different way — at the end of a word, ou becomes ow!" }
+        "id": "bossy_r_er_ir_ur",
+        "name": "ER, IR and UR",
+        "icon": "🐦",
+        "desc": "er, ir, ur · fern, bird, burn",
+        "rule": "R is bossy — it changes the vowel sound!",
+        "example": "The R takes over — star · corn · fern · bird · burn",
+        "storyType": "reveal",
+        "story": [
+          {
+            "mode": "bossy",
+            "word": "fern",
+            "vowelIdx": 1,
+            "rIdx": 2
+          },
+          {
+            "mode": "bossy",
+            "word": "bird",
+            "vowelIdx": 1,
+            "rIdx": 2
+          },
+          {
+            "mode": "bossy",
+            "word": "burn",
+            "vowelIdx": 1,
+            "rIdx": 2
+          }
         ],
-        families: [
-          { label: 'oi words', words: ['coin','soil','foil','boil','coil','join','point','moist','avoid','appoint'] },
-          { label: 'oy words', words: ['toy','boy','joy','ploy','coy','Roy','royal','loyal','enjoy','destroy'] },
-          { label: 'ou words', words: ['cloud','shout','round','found','mouth','about','proud','sound','ground','sprout'] },
-          { label: 'ow words', words: ['howl','crown','brown','town','gown','down','growl','frown','clown','drown'] },
+        "families": [
+          {
+            "label": "er words",
+            "words": [
+              "fern",
+              "her",
+              "verb",
+              "herd",
+              "stern",
+              "germ",
+              "term",
+              "perch",
+              "nerve",
+              "verse"
+            ]
+          },
+          {
+            "label": "ir words",
+            "words": [
+              "bird",
+              "girl",
+              "stir",
+              "first",
+              "shirt",
+              "third",
+              "birth",
+              "chirp",
+              "swirl",
+              "twirl"
+            ]
+          },
+          {
+            "label": "ur words",
+            "words": [
+              "burn",
+              "turn",
+              "hurt",
+              "curl",
+              "surf",
+              "purse",
+              "burst",
+              "nurse",
+              "curve",
+              "turkey"
+            ]
+          }
         ],
-        quizzes: [
-          { q: 'Which word rhymes with COIN?', audio: 'Which word rhymes with coin?', options: ['shout','Roy','join','clown'], answer: 'join' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. foil', options: ['fuil','fol','foil','feil'], answer: 'foil' },
-          { q: 'coin, soil, foil — which word belongs with these words?', audio: 'coin, soil, foil — which word belongs with these words?', options: ['loud','town','boil','crowd'], answer: 'boil' },
-          { q: 'Which word rhymes with TOY?', audio: 'Which word rhymes with toy?', options: ['boy','chair','spoon','rain'], answer: 'boy' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. joy', options: ['jey','jow','juy','joy'], answer: 'joy' },
-          { q: 'toy, boy, joy — which word belongs with these words?', audio: 'toy, boy, joy — which word belongs with these words?', options: ['ploy','train','cloud','slide'], answer: 'ploy' },
-          { q: 'Which word rhymes with CLOUD?', audio: 'Which word rhymes with cloud?', options: ['seed','beach','loud','train'], answer: 'loud' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. round', options: ['round','reund','ruund','rand'], answer: 'round' },
-          { q: 'cloud, shout, round — which word belongs with these words?', audio: 'cloud, shout, round — which word belongs with these words?', options: ['chair','found','green','smile'], answer: 'found' },
-          { q: 'Which word rhymes with HOWL?', audio: 'Which word rhymes with howl?', options: ['horse','swing','cake','owl'], answer: 'owl' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. brown', options: ['boown','brown','buown','beown'], answer: 'brown' },
-          { q: 'howl, crown, brown — which word belongs with these words?', audio: 'howl, crown, brown — which word belongs with these words?', options: ['spoon','town','chair','train'], answer: 'town' },
-          { q: 'Choose the words with the same vowel team as COIN.', audio: 'Choose the words with the same vowel team as coin.', options: ['join','soil','toy','joy'], answer: 'soil, join' },
-          { q: 'Which word ends the same way as TOY?', audio: 'Which word ends the same way as toy?', options: ['boy','proud','appoint','coin'], answer: 'boy' },
-          { q: 'cloud, shout, round — select ALL words that belong with these words.', audio: 'cloud, shout, round — select all words that belong with these words.', options: ['pot','out','count','loud'], answer: 'loud, count, out' }
-]
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. verb",
+            "options": [
+              "vorb",
+              "varb",
+              "verb",
+              "vurb"
+            ],
+            "answer": "verb",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. stir",
+            "options": [
+              "suir",
+              "seir",
+              "stir",
+              "soir"
+            ],
+            "answer": "stir",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. hurt",
+            "options": [
+              "hort",
+              "hert",
+              "hart",
+              "hurt"
+            ],
+            "answer": "hurt",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with FERN?",
+            "audio": "Which word rhymes with fern?",
+            "options": [
+              "cloud",
+              "beach",
+              "stern",
+              "stone"
+            ],
+            "answer": "stern",
+            "sec": "P"
+          },
+          {
+            "q": "fern, her, verb — which word belongs with these words?",
+            "audio": "fern, her, verb — which word belongs with these words?",
+            "options": [
+              "bird",
+              "yard",
+              "herd",
+              "hard"
+            ],
+            "answer": "herd",
+            "sec": "P"
+          },
+          {
+            "q": "Find ALL words that rhyme with BIRD.",
+            "audio": "Find all words that rhyme with bird.",
+            "options": [
+              "word",
+              "third",
+              "nerd",
+              "lord"
+            ],
+            "answer": "word, third, nerd",
+            "sec": "P"
+          },
+          {
+            "q": "bird, girl, stir — which word belongs with these words?",
+            "audio": "bird, girl, stir — which word belongs with these words?",
+            "options": [
+              "shard",
+              "corn",
+              "yard",
+              "first"
+            ],
+            "answer": "first",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with BURN?",
+            "audio": "Which word rhymes with burn?",
+            "options": [
+              "turn",
+              "spoon",
+              "beach",
+              "card"
+            ],
+            "answer": "turn",
+            "sec": "P"
+          },
+          {
+            "q": "burn, turn, curl — which word belongs with these words?",
+            "audio": "burn, turn, curl — which word belongs with these words?",
+            "options": [
+              "sword",
+              "third",
+              "surf",
+              "ward"
+            ],
+            "answer": "surf",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🌿",
+                  "ans": "fern"
+                },
+                {
+                  "pre": "👧",
+                  "ans": "girl"
+                },
+                {
+                  "pre": "👕",
+                  "ans": "shirt"
+                },
+                {
+                  "pre": "🦃",
+                  "ans": "turkey"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to its bossy R letters.",
+            "audio": "Match each word to its bossy R letters.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "her",
+                  "ans": "er"
+                },
+                {
+                  "pre": "bird",
+                  "ans": "ir"
+                },
+                {
+                  "pre": "turn",
+                  "ans": "ur"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "b ______ d",
+            "lead": "Fill in the missing letters.",
+            "item": "b, dash, d. It can fly.",
+            "options": [
+              "ir",
+              "ar",
+              "or"
+            ],
+            "answer": "ir",
+            "sec": "U",
+            "pic": "🐦"
+          },
+          {
+            "q": "f ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "f, dash, n. It is a green plant with feathery leaves.",
+            "options": [
+              "ir",
+              "ur",
+              "er"
+            ],
+            "answer": "er",
+            "sec": "U",
+            "pic": "🌿"
+          },
+          {
+            "q": "sh ______ t",
+            "lead": "Fill in the missing letters.",
+            "item": "sh, dash, t. You wear it on your body.",
+            "options": [
+              "ir",
+              "er",
+              "ur"
+            ],
+            "answer": "ir",
+            "sec": "U",
+            "pic": "👕"
+          },
+          {
+            "q": "n ______ se",
+            "lead": "Fill in the missing letters.",
+            "item": "n, dash, se. She helps sick people feel better.",
+            "options": [
+              "er",
+              "ir",
+              "ur"
+            ],
+            "answer": "ur",
+            "sec": "U",
+            "pic": "🩺"
+          },
+          {
+            "q": "Our Thanksgiving bird is a big ___.",
+            "lead": "Fill in the missing word.",
+            "item": "Our Thanksgiving bird is a big dash.",
+            "options": [
+              "tirkey",
+              "terkey",
+              "turkey"
+            ],
+            "answer": "turkey",
+            "sec": "U",
+            "pic": "🦃"
+          }
+        ]
+      },
+      {
+        "id": "diphthongs",
+        "name": "OI and OY",
+        "icon": "🪙",
+        "desc": "oi, oy · coin, toy",
+        "rule": "Your mouth slides from one sound to another!",
+        "example": "Feel the glide — coin · toy · cloud · howl",
+        "storyType": "blend",
+        "storyUnits": [
+          {
+            "letters": "oi",
+            "words": [
+              "coin",
+              "soil",
+              "foil"
+            ]
+          },
+          {
+            "letters": "oy",
+            "words": [
+              "toy",
+              "boy",
+              "joy"
+            ],
+            "note": "Sometimes the same sound is spelled a different way — at the end of a word, oi becomes oy!"
+          }
+        ],
+        "families": [
+          {
+            "label": "oi words",
+            "words": [
+              "coin",
+              "soil",
+              "foil",
+              "boil",
+              "coil",
+              "join",
+              "point",
+              "moist",
+              "avoid",
+              "appoint"
+            ]
+          },
+          {
+            "label": "oy words",
+            "words": [
+              "toy",
+              "boy",
+              "joy",
+              "ploy",
+              "coy",
+              "Roy",
+              "royal",
+              "loyal",
+              "enjoy",
+              "destroy"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. foil",
+            "options": [
+              "fuil",
+              "fol",
+              "foil",
+              "feil"
+            ],
+            "answer": "foil",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. joy",
+            "options": [
+              "jey",
+              "jow",
+              "juy",
+              "joy"
+            ],
+            "answer": "joy",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. boil",
+            "options": [
+              "boyl",
+              "buil",
+              "boel",
+              "boil"
+            ],
+            "answer": "boil",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with COIN?",
+            "audio": "Which word rhymes with coin?",
+            "options": [
+              "shout",
+              "Roy",
+              "join",
+              "clown"
+            ],
+            "answer": "join",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with TOY?",
+            "audio": "Which word rhymes with toy?",
+            "options": [
+              "boy",
+              "chair",
+              "spoon",
+              "rain"
+            ],
+            "answer": "boy",
+            "sec": "P"
+          },
+          {
+            "q": "Choose the words with the same vowel team as COIN.",
+            "audio": "Choose the words with the same vowel team as coin.",
+            "options": [
+              "join",
+              "soil",
+              "toy",
+              "joy"
+            ],
+            "answer": "soil, join",
+            "sec": "P"
+          },
+          {
+            "q": "Which word ends the same way as TOY?",
+            "audio": "Which word ends the same way as toy?",
+            "options": [
+              "boy",
+              "proud",
+              "appoint",
+              "coin"
+            ],
+            "answer": "boy",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🪙",
+                  "ans": "coin"
+                },
+                {
+                  "pre": "🧸",
+                  "ans": "toy"
+                },
+                {
+                  "pre": "👦",
+                  "ans": "boy"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "coin",
+                  "ans": "join"
+                },
+                {
+                  "pre": "soil",
+                  "ans": "foil"
+                },
+                {
+                  "pre": "toy",
+                  "ans": "boy"
+                },
+                {
+                  "pre": "royal",
+                  "ans": "loyal"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "toy, boy, joy — select ALL words that belong with these words.",
+            "audio": "toy, boy, joy — select all words that belong with these words.",
+            "options": [
+              "destroy",
+              "enjoy",
+              "coin",
+              "soil"
+            ],
+            "answer": "enjoy, destroy",
+            "sec": "P"
+          },
+          {
+            "q": "c ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "c, dash, n. It is money.",
+            "options": [
+              "oi",
+              "ou",
+              "ow"
+            ],
+            "answer": "oi",
+            "sec": "U",
+            "pic": "🪙"
+          },
+          {
+            "q": "The ___ plays with a toy.",
+            "lead": "Fill in the missing word.",
+            "item": "The dash plays with a toy.",
+            "options": [
+              "boy",
+              "boi",
+              "bou"
+            ],
+            "answer": "boy",
+            "sec": "U"
+          },
+          {
+            "q": "j ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "j, dash, n. It means to come together.",
+            "options": [
+              "ou",
+              "oi",
+              "oy"
+            ],
+            "answer": "oi",
+            "sec": "U"
+          },
+          {
+            "q": "I am so happy. I feel pure ___.",
+            "lead": "Fill in the missing word.",
+            "item": "I am so happy. I feel pure dash.",
+            "options": [
+              "jou",
+              "joi",
+              "joy"
+            ],
+            "answer": "joy",
+            "sec": "U"
+          },
+          {
+            "q": "Hot water will ___ in the pot.",
+            "lead": "Fill in the missing word.",
+            "item": "Hot water will dash in the pot.",
+            "options": [
+              "boil",
+              "boyl",
+              "boel"
+            ],
+            "answer": "boil",
+            "sec": "U",
+            "pic": "🍲"
+          }
+        ]
+      },
+      {
+        "id": "ou_ow",
+        "name": "OU and OW",
+        "icon": "☁️",
+        "desc": "ou, ow · cloud, howl",
+        "rule": "Your mouth slides from one sound to another!",
+        "example": "Feel the glide — coin · toy · cloud · howl",
+        "storyType": "blend",
+        "storyUnits": [
+          {
+            "letters": "ou",
+            "words": [
+              "cloud",
+              "shout",
+              "round"
+            ]
+          },
+          {
+            "letters": "ow",
+            "words": [
+              "howl",
+              "crown",
+              "brown"
+            ],
+            "note": "Sometimes the same sound is spelled a different way — at the end of a word, ou becomes ow!"
+          }
+        ],
+        "families": [
+          {
+            "label": "ou words",
+            "words": [
+              "cloud",
+              "shout",
+              "round",
+              "found",
+              "mouth",
+              "about",
+              "proud",
+              "sound",
+              "ground",
+              "sprout"
+            ]
+          },
+          {
+            "label": "ow words",
+            "words": [
+              "howl",
+              "crown",
+              "brown",
+              "town",
+              "gown",
+              "down",
+              "growl",
+              "frown",
+              "clown",
+              "drown"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. round",
+            "options": [
+              "round",
+              "reund",
+              "ruund",
+              "rand"
+            ],
+            "answer": "round",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. brown",
+            "options": [
+              "boown",
+              "brown",
+              "buown",
+              "beown"
+            ],
+            "answer": "brown",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. mouth",
+            "options": [
+              "mowth",
+              "mouth",
+              "muoth",
+              "mouf"
+            ],
+            "answer": "mouth",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with CLOUD?",
+            "audio": "Which word rhymes with cloud?",
+            "options": [
+              "seed",
+              "beach",
+              "loud",
+              "train"
+            ],
+            "answer": "loud",
+            "sec": "P"
+          },
+          {
+            "q": "cloud, shout, round — which word belongs with these words?",
+            "audio": "cloud, shout, round — which word belongs with these words?",
+            "options": [
+              "chair",
+              "found",
+              "green",
+              "smile"
+            ],
+            "answer": "found",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with HOWL?",
+            "audio": "Which word rhymes with howl?",
+            "options": [
+              "horse",
+              "swing",
+              "cake",
+              "owl"
+            ],
+            "answer": "owl",
+            "sec": "P"
+          },
+          {
+            "q": "howl, crown, brown — which word belongs with these words?",
+            "audio": "howl, crown, brown — which word belongs with these words?",
+            "options": [
+              "spoon",
+              "town",
+              "chair",
+              "train"
+            ],
+            "answer": "town",
+            "sec": "P"
+          },
+          {
+            "q": "cloud, shout, round — select ALL words that belong with these words.",
+            "audio": "cloud, shout, round — select all words that belong with these words.",
+            "options": [
+              "pot",
+              "out",
+              "count",
+              "loud"
+            ],
+            "answer": "loud, count, out",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "☁️",
+                  "ans": "cloud"
+                },
+                {
+                  "pre": "👑",
+                  "ans": "crown"
+                },
+                {
+                  "pre": "👄",
+                  "ans": "mouth"
+                },
+                {
+                  "pre": "🏙️",
+                  "ans": "town"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "cloud",
+                  "ans": "loud"
+                },
+                {
+                  "pre": "howl",
+                  "ans": "growl"
+                },
+                {
+                  "pre": "crown",
+                  "ans": "brown"
+                },
+                {
+                  "pre": "round",
+                  "ans": "sound"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "cl ______ d",
+            "lead": "Fill in the missing letters.",
+            "item": "cl, dash, d. It is in the sky.",
+            "options": [
+              "ou",
+              "oi",
+              "oy"
+            ],
+            "answer": "ou",
+            "sec": "U",
+            "pic": "☁️"
+          },
+          {
+            "q": "br ______ n",
+            "pic": "🟤",
+            "lead": "Fill in the missing letters.",
+            "item": "br, dash, n. The colour of mud.",
+            "options": [
+              "ow",
+              "oi",
+              "oy"
+            ],
+            "answer": "ow",
+            "sec": "U"
+          },
+          {
+            "q": "t ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "t, dash, n. A small city.",
+            "options": [
+              "ow",
+              "oy",
+              "oi"
+            ],
+            "answer": "ow",
+            "sec": "U",
+            "pic": "🏘️"
+          },
+          {
+            "q": "A circle is ___.",
+            "lead": "Fill in the missing word.",
+            "item": "A circle is dash.",
+            "options": [
+              "round",
+              "rownd",
+              "roond"
+            ],
+            "answer": "round",
+            "sec": "U"
+          },
+          {
+            "q": "We went to the ___ to buy food.",
+            "lead": "Fill in the missing word.",
+            "item": "We went to the dash to buy food.",
+            "options": [
+              "town",
+              "toun",
+              "toen"
+            ],
+            "answer": "town",
+            "sec": "U"
+          }
+        ]
       },
       {
         "id": "aw_au",
@@ -8604,41 +10406,537 @@ const LEVELS = [
 ]
       },
       {
-        id: 'oo_sounds',
-        name: 'OO Sounds',
-        icon: '🌙',
-        desc: 'moon vs book · two sounds, one spelling',
-        rule: 'OO can say two different things — listen carefully!',
-        example: 'Long OO: moon, food · Short OO: book, good',
-        storyType: 'soundchoice',
-        storySpelling: 'oo',
-        storyGroups: [
-          { sound: 'long oo', intro: "Sometimes oo says its LONG sound...", words: ['moon','food','pool'] },
-          { sound: 'short oo', intro: "But sometimes, the very same letters say a SHORT sound instead!", words: ['book','good','wood'] }
+        "id": "oo_sounds",
+        "name": "OO Sounds",
+        "icon": "🌙",
+        "desc": "moon vs book · two sounds, one spelling",
+        "rule": "OO can say two different things — listen carefully!",
+        "example": "Long OO: moon, food · Short OO: book, good",
+        "storyType": "soundchoice",
+        "storySpelling": "oo",
+        "storyGroups": [
+          {
+            "sound": "long oo",
+            "intro": "Sometimes oo says its LONG sound...",
+            "words": [
+              "moon",
+              "food",
+              "pool"
+            ]
+          },
+          {
+            "sound": "short oo",
+            "intro": "But sometimes, the very same letters say a SHORT sound instead!",
+            "words": [
+              "book",
+              "good",
+              "wood"
+            ]
+          }
         ],
-        families: [
-          { label: 'long oo (moon)', words: ['moon','food','pool','boot','tooth','drool','bloom','spoon','smooth','proof'] },
-          { label: 'short oo (book)', words: ['book','good','wood','foot','cook','hook','look','stood','shook','wool'] },
-          { label: 'ue · ew words (same /oo/ sound)', words: ['blue','glue','clue','true','flew','drew','brew','chew','threw','screw'] },
-          { label: 'ui · ou words', words: ['fruit','juice','suit','bruise','cruise','soup','group','youth','through','wound'] },
+        "families": [
+          {
+            "label": "long oo (moon)",
+            "words": [
+              "moon",
+              "food",
+              "pool",
+              "boot",
+              "tooth",
+              "drool",
+              "bloom",
+              "spoon",
+              "smooth",
+              "proof"
+            ]
+          },
+          {
+            "label": "short oo (book)",
+            "words": [
+              "book",
+              "good",
+              "wood",
+              "foot",
+              "cook",
+              "hook",
+              "look",
+              "stood",
+              "shook",
+              "wool"
+            ]
+          }
         ],
-        quizzes: [
-          { q: 'Which word rhymes with MOON?', audio: 'Which word rhymes with moon?', options: ['hook','soon','soup','threw'], answer: 'soon' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. pool', options: ['peol','pool','pol','puol'], answer: 'pool' },
-          { q: 'moon, food, boot — which word belongs with these words?', audio: 'moon, food, boot — which word belongs with these words?', options: ['glue','hook','through','drool'], answer: 'drool' },
-          { q: 'Which word rhymes with BOOK?', audio: 'Which word rhymes with book?', options: ['cloud','nook','train','spoon'], answer: 'nook' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. wood', options: ['wuod','wood','woad','weod'], answer: 'wood' },
-          { q: 'book, good, wood — which word belongs with these words?', audio: 'book, good, wood — which word belongs with these words?', options: ['bread','beach','smile','foot'], answer: 'foot' },
-          { q: 'Which word rhymes with BLUE?', audio: 'Which word rhymes with blue?', options: ['stone','brush','round','glue'], answer: 'glue' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. clue', options: ['cuue','clue','ceue','coue'], answer: 'clue' },
-          { q: 'blue, glue, clue — which word belongs with these words?', audio: 'blue, glue, clue — which word belongs with these words?', options: ['bread','true','spoon','cloud'], answer: 'true' },
-          { q: 'Which word rhymes with FRUIT?', audio: 'Which word rhymes with fruit?', options: ['chair','suit','stone','brush'], answer: 'suit' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. suit', options: ['sait','suit','soit','siet'], answer: 'suit' },
-          { q: 'fruit, juice, suit — which word belongs with these words?', audio: 'fruit, juice, suit — which word belongs with these words?', options: ['bruise','group','moon','school'], answer: 'bruise' },
-          { q: 'Which word does NOT have the same vowel sound as MOON?', audio: 'Which word does not have the same vowel sound as moon?', options: ['pool','book','boot','food'], answer: 'book' },
-          { q: 'Which word has the same vowel sound as BOOK?', audio: 'Which word has the same vowel sound as book?', options: ['moon','brew','proof','good'], answer: 'good' },
-          { q: 'blue, glue, clue — select ALL words that belong with these words.', audio: 'blue, glue, clue — select all words that belong with these words.', options: ['value','queue','true','new'], answer: 'value, true, queue' }
-]
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. pool",
+            "options": [
+              "peol",
+              "pool",
+              "pol",
+              "puol"
+            ],
+            "answer": "pool",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. wood",
+            "options": [
+              "wuod",
+              "wood",
+              "woad",
+              "weod"
+            ],
+            "answer": "wood",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. boot",
+            "options": [
+              "boet",
+              "bute",
+              "boot",
+              "bewt"
+            ],
+            "answer": "boot",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with MOON?",
+            "audio": "Which word rhymes with moon?",
+            "options": [
+              "hook",
+              "soon",
+              "soup",
+              "threw"
+            ],
+            "answer": "soon",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🌙",
+                  "ans": "moon"
+                },
+                {
+                  "pre": "📖",
+                  "ans": "book"
+                },
+                {
+                  "pre": "🥄",
+                  "ans": "spoon"
+                },
+                {
+                  "pre": "🪵",
+                  "ans": "wood"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with BOOK?",
+            "audio": "Which word rhymes with book?",
+            "options": [
+              "cloud",
+              "nook",
+              "train",
+              "spoon"
+            ],
+            "answer": "nook",
+            "sec": "P"
+          },
+          {
+            "q": "Which word does NOT have the same vowel sound as MOON?",
+            "audio": "Which word does not have the same vowel sound as moon?",
+            "options": [
+              "pool",
+              "book",
+              "boot",
+              "food"
+            ],
+            "answer": "book",
+            "sec": "P"
+          },
+          {
+            "q": "Which word has the same vowel sound as BOOK?",
+            "audio": "Which word has the same vowel sound as book?",
+            "options": [
+              "moon",
+              "brew",
+              "proof",
+              "good"
+            ],
+            "answer": "good",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "moon",
+                  "ans": "spoon"
+                },
+                {
+                  "pre": "book",
+                  "ans": "look"
+                },
+                {
+                  "pre": "wood",
+                  "ans": "good"
+                },
+                {
+                  "pre": "pool",
+                  "ans": "drool"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "moon, food, pool — select ALL words that belong with these words.",
+            "audio": "moon, food, pool — select all words that belong with these words.",
+            "options": [
+              "wood",
+              "boot",
+              "book",
+              "tooth"
+            ],
+            "answer": "boot, tooth",
+            "sec": "P"
+          },
+          {
+            "q": "m ______ n",
+            "lead": "Fill in the missing letters.",
+            "item": "m, dash, n. It shines at night.",
+            "options": [
+              "oo",
+              "ou",
+              "ai"
+            ],
+            "answer": "oo",
+            "sec": "U",
+            "pic": "🌙"
+          },
+          {
+            "q": "b ______ k",
+            "lead": "Fill in the missing letters.",
+            "item": "b, dash, k. You read it.",
+            "options": [
+              "oo",
+              "ou",
+              "oa"
+            ],
+            "answer": "oo",
+            "sec": "U",
+            "pic": "📖"
+          },
+          {
+            "q": "We swim in the ___.",
+            "lead": "Fill in the missing word.",
+            "item": "We swim in the dash.",
+            "options": [
+              "pool",
+              "pole",
+              "pull"
+            ],
+            "answer": "pool",
+            "sec": "U"
+          },
+          {
+            "q": "f ______ t",
+            "lead": "Fill in the missing letters.",
+            "item": "f, dash, t. You walk on them.",
+            "options": [
+              "oo",
+              "ou",
+              "ui"
+            ],
+            "answer": "oo",
+            "sec": "U",
+            "pic": "🦶"
+          },
+          {
+            "q": "The cow jumped over the ___.",
+            "lead": "Fill in the missing word.",
+            "item": "The cow jumped over the dash.",
+            "options": [
+              "moon",
+              "mean",
+              "mon"
+            ],
+            "answer": "moon",
+            "sec": "U"
+          }
+        ]
+      },
+      {
+        "id": "oo_same_sound",
+        "name": "UE, EW and UI",
+        "icon": "💙",
+        "desc": "ue, ew, ui · blue, flew, fruit",
+        "rule": "UE, EW and UI",
+        "example": "blue · flew · fruit · soup",
+        "families": [
+          {
+            "label": "ue · ew words (same /oo/ sound)",
+            "words": [
+              "blue",
+              "glue",
+              "clue",
+              "true",
+              "flew",
+              "drew",
+              "brew",
+              "chew",
+              "threw",
+              "screw"
+            ]
+          },
+          {
+            "label": "ui · ou words",
+            "words": [
+              "fruit",
+              "juice",
+              "suit",
+              "bruise",
+              "cruise",
+              "soup",
+              "group",
+              "youth",
+              "through",
+              "wound"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. clue",
+            "options": [
+              "cuue",
+              "clue",
+              "ceue",
+              "coue"
+            ],
+            "answer": "clue",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. suit",
+            "options": [
+              "sait",
+              "suit",
+              "soit",
+              "siet"
+            ],
+            "answer": "suit",
+            "sec": "L"
+          },
+          {
+            "q": "Find the word you hear.",
+            "audio": "Find the word you hear. chew",
+            "options": [
+              "chuw",
+              "chew",
+              "choo",
+              "chue"
+            ],
+            "answer": "chew",
+            "sec": "L"
+          },
+          {
+            "q": "Which word rhymes with BLUE?",
+            "audio": "Which word rhymes with blue?",
+            "options": [
+              "stone",
+              "brush",
+              "round",
+              "glue"
+            ],
+            "answer": "glue",
+            "sec": "P"
+          },
+          {
+            "q": "blue, glue, clue — which word belongs with these words?",
+            "audio": "blue, glue, clue — which word belongs with these words?",
+            "options": [
+              "bread",
+              "true",
+              "spoon",
+              "cloud"
+            ],
+            "answer": "true",
+            "sec": "P"
+          },
+          {
+            "q": "Which word rhymes with FRUIT?",
+            "audio": "Which word rhymes with fruit?",
+            "options": [
+              "chair",
+              "suit",
+              "stone",
+              "brush"
+            ],
+            "answer": "suit",
+            "sec": "P"
+          },
+          {
+            "q": "fruit, juice, suit — which word belongs with these words?",
+            "audio": "fruit, juice, suit — which word belongs with these words?",
+            "options": [
+              "bruise",
+              "group",
+              "moon",
+              "school"
+            ],
+            "answer": "bruise",
+            "sec": "P"
+          },
+          {
+            "q": "blue, glue, clue — select ALL words that belong with these words.",
+            "audio": "blue, glue, clue — select all words that belong with these words.",
+            "options": [
+              "value",
+              "queue",
+              "true",
+              "new"
+            ],
+            "answer": "value, true, queue",
+            "sec": "P"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🍎",
+                  "ans": "fruit"
+                },
+                {
+                  "pre": "🧃",
+                  "ans": "juice"
+                },
+                {
+                  "pre": "🥣",
+                  "ans": "soup"
+                },
+                {
+                  "pre": "💙",
+                  "ans": "blue"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Match each word to the word that rhymes with it.",
+            "audio": "Match each word to the word that rhymes with it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "blue",
+                  "ans": "true"
+                },
+                {
+                  "pre": "chew",
+                  "ans": "flew"
+                },
+                {
+                  "pre": "fruit",
+                  "ans": "suit"
+                },
+                {
+                  "pre": "cruise",
+                  "ans": "bruise"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "fr ______ t",
+            "lead": "Fill in the missing letters.",
+            "item": "fr, dash, t. An apple is this kind of food.",
+            "options": [
+              "ui",
+              "oo",
+              "ue"
+            ],
+            "answer": "ui",
+            "sec": "U",
+            "pic": "🍎"
+          },
+          {
+            "q": "gl ______",
+            "lead": "Fill in the missing letters.",
+            "item": "gl, dash. It sticks paper together.",
+            "options": [
+              "ui",
+              "ue",
+              "ew"
+            ],
+            "answer": "ue",
+            "sec": "U",
+            "pic": "🧴"
+          },
+          {
+            "q": "I like to drink orange ___.",
+            "lead": "Fill in the missing word.",
+            "item": "I like to drink orange dash.",
+            "options": [
+              "juice",
+              "juse",
+              "joose"
+            ],
+            "answer": "juice",
+            "sec": "U",
+            "pic": "🧃"
+          },
+          {
+            "q": "The sky is ___.",
+            "lead": "Fill in the missing word.",
+            "item": "The sky is dash.",
+            "options": [
+              "blue",
+              "blou",
+              "bloo"
+            ],
+            "answer": "blue",
+            "sec": "U",
+            "pic": "🌤️"
+          },
+          {
+            "q": "We ___ our food with our teeth.",
+            "lead": "Fill in the missing word.",
+            "item": "We dash our food with our teeth.",
+            "options": [
+              "choo",
+              "chew",
+              "chue"
+            ],
+            "answer": "chew",
+            "sec": "U"
+          }
+        ]
       },
       {
         id: 'igh_ight',
@@ -9611,203 +11909,6 @@ const EVAL_EXTRA = {
 "pic": "🐟"
 }
 ],
-"vowel_teams": [
-{
-"q": "r ______ n",
-"lead": "Fill in the missing letters.",
-"item": "r, dash, n. It falls from the clouds.",
-"options": [
-"ai",
-"ee",
-"oa"
-],
-"answer": "ai",
-"sec": "U",
-"pic": "🌧️"
-},
-{
-"q": "b ______ t",
-"lead": "Fill in the missing letters.",
-"item": "b, dash, t. It floats on water.",
-"options": [
-"oa",
-"ai",
-"ee"
-],
-"answer": "oa",
-"sec": "U",
-"pic": "⛵"
-},
-{
-"q": "I can ___ with my eyes.",
-"lead": "Fill in the missing word.",
-"item": "I can dash with my eyes.",
-"options": [
-"see",
-"sea",
-"sae"
-],
-"answer": "see",
-"sec": "U"
-},
-{
-"q": "tr ______",
-"lead": "Fill in the missing letters.",
-"item": "tr, dash. It grows leaves.",
-"options": [
-"ee",
-"ai",
-"oa"
-],
-"answer": "ee",
-"sec": "U",
-"pic": "🌳"
-},
-{
-"q": "The ___ is wet and blue.",
-"lead": "Fill in the missing word.",
-"item": "The dash is wet and blue.",
-"options": [
-"sea",
-"see",
-"sey"
-],
-"answer": "sea",
-"sec": "U"
-}
-],
-"bossy_r": [
-{
-"q": "c ______",
-"lead": "Fill in the missing letters.",
-"item": "c, dash. You drive it.",
-"options": [
-"ar",
-"or",
-"er"
-],
-"answer": "ar",
-"sec": "U",
-"pic": "🚗"
-},
-{
-"q": "f ______ k",
-"lead": "Fill in the missing letters.",
-"item": "f, dash, k. You eat with it.",
-"options": [
-"or",
-"ar",
-"ir"
-],
-"answer": "or",
-"sec": "U",
-"pic": "🍴"
-},
-{
-"q": "The ___ is a bright star in the sky.",
-"lead": "Fill in the missing word.",
-"item": "The dash is a bright star in the sky.",
-"options": [
-"star",
-"stor",
-"stur"
-],
-"answer": "star",
-"sec": "U"
-},
-{
-"q": "b ______ d",
-"lead": "Fill in the missing letters.",
-"item": "b, dash, d. It can fly.",
-"options": [
-"ir",
-"ar",
-"or"
-],
-"answer": "ir",
-"sec": "U",
-"pic": "🐦"
-},
-{
-"q": "f ______ m",
-"lead": "Fill in the missing letters.",
-"item": "f, dash, m. Cows live on it.",
-"options": [
-"ar",
-"or",
-"er"
-],
-"answer": "ar",
-"sec": "U",
-"pic": "🚜"
-}
-],
-"diphthongs": [
-{
-"q": "c ______ n",
-"lead": "Fill in the missing letters.",
-"item": "c, dash, n. It is money.",
-"options": [
-"oi",
-"ou",
-"ow"
-],
-"answer": "oi",
-"sec": "U",
-"pic": "🪙"
-},
-{
-"q": "cl ______ d",
-"lead": "Fill in the missing letters.",
-"item": "cl, dash, d. It is in the sky.",
-"options": [
-"ou",
-"oi",
-"oy"
-],
-"answer": "ou",
-"sec": "U",
-"pic": "☁️"
-},
-{
-"q": "The ___ plays with a toy.",
-"lead": "Fill in the missing word.",
-"item": "The dash plays with a toy.",
-"options": [
-"boy",
-"boi",
-"bou"
-],
-"answer": "boy",
-"sec": "U"
-},
-{
-"q": "br ______ n",
-"pic": "🟤",
-"lead": "Fill in the missing letters.",
-"item": "br, dash, n. The colour of mud.",
-"options": [
-"ow",
-"oi",
-"oy"
-],
-"answer": "ow",
-"sec": "U"
-},
-{
-"q": "t ______ n",
-"lead": "Fill in the missing letters.",
-"item": "t, dash, n. A small city.",
-"options": [
-"ow",
-"oy",
-"oi"
-],
-"answer": "ow",
-"sec": "U",
-"pic": "🏘️"
-}
-],
 "silent_letters": [
 {
 "q": "______ ife",
@@ -9869,71 +11970,6 @@ const EVAL_EXTRA = {
 "answer": "kn",
 "sec": "U",
 "pic": "🚪"
-}
-],
-"oo_sounds": [
-{
-"q": "m ______ n",
-"lead": "Fill in the missing letters.",
-"item": "m, dash, n. It shines at night.",
-"options": [
-"oo",
-"ou",
-"ai"
-],
-"answer": "oo",
-"sec": "U",
-"pic": "🌙"
-},
-{
-"q": "b ______ k",
-"lead": "Fill in the missing letters.",
-"item": "b, dash, k. You read it.",
-"options": [
-"oo",
-"ou",
-"oa"
-],
-"answer": "oo",
-"sec": "U",
-"pic": "📖"
-},
-{
-"q": "We swim in the ___.",
-"lead": "Fill in the missing word.",
-"item": "We swim in the dash.",
-"options": [
-"pool",
-"pole",
-"pull"
-],
-"answer": "pool",
-"sec": "U"
-},
-{
-"q": "f ______ t",
-"lead": "Fill in the missing letters.",
-"item": "f, dash, t. You walk on them.",
-"options": [
-"oo",
-"ou",
-"ui"
-],
-"answer": "oo",
-"sec": "U",
-"pic": "🦶"
-},
-{
-"q": "The cow jumped over the ___.",
-"lead": "Fill in the missing word.",
-"item": "The cow jumped over the dash.",
-"options": [
-"moon",
-"mean",
-"mon"
-],
-"answer": "moon",
-"sec": "U"
 }
 ],
 "igh_ight": [
@@ -10515,7 +12551,7 @@ const EVAL_EXTRA = {
 })();
 /* Match-the-following questions for the older lessons: each replaces one existing question (checked by its text first). */
 (function applyMatchReplacements() {
-  const R = [{"lesson": "short_a", "idx": 2, "was": "man, pan, van — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🎩", "ans": "hat"}, {"pre": "🥫", "ans": "can"}, {"pre": "🗺️", "ans": "map"}, {"pre": "🚐", "ans": "van"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_e", "idx": 2, "was": "hen, pen, ten — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "✈️", "ans": "jet"}, {"pre": "🖊️", "ans": "pen"}, {"pre": "🦵", "ans": "leg"}, {"pre": "🔔", "ans": "bell"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_i", "idx": 2, "was": "pin, win, tin — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🧰", "ans": "kit"}, {"pre": "🗑️", "ans": "bin"}, {"pre": "👄", "ans": "lip"}, {"pre": "📌", "ans": "pin"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_o", "idx": 2, "was": "top, hop, mop — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍲", "ans": "pot"}, {"pre": "🐸", "ans": "frog"}, {"pre": "🪵", "ans": "log"}, {"pre": "👮", "ans": "cop"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_u", "idx": 2, "was": "run, sun, fun — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛁", "ans": "tub"}, {"pre": "🐛", "ans": "bug"}, {"pre": "🥜", "ans": "nut"}, {"pre": "🏺", "ans": "jug"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 2, "was": "black, clap, flip — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🏴", "ans": "flag"}, {"pre": "🥁", "ans": "drum"}, {"pre": "🦢", "ans": "swan"}, {"pre": "🌱", "ans": "stem"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 5, "was": "grab, grin, grip — which word belongs with these words?", "q": {"q": "Match each word to its first two letters.", "audio": "Match each word to its first two letters.", "drag": {"match": true, "rows": [{"pre": "flag", "ans": "fl"}, {"pre": "drum", "ans": "dr"}, {"pre": "swan", "ans": "sw"}, {"pre": "snap", "ans": "sn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 2, "was": "ship, shop, shell — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍽️", "ans": "dish"}, {"pre": "🍑", "ans": "peach"}, {"pre": "🛞", "ans": "wheel"}, {"pre": "🦷", "ans": "teeth"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 5, "was": "chin, chip, chat — which word belongs with these words?", "q": {"q": "Match each word to its two-letter sound.", "audio": "Match each word to its two-letter sound.", "drag": {"match": true, "rows": [{"pre": "ship", "ans": "sh"}, {"pre": "chin", "ans": "ch"}, {"pre": "thin", "ans": "th"}, {"pre": "whip", "ans": "wh"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_foundation", "idx": 17, "was": "Which word rhymes with ME?", "q": {"q": "Match each word to the word that rhymes with it.", "audio": "Match each word to the word that rhymes with it.", "drag": {"match": true, "rows": [{"pre": "go", "ans": "no"}, {"pre": "me", "ans": "we"}, {"pre": "she", "ans": "he"}, {"pre": "to", "ans": "you"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 2, "was": "cake, name, lane — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍰", "ans": "cake"}, {"pre": "🪁", "ans": "kite"}, {"pre": "👃", "ans": "nose"}, {"pre": "🚲", "ans": "bike"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 5, "was": "kite, mine, vine — which word belongs with these words?", "q": {"q": "Match each word to what it becomes with magic e.", "audio": "Match each word to what it becomes with magic e.", "drag": {"match": true, "rows": [{"pre": "cap", "ans": "cape"}, {"pre": "kit", "ans": "kite"}, {"pre": "hop", "ans": "hope"}, {"pre": "cub", "ans": "cube"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_e", "idx": 9, "was": "true, blue, clue — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🕊️", "ans": "dove"}, {"pre": "🧤", "ans": "glove"}, {"pre": "💙", "ans": "blue"}, {"pre": "🧴", "ans": "glue"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "vowel_teams", "idx": 2, "was": "rain, wait, mail — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🐌", "ans": "snail"}, {"pre": "🚂", "ans": "train"}, {"pre": "🌱", "ans": "seed"}, {"pre": "🍃", "ans": "leaf"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "vowel_teams", "idx": 5, "was": "play, stay, day — which word belongs with these words?", "q": {"q": "Match each word to its vowel team.", "audio": "Match each word to its vowel team.", "drag": {"match": true, "rows": [{"pre": "rain", "ans": "ai"}, {"pre": "play", "ans": "ay"}, {"pre": "feet", "ans": "ee"}, {"pre": "boat", "ans": "oa"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "bossy_r", "idx": 2, "was": "star, farm, bark — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "⭐", "ans": "star"}, {"pre": "🌽", "ans": "corn"}, {"pre": "👧", "ans": "girl"}, {"pre": "🏞️", "ans": "park"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "bossy_r", "idx": 5, "was": "corn, fort, born — which word belongs with these words?", "q": {"q": "Match each word to its bossy R letters.", "audio": "Match each word to its bossy R letters.", "drag": {"match": true, "rows": [{"pre": "car", "ans": "ar"}, {"pre": "fork", "ans": "or"}, {"pre": "bird", "ans": "ir"}, {"pre": "turn", "ans": "ur"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "diphthongs", "idx": 2, "was": "coin, soil, foil — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🪙", "ans": "coin"}, {"pre": "🧸", "ans": "toy"}, {"pre": "☁️", "ans": "cloud"}, {"pre": "👑", "ans": "crown"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "diphthongs", "idx": 5, "was": "toy, boy, joy — which word belongs with these words?", "q": {"q": "Match each word to its vowel pair.", "audio": "Match each word to its vowel pair.", "drag": {"match": true, "rows": [{"pre": "coin", "ans": "oi"}, {"pre": "boy", "ans": "oy"}, {"pre": "cloud", "ans": "ou"}, {"pre": "brown", "ans": "ow"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_building", "idx": 18, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "💧", "ans": "water"}, {"pre": "🏫", "ans": "school"}, {"pre": "👥", "ans": "people"}, {"pre": "🚪", "ans": "door"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 2, "was": "knit, knee, knife — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔪", "ans": "knife"}, {"pre": "🐑", "ans": "lamb"}, {"pre": "👍", "ans": "thumb"}, {"pre": "🪮", "ans": "comb"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 5, "was": "wrap, wren, write — which word belongs with these words?", "q": {"q": "Match each word to its silent-letter pair.", "audio": "Match each word to its silent-letter pair.", "drag": {"match": true, "rows": [{"pre": "knee", "ans": "kn"}, {"pre": "wrap", "ans": "wr"}, {"pre": "comb", "ans": "mb"}, {"pre": "gnome", "ans": "gn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "oo_sounds", "idx": 2, "was": "moon, food, boot — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🌙", "ans": "moon"}, {"pre": "📖", "ans": "book"}, {"pre": "🥄", "ans": "spoon"}, {"pre": "🪵", "ans": "wood"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "oo_sounds", "idx": 5, "was": "book, good, wood — which word belongs with these words?", "q": {"q": "Match each word to the word that rhymes with it.", "audio": "Match each word to the word that rhymes with it.", "drag": {"match": true, "rows": [{"pre": "moon", "ans": "spoon"}, {"pre": "book", "ans": "hook"}, {"pre": "glue", "ans": "clue"}, {"pre": "chew", "ans": "flew"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "igh_ight", "idx": 2, "was": "high, sigh, nigh — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔦", "ans": "flashlight"}, {"pre": "🥊", "ans": "fight"}, {"pre": "⬆️", "ans": "high"}, {"pre": "🌙", "ans": "moonlight"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "prefixes", "idx": 2, "was": "unhappy, unfair, unlock — which word begins with the same prefix?", "q": {"q": "Match each prefix to its meaning.", "audio": "Match each prefix to its meaning.", "drag": {"match": true, "rows": [{"pre": "un-", "ans": "not"}, {"pre": "re-", "ans": "again"}, {"pre": "pre-", "ans": "before"}, {"pre": "mis-", "ans": "wrongly"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 2, "was": "running, jumping, clapping — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "run", "ans": "running"}, {"pre": "swim", "ans": "swimming"}, {"pre": "bake", "ans": "baking"}, {"pre": "smile", "ans": "smiling"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 8, "was": "helpful, careful, grateful — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "helpful", "ans": "full of help"}, {"pre": "careless", "ans": "without care"}, {"pre": "slowly", "ans": "in a slow way"}, {"pre": "joyful", "ans": "full of joy"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_expanding", "idx": 16, "was": "Which word starts with the same sound as 'whose'?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "difficult", "ans": "hard"}, {"pre": "famous", "ans": "known by many"}, {"pre": "important", "ans": "matters a lot"}, {"pre": "complete", "ans": "finished"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 2, "was": "action, station, nation — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚉", "ans": "station"}, {"pre": "📺", "ans": "television"}, {"pre": "💥", "ans": "explosion"}, {"pre": "🧙", "ans": "magician"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 7, "was": "vision, explosion, television — which word belongs with these words?", "q": {"q": "Match each word to its ending.", "audio": "Match each word to its ending.", "drag": {"match": true, "rows": [{"pre": "action", "ans": "tion"}, {"pre": "vision", "ans": "sion"}, {"pre": "mission", "ans": "ssion"}, {"pre": "musician", "ans": "cian"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 2, "was": "picture, nature, creature — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛋️", "ans": "furniture"}, {"pre": "🦅", "ans": "vulture"}, {"pre": "🌿", "ans": "nature"}, {"pre": "🎓", "ans": "lecture"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 5, "was": "famous, nervous, dangerous — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "nervous", "ans": "feeling worried"}, {"pre": "generous", "ans": "likes to give"}, {"pre": "dangerous", "ans": "not safe"}, {"pre": "curious", "ans": "wants to learn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 0, "was": "Which word belongs with biology, biome, biography?", "q": {"q": "Match each root to its meaning.", "audio": "Match each root to its meaning.", "drag": {"match": true, "rows": [{"pre": "bio", "ans": "life"}, {"pre": "geo", "ans": "earth"}, {"pre": "photo", "ans": "light"}, {"pre": "tele", "ans": "far"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 3, "was": "Which word belongs with geography, geology, geothermal?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "biology", "ans": "study of life"}, {"pre": "geology", "ans": "study of the earth"}, {"pre": "microscope", "ans": "sees tiny things"}, {"pre": "telescope", "ans": "sees far things"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "homophones", "idx": 17, "was": "Find the odd one out.", "q": {"q": "Match each word to the word that sounds the same.", "audio": "Match each word to the word that sounds the same.", "drag": {"match": true, "rows": [{"pre": "hear", "ans": "here"}, {"pre": "to", "ans": "two"}, {"pre": "sea", "ans": "see"}, {"pre": "tail", "ans": "tale"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_mastery", "idx": 19, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚲", "ans": "bicycle"}, {"pre": "📅", "ans": "calendar"}, {"pre": "🏝️", "ans": "island"}, {"pre": "💊", "ans": "medicine"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "doubling_rule", "idx": 2, "was": "running, hopping, swimming — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "hop", "ans": "hopping"}, {"pre": "sit", "ans": "sitting"}, {"pre": "swim", "ans": "swimming"}, {"pre": "run", "ans": "running"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "drop_e_rule", "idx": 2, "was": "hoping, baking, smiling — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "bake", "ans": "baking"}, {"pre": "hope", "ans": "hoping"}, {"pre": "smile", "ans": "smiling"}, {"pre": "ride", "ans": "riding"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "y_to_i_rule", "idx": 2, "was": "babies, cried, happiest — which word belongs with these words?", "q": {"q": "Match each word to its new form.", "audio": "Match each word to its new form.", "drag": {"match": true, "rows": [{"pre": "baby", "ans": "babies"}, {"pre": "cry", "ans": "cried"}, {"pre": "happy", "ans": "happiest"}, {"pre": "carry", "ans": "carried"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "able_ible_rule", "idx": 2, "was": "comfortable, washable, enjoyable — which word belongs with these words?", "q": {"q": "Match each word to its -able form.", "audio": "Match each word to its -able form.", "drag": {"match": true, "rows": [{"pre": "wash", "ans": "washable"}, {"pre": "enjoy", "ans": "enjoyable"}, {"pre": "teach", "ans": "teachable"}, {"pre": "read", "ans": "readable"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "syllable_splitting", "idx": 3, "was": "basket, rabbit, window — which word belongs with these words?", "q": {"q": "Match each word to its number of syllables (claps).", "audio": "Match each word to its number of syllables (claps).", "drag": {"match": true, "rows": [{"pre": "sun", "ans": "1"}, {"pre": "basket", "ans": "2"}, {"pre": "umbrella", "ans": "3"}, {"pre": "alligator", "ans": "4"}]}, "answer": "drag", "sec": "P"}}];
+  const R = [{"lesson": "short_a", "idx": 2, "was": "man, pan, van — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🎩", "ans": "hat"}, {"pre": "🥫", "ans": "can"}, {"pre": "🗺️", "ans": "map"}, {"pre": "🚐", "ans": "van"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_e", "idx": 2, "was": "hen, pen, ten — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "✈️", "ans": "jet"}, {"pre": "🖊️", "ans": "pen"}, {"pre": "🦵", "ans": "leg"}, {"pre": "🔔", "ans": "bell"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_i", "idx": 2, "was": "pin, win, tin — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🧰", "ans": "kit"}, {"pre": "🗑️", "ans": "bin"}, {"pre": "👄", "ans": "lip"}, {"pre": "📌", "ans": "pin"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_o", "idx": 2, "was": "top, hop, mop — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍲", "ans": "pot"}, {"pre": "🐸", "ans": "frog"}, {"pre": "🪵", "ans": "log"}, {"pre": "👮", "ans": "cop"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_u", "idx": 2, "was": "run, sun, fun — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛁", "ans": "tub"}, {"pre": "🐛", "ans": "bug"}, {"pre": "🥜", "ans": "nut"}, {"pre": "🏺", "ans": "jug"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 2, "was": "black, clap, flip — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🏴", "ans": "flag"}, {"pre": "🥁", "ans": "drum"}, {"pre": "🦢", "ans": "swan"}, {"pre": "🌱", "ans": "stem"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 5, "was": "grab, grin, grip — which word belongs with these words?", "q": {"q": "Match each word to its first two letters.", "audio": "Match each word to its first two letters.", "drag": {"match": true, "rows": [{"pre": "flag", "ans": "fl"}, {"pre": "drum", "ans": "dr"}, {"pre": "swan", "ans": "sw"}, {"pre": "snap", "ans": "sn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 2, "was": "ship, shop, shell — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍽️", "ans": "dish"}, {"pre": "🍑", "ans": "peach"}, {"pre": "🛞", "ans": "wheel"}, {"pre": "🦷", "ans": "teeth"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 5, "was": "chin, chip, chat — which word belongs with these words?", "q": {"q": "Match each word to its two-letter sound.", "audio": "Match each word to its two-letter sound.", "drag": {"match": true, "rows": [{"pre": "ship", "ans": "sh"}, {"pre": "chin", "ans": "ch"}, {"pre": "thin", "ans": "th"}, {"pre": "whip", "ans": "wh"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_foundation", "idx": 17, "was": "Which word rhymes with ME?", "q": {"q": "Match each word to the word that rhymes with it.", "audio": "Match each word to the word that rhymes with it.", "drag": {"match": true, "rows": [{"pre": "go", "ans": "no"}, {"pre": "me", "ans": "we"}, {"pre": "she", "ans": "he"}, {"pre": "to", "ans": "you"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 2, "was": "cake, name, lane — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍰", "ans": "cake"}, {"pre": "🪁", "ans": "kite"}, {"pre": "👃", "ans": "nose"}, {"pre": "🚲", "ans": "bike"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 5, "was": "kite, mine, vine — which word belongs with these words?", "q": {"q": "Match each word to what it becomes with magic e.", "audio": "Match each word to what it becomes with magic e.", "drag": {"match": true, "rows": [{"pre": "cap", "ans": "cape"}, {"pre": "kit", "ans": "kite"}, {"pre": "hop", "ans": "hope"}, {"pre": "cub", "ans": "cube"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_e", "idx": 9, "was": "true, blue, clue — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🕊️", "ans": "dove"}, {"pre": "🧤", "ans": "glove"}, {"pre": "💙", "ans": "blue"}, {"pre": "🧴", "ans": "glue"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_building", "idx": 18, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "💧", "ans": "water"}, {"pre": "🏫", "ans": "school"}, {"pre": "👥", "ans": "people"}, {"pre": "🚪", "ans": "door"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 2, "was": "knit, knee, knife — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔪", "ans": "knife"}, {"pre": "🐑", "ans": "lamb"}, {"pre": "👍", "ans": "thumb"}, {"pre": "🪮", "ans": "comb"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 5, "was": "wrap, wren, write — which word belongs with these words?", "q": {"q": "Match each word to its silent-letter pair.", "audio": "Match each word to its silent-letter pair.", "drag": {"match": true, "rows": [{"pre": "knee", "ans": "kn"}, {"pre": "wrap", "ans": "wr"}, {"pre": "comb", "ans": "mb"}, {"pre": "gnome", "ans": "gn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "igh_ight", "idx": 2, "was": "high, sigh, nigh — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔦", "ans": "flashlight"}, {"pre": "🥊", "ans": "fight"}, {"pre": "⬆️", "ans": "high"}, {"pre": "🌙", "ans": "moonlight"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "prefixes", "idx": 2, "was": "unhappy, unfair, unlock — which word begins with the same prefix?", "q": {"q": "Match each prefix to its meaning.", "audio": "Match each prefix to its meaning.", "drag": {"match": true, "rows": [{"pre": "un-", "ans": "not"}, {"pre": "re-", "ans": "again"}, {"pre": "pre-", "ans": "before"}, {"pre": "mis-", "ans": "wrongly"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 2, "was": "running, jumping, clapping — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "run", "ans": "running"}, {"pre": "swim", "ans": "swimming"}, {"pre": "bake", "ans": "baking"}, {"pre": "smile", "ans": "smiling"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 8, "was": "helpful, careful, grateful — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "helpful", "ans": "full of help"}, {"pre": "careless", "ans": "without care"}, {"pre": "slowly", "ans": "in a slow way"}, {"pre": "joyful", "ans": "full of joy"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_expanding", "idx": 16, "was": "Which word starts with the same sound as 'whose'?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "difficult", "ans": "hard"}, {"pre": "famous", "ans": "known by many"}, {"pre": "important", "ans": "matters a lot"}, {"pre": "complete", "ans": "finished"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 2, "was": "action, station, nation — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚉", "ans": "station"}, {"pre": "📺", "ans": "television"}, {"pre": "💥", "ans": "explosion"}, {"pre": "🧙", "ans": "magician"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 7, "was": "vision, explosion, television — which word belongs with these words?", "q": {"q": "Match each word to its ending.", "audio": "Match each word to its ending.", "drag": {"match": true, "rows": [{"pre": "action", "ans": "tion"}, {"pre": "vision", "ans": "sion"}, {"pre": "mission", "ans": "ssion"}, {"pre": "musician", "ans": "cian"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 2, "was": "picture, nature, creature — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛋️", "ans": "furniture"}, {"pre": "🦅", "ans": "vulture"}, {"pre": "🌿", "ans": "nature"}, {"pre": "🎓", "ans": "lecture"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 5, "was": "famous, nervous, dangerous — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "nervous", "ans": "feeling worried"}, {"pre": "generous", "ans": "likes to give"}, {"pre": "dangerous", "ans": "not safe"}, {"pre": "curious", "ans": "wants to learn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 0, "was": "Which word belongs with biology, biome, biography?", "q": {"q": "Match each root to its meaning.", "audio": "Match each root to its meaning.", "drag": {"match": true, "rows": [{"pre": "bio", "ans": "life"}, {"pre": "geo", "ans": "earth"}, {"pre": "photo", "ans": "light"}, {"pre": "tele", "ans": "far"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 3, "was": "Which word belongs with geography, geology, geothermal?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "biology", "ans": "study of life"}, {"pre": "geology", "ans": "study of the earth"}, {"pre": "microscope", "ans": "sees tiny things"}, {"pre": "telescope", "ans": "sees far things"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "homophones", "idx": 17, "was": "Find the odd one out.", "q": {"q": "Match each word to the word that sounds the same.", "audio": "Match each word to the word that sounds the same.", "drag": {"match": true, "rows": [{"pre": "hear", "ans": "here"}, {"pre": "to", "ans": "two"}, {"pre": "sea", "ans": "see"}, {"pre": "tail", "ans": "tale"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_mastery", "idx": 19, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚲", "ans": "bicycle"}, {"pre": "📅", "ans": "calendar"}, {"pre": "🏝️", "ans": "island"}, {"pre": "💊", "ans": "medicine"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "doubling_rule", "idx": 2, "was": "running, hopping, swimming — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "hop", "ans": "hopping"}, {"pre": "sit", "ans": "sitting"}, {"pre": "swim", "ans": "swimming"}, {"pre": "run", "ans": "running"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "drop_e_rule", "idx": 2, "was": "hoping, baking, smiling — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "bake", "ans": "baking"}, {"pre": "hope", "ans": "hoping"}, {"pre": "smile", "ans": "smiling"}, {"pre": "ride", "ans": "riding"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "y_to_i_rule", "idx": 2, "was": "babies, cried, happiest — which word belongs with these words?", "q": {"q": "Match each word to its new form.", "audio": "Match each word to its new form.", "drag": {"match": true, "rows": [{"pre": "baby", "ans": "babies"}, {"pre": "cry", "ans": "cried"}, {"pre": "happy", "ans": "happiest"}, {"pre": "carry", "ans": "carried"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "able_ible_rule", "idx": 2, "was": "comfortable, washable, enjoyable — which word belongs with these words?", "q": {"q": "Match each word to its -able form.", "audio": "Match each word to its -able form.", "drag": {"match": true, "rows": [{"pre": "wash", "ans": "washable"}, {"pre": "enjoy", "ans": "enjoyable"}, {"pre": "teach", "ans": "teachable"}, {"pre": "read", "ans": "readable"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "syllable_splitting", "idx": 3, "was": "basket, rabbit, window — which word belongs with these words?", "q": {"q": "Match each word to its number of syllables (claps).", "audio": "Match each word to its number of syllables (claps).", "drag": {"match": true, "rows": [{"pre": "sun", "ans": "1"}, {"pre": "basket", "ans": "2"}, {"pre": "umbrella", "ans": "3"}, {"pre": "alligator", "ans": "4"}]}, "answer": "drag", "sec": "P"}}];
   R.forEach(r => {
     LEVELS.forEach(lv => lv.lessons.forEach(ls => {
       if (ls.id !== r.lesson || !ls.quizzes) return;
@@ -14838,7 +16874,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 161;
+const APP_VERSION = 162;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -17190,6 +19226,12 @@ MOVES.forEach(function(m){
     }
   });
 });
+})();</script>
+<script>(function(){
+// Split lessons: rows keep their old lesson name (saved mastery keys) but get the new lesson id.
+var SPLIT={"Beginner::Vowel Teams": {"rain": "vowel_teams", "wait": "vowel_teams", "mail": "vowel_teams", "sail": "vowel_teams", "tail": "vowel_teams", "train": "vowel_teams", "brain": "vowel_teams", "chain": "vowel_teams", "plain": "vowel_teams", "snail": "vowel_teams", "play": "vowel_teams", "stay": "vowel_teams", "day": "vowel_teams", "way": "vowel_teams", "say": "vowel_teams", "clay": "vowel_teams", "spray": "vowel_teams", "tray": "vowel_teams", "stray": "vowel_teams", "sway": "vowel_teams", "feet": "long_e_teams", "need": "long_e_teams", "seed": "long_e_teams", "tree": "long_e_teams", "free": "long_e_teams", "sleep": "long_e_teams", "sweep": "long_e_teams", "green": "long_e_teams", "screen": "long_e_teams", "street": "long_e_teams", "dream": "long_e_teams", "leaf": "long_e_teams", "seat": "long_e_teams", "meat": "long_e_teams", "beach": "long_e_teams", "reach": "long_e_teams", "teach": "long_e_teams", "steam": "long_e_teams", "cream": "long_e_teams", "wheat": "long_e_teams", "boat": "long_o_teams", "coat": "long_o_teams", "road": "long_o_teams", "load": "long_o_teams", "snow": "long_o_teams", "flow": "long_o_teams", "crow": "long_o_teams", "grow": "long_o_teams", "below": "long_o_teams", "elbow": "long_o_teams"}, "Beginner::Diphthongs": {"coin": "diphthongs", "soil": "diphthongs", "foil": "diphthongs", "boil": "diphthongs", "coil": "diphthongs", "join": "diphthongs", "point": "diphthongs", "moist": "diphthongs", "avoid": "diphthongs", "appoint": "diphthongs", "toy": "diphthongs", "boy": "diphthongs", "joy": "diphthongs", "ploy": "diphthongs", "coy": "diphthongs", "roy": "diphthongs", "royal": "diphthongs", "loyal": "diphthongs", "enjoy": "diphthongs", "destroy": "diphthongs", "cloud": "ou_ow", "shout": "ou_ow", "round": "ou_ow", "found": "ou_ow", "mouth": "ou_ow", "about": "ou_ow", "proud": "ou_ow", "sound": "ou_ow", "ground": "ou_ow", "sprout": "ou_ow", "howl": "ou_ow", "crown": "ou_ow", "brown": "ou_ow", "town": "ou_ow", "gown": "ou_ow", "down": "ou_ow", "growl": "ou_ow", "frown": "ou_ow", "clown": "ou_ow", "drown": "ou_ow"}, "Advanced::OO Sounds": {"moon": "oo_sounds", "food": "oo_sounds", "pool": "oo_sounds", "boot": "oo_sounds", "tooth": "oo_sounds", "drool": "oo_sounds", "bloom": "oo_sounds", "spoon": "oo_sounds", "smooth": "oo_sounds", "proof": "oo_sounds", "book": "oo_sounds", "good": "oo_sounds", "wood": "oo_sounds", "foot": "oo_sounds", "cook": "oo_sounds", "hook": "oo_sounds", "look": "oo_sounds", "stood": "oo_sounds", "shook": "oo_sounds", "wool": "oo_sounds", "blue": "oo_same_sound", "glue": "oo_same_sound", "clue": "oo_same_sound", "true": "oo_same_sound", "flew": "oo_same_sound", "drew": "oo_same_sound", "brew": "oo_same_sound", "chew": "oo_same_sound", "threw": "oo_same_sound", "screw": "oo_same_sound", "fruit": "oo_same_sound", "juice": "oo_same_sound", "suit": "oo_same_sound", "bruise": "oo_same_sound", "cruise": "oo_same_sound", "soup": "oo_same_sound", "group": "oo_same_sound", "youth": "oo_same_sound", "through": "oo_same_sound", "wound": "oo_same_sound"}, "Beginner::Bossy R": {"star": "bossy_r", "farm": "bossy_r", "bark": "bossy_r", "card": "bossy_r", "hard": "bossy_r", "park": "bossy_r", "dark": "bossy_r", "sharp": "bossy_r", "scarf": "bossy_r", "marsh": "bossy_r", "corn": "bossy_r", "fort": "bossy_r", "born": "bossy_r", "port": "bossy_r", "sort": "bossy_r", "sport": "bossy_r", "storm": "bossy_r", "short": "bossy_r", "torch": "bossy_r", "north": "bossy_r", "fern": "bossy_r_er_ir_ur", "her": "bossy_r_er_ir_ur", "verb": "bossy_r_er_ir_ur", "herd": "bossy_r_er_ir_ur", "stern": "bossy_r_er_ir_ur", "germ": "bossy_r_er_ir_ur", "term": "bossy_r_er_ir_ur", "perch": "bossy_r_er_ir_ur", "nerve": "bossy_r_er_ir_ur", "verse": "bossy_r_er_ir_ur", "bird": "bossy_r_er_ir_ur", "girl": "bossy_r_er_ir_ur", "stir": "bossy_r_er_ir_ur", "first": "bossy_r_er_ir_ur", "shirt": "bossy_r_er_ir_ur", "third": "bossy_r_er_ir_ur", "birth": "bossy_r_er_ir_ur", "chirp": "bossy_r_er_ir_ur", "swirl": "bossy_r_er_ir_ur", "twirl": "bossy_r_er_ir_ur", "burn": "bossy_r_er_ir_ur", "turn": "bossy_r_er_ir_ur", "hurt": "bossy_r_er_ir_ur", "curl": "bossy_r_er_ir_ur", "surf": "bossy_r_er_ir_ur", "purse": "bossy_r_er_ir_ur", "burst": "bossy_r_er_ir_ur", "nurse": "bossy_r_er_ir_ur", "curve": "bossy_r_er_ir_ur", "turkey": "bossy_r_er_ir_ur"}};
+function fix(r){var m=SPLIT[r.level+'::'+r.lesson];if(m&&m[r.word.toLowerCase()])r.lessonId=m[r.word.toLowerCase()];}
+WORD_BLOCKS_DATA.forEach(fix);CHALLENGE_WORDS.forEach(fix);
 })();</script>
 <style>.pd-card.lessons{border-color:rgba(255,209,102,.4)}.pd-card.lessons .pd-card-num{color:var(--gold)}.pd-card.spell{border-color:rgba(6,214,160,.4)}.pd-card.spell .pd-card-num{color:var(--teal)}.pd-card .pd-card-trend{color:#7a9cc0}</style><style>
 .np-sub{font-size:.72rem;line-height:1.45;color:#9db4d6;margin:-4px 0 10px}
