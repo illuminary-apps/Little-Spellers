@@ -3585,7 +3585,7 @@ const LEVELS = [
         families: [
           { label: '-ut words', words: ['cut','but','gut','hut','nut','rut','jut','shut'] },
           { label: '-un words', words: ['run','sun','fun','bun','spun','stun'] },
-          { label: '-up words', words: ['cup','pup','sup','hiccup','eggcup','buttercup','makeup','pickup'] },
+          { label: '-up words', words: ['cup','pup','sup','hiccup'] },
           { label: '-ub words', words: ['rub','hub','tub','club','grub','shrub','stub'] },
           { label: '-ug words', words: ['bug','dug','hug','jug','mug','rug','plug','slug'] },
           { label: '-um words', words: ['gum','hum','sum','drum','plum','swum'] },
@@ -11160,22 +11160,22 @@ const LEVELS = [
         families: [
           { label: '-igh words', words: ['high','sigh','thigh','nigh'] },
           { label: '-ight words', words: ['night','light','fight','right','might','bright','flight','fright','slight','tight'] },
-          { label: '-ight compound', words: ['tonight','midnight','moonlight','sunlight','flashlight','spotlight','highlight','delight','upright','twilight'] },
+          { label: '-ight compound', words: ['tonight','midnight','delight','upright','twilight'] },
         ],
         quizzes: [
           { q: 'Which word rhymes with HIGH?', audio: 'Which word rhymes with high?', options: ['fight','sigh','fright','tight'], answer: 'sigh' },
           { q: 'Find the word you hear.', audio: 'Find the word you hear. thigh', options: ['thigh','tuigh','toigh','teigh'], answer: 'thigh' },
-          { q: 'high, sigh, nigh — which word belongs with these words?', audio: 'high, sigh, nigh — which word belongs with these words?', options: ['thigh','upright','spotlight','bright'], answer: 'thigh' },
+          { q: 'high, sigh, nigh — which word belongs with these words?', audio: 'high, sigh, nigh — which word belongs with these words?', options: ['thigh','upright','delight','bright'], answer: 'thigh' },
           { q: 'Which word rhymes with NIGHT?', audio: 'Which word rhymes with night?', options: ['light','nigh','thigh','high'], answer: 'light' },
           { q: 'Find the word you hear.', audio: 'Find the word you hear. fight', options: ['fight','foght','fught','feght'], answer: 'fight' },
           { q: 'night, light, right — which word belongs with these words?', audio: 'night, light, right — which word belongs with these words?', options: ['hive','bite','bright','mite'], answer: 'bright' },
           { q: 'Which word rhymes with TONIGHT?', audio: 'Which word rhymes with tonight?', options: ['sigh','bright','thigh','high'], answer: 'bright' },
-          { q: 'Find the word you hear.', audio: 'Find the word you hear. moonlight', options: ['moonlight','meonlight','muonlight','maonlight'], answer: 'moonlight' },
-          { q: 'tonight, midnight, sunlight — which word belongs with these words?', audio: 'tonight, midnight, sunlight — which word belongs with these words?', options: ['ride','write','kite','spotlight'], answer: 'spotlight' },
-          { q: 'Which word does NOT rhyme with HIGH?', audio: 'Which word does NOT rhyme with high?', options: ['sigh','nigh','spotlight','thigh'], answer: 'spotlight' },
+          { q: 'Find the word you hear.', audio: 'Find the word you hear. tonight', options: ['tonite','tonight','tunight','tonigh'], answer: 'tonight' },
+          { q: 'tonight, midnight, twilight — which word belongs with these words?', audio: 'tonight, midnight, twilight — which word belongs with these words?', options: ['ride','write','kite','delight'], answer: 'delight' },
+          { q: 'Which word does NOT rhyme with HIGH?', audio: 'Which word does NOT rhyme with high?', options: ['sigh','nigh','night','thigh'], answer: 'night' },
           { q: 'Which word ends the same way as NIGHT?', audio: 'Which word ends the same way as night?', options: ['quite','smite','light','white'], answer: 'light' },
-          { q: 'tonight, midnight, moonlight — select ALL words that belong with these words.', audio: 'tonight, midnight, moonlight — select all words that belong with these words.', options: ['star','sunlight','bright','light'], answer: 'light, bright, sunlight' },
-          { q: 'After high and sigh, which word continues the pattern?', audio: 'After high and sigh, which word continues the pattern?', options: ['delight','sunlight','midnight','thigh'], answer: 'thigh' },
+          { q: 'tonight, midnight, twilight — select ALL words that belong with these words.', audio: 'tonight, midnight, twilight — select all words that belong with these words.', options: ['star','delight','bright','moon'], answer: 'delight, bright' },
+          { q: 'After high and sigh, which word continues the pattern?', audio: 'After high and sigh, which word continues the pattern?', options: ['delight','twilight','midnight','thigh'], answer: 'thigh' },
           { q: 'Which word does NOT rhyme with NIGHT?', audio: 'Which word does NOT rhyme with night?', options: ['write','bite','bright','nigh'], answer: 'nigh' },
           { q: 'Find the odd one out.', audio: 'Find the odd one out.', options: ['delight','upright','fright','write'], answer: 'write' }
 ]
@@ -11267,6 +11267,306 @@ const LEVELS = [
           { q: 'Find the word you hear.', audio: 'Find the word you hear. softly', options: ['seftly','suftly','softly','saftly'], answer: 'softly' },
           { q: 'quickly, slowly, softly — which word belongs with these words?', audio: 'quickly, slowly, softly — which word belongs with these words?', options: ['kindly','playful','tallest','jumped'], answer: 'kindly' }
 ]
+      },
+      {
+        "id": "compound_words",
+        "name": "Compound Words",
+        "icon": "🧩",
+        "desc": "two words make one · sunset, rainbow",
+        "rule": "Compound Words",
+        "example": "sun + set · rain + bow · cup + cake",
+        "families": [
+          {
+            "label": "cup words",
+            "words": [
+              "eggcup",
+              "buttercup",
+              "cupcake",
+              "makeup",
+              "pickup"
+            ]
+          },
+          {
+            "label": "light words",
+            "words": [
+              "sunlight",
+              "moonlight",
+              "flashlight",
+              "spotlight",
+              "highlight"
+            ]
+          },
+          {
+            "label": "sun and more",
+            "words": [
+              "sunshine",
+              "sunset",
+              "sunflower",
+              "rainbow",
+              "raindrop",
+              "butterfly"
+            ]
+          },
+          {
+            "label": "everyday words",
+            "words": [
+              "popcorn",
+              "notebook",
+              "bedroom",
+              "playground",
+              "bathtub"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "sunset",
+              "sunsit",
+              "sonset",
+              "sunsed"
+            ],
+            "answer": "sunset",
+            "sec": "L",
+            "audio": "Find the word you hear. sunset"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "raindrap",
+              "raindrop",
+              "ranedrop",
+              "rayndrop"
+            ],
+            "answer": "raindrop",
+            "sec": "L",
+            "audio": "Find the word you hear. raindrop"
+          },
+          {
+            "q": "Find the word you hear.",
+            "options": [
+              "notbook",
+              "nutebook",
+              "notebook",
+              "notebuk"
+            ],
+            "answer": "notebook",
+            "sec": "L",
+            "audio": "Find the word you hear. notebook"
+          },
+          {
+            "q": "Match each picture to its word.",
+            "audio": "Match each picture to its word.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "🌈",
+                  "ans": "rainbow"
+                },
+                {
+                  "pre": "🍿",
+                  "ans": "popcorn"
+                },
+                {
+                  "pre": "🧁",
+                  "ans": "cupcake"
+                },
+                {
+                  "pre": "🛁",
+                  "ans": "bathtub"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Make compound words! Drag the missing half to finish each word.",
+            "audio": "Make compound words. Drag the missing half to finish each word.",
+            "drag": {
+              "match": false,
+              "rows": [
+                {
+                  "pre": "sun",
+                  "ans": "flower"
+                },
+                {
+                  "pre": "rain",
+                  "ans": "drop"
+                },
+                {
+                  "pre": "play",
+                  "ans": "ground"
+                },
+                {
+                  "pre": "high",
+                  "ans": "light"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Make compound words! Drag the missing half to finish each word.",
+            "audio": "Make compound words. Drag the missing half to finish each word.",
+            "drag": {
+              "match": false,
+              "rows": [
+                {
+                  "pre": "bed",
+                  "ans": "room"
+                },
+                {
+                  "pre": "moon",
+                  "ans": "light"
+                },
+                {
+                  "pre": "butter",
+                  "ans": "fly"
+                },
+                {
+                  "pre": "make",
+                  "ans": "up"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which small word goes with BOOK to make a compound word?",
+            "options": [
+              "note",
+              "nose",
+              "nap",
+              "nut"
+            ],
+            "answer": "note",
+            "sec": "P",
+            "audio": "Which small word goes with book to make a compound word?"
+          },
+          {
+            "q": "Select ALL the compound words.",
+            "options": [
+              "bedroom",
+              "bed",
+              "bathtub",
+              "bath"
+            ],
+            "answer": "bedroom, bathtub",
+            "sec": "P",
+            "audio": "Select all the compound words."
+          },
+          {
+            "q": "sunlight, moonlight, flashlight — which word does NOT belong with these words?",
+            "options": [
+              "spotlight",
+              "sunset",
+              "highlight"
+            ],
+            "answer": "sunset",
+            "sec": "P",
+            "audio": "sunlight, moonlight, flashlight — which word does NOT belong with these words?"
+          },
+          {
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "b"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "d"
+                },
+                {
+                  "ans": "r"
+                },
+                {
+                  "ans": "o"
+                },
+                {
+                  "ans": "o"
+                },
+                {
+                  "ans": "m"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "I ate a ___ with sprinkles.",
+            "options": [
+              "cupcake",
+              "cupkake",
+              "cupcaik"
+            ],
+            "answer": "cupcake",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "I ate a dash with sprinkles."
+          },
+          {
+            "q": "We eat ___ at the movies.",
+            "options": [
+              "popkorn",
+              "popcorn",
+              "pawpcorn"
+            ],
+            "answer": "popcorn",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "We eat dash at the movies."
+          },
+          {
+            "q": "The kids play on the ___ at school.",
+            "options": [
+              "playground",
+              "playgrownd",
+              "plagground"
+            ],
+            "answer": "playground",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "The kids play on the dash at school."
+          },
+          {
+            "q": "sun ______",
+            "options": [
+              "flower",
+              "flour",
+              "flowr"
+            ],
+            "answer": "flower",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "sun, dash. It is a tall yellow flower.",
+            "pic": "🌻"
+          },
+          {
+            "q": "flash ______",
+            "options": [
+              "light",
+              "lite",
+              "lyte"
+            ],
+            "answer": "light",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "flash, dash. It helps you see in the dark.",
+            "pic": "🔦"
+          }
+        ]
       },
       {
         id: 'sight_words_expanding',
@@ -12755,7 +13055,7 @@ const EVAL_EXTRA = {
 })();
 /* Match-the-following questions for the older lessons: each replaces one existing question (checked by its text first). */
 (function applyMatchReplacements() {
-  const R = [{"lesson": "short_a", "idx": 2, "was": "man, pan, van — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🎩", "ans": "hat"}, {"pre": "🥫", "ans": "can"}, {"pre": "🗺️", "ans": "map"}, {"pre": "🚐", "ans": "van"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_e", "idx": 2, "was": "hen, pen, ten — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "✈️", "ans": "jet"}, {"pre": "🖊️", "ans": "pen"}, {"pre": "🦵", "ans": "leg"}, {"pre": "🔔", "ans": "bell"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_i", "idx": 2, "was": "pin, win, tin — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🧰", "ans": "kit"}, {"pre": "🗑️", "ans": "bin"}, {"pre": "👄", "ans": "lip"}, {"pre": "📌", "ans": "pin"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_o", "idx": 2, "was": "top, hop, mop — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍲", "ans": "pot"}, {"pre": "🐸", "ans": "frog"}, {"pre": "🪵", "ans": "log"}, {"pre": "👮", "ans": "cop"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_u", "idx": 2, "was": "run, sun, fun — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛁", "ans": "tub"}, {"pre": "🐛", "ans": "bug"}, {"pre": "🥜", "ans": "nut"}, {"pre": "🏺", "ans": "jug"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 2, "was": "black, clap, flip — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🏴", "ans": "flag"}, {"pre": "🥁", "ans": "drum"}, {"pre": "🦢", "ans": "swan"}, {"pre": "🌱", "ans": "stem"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 5, "was": "grab, grin, grip — which word belongs with these words?", "q": {"q": "Match each word to its first two letters.", "audio": "Match each word to its first two letters.", "drag": {"match": true, "rows": [{"pre": "flag", "ans": "fl"}, {"pre": "drum", "ans": "dr"}, {"pre": "swan", "ans": "sw"}, {"pre": "snap", "ans": "sn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 2, "was": "ship, shop, shell — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍽️", "ans": "dish"}, {"pre": "🍑", "ans": "peach"}, {"pre": "🛞", "ans": "wheel"}, {"pre": "🦷", "ans": "teeth"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 5, "was": "chin, chip, chat — which word belongs with these words?", "q": {"q": "Match each word to its two-letter sound.", "audio": "Match each word to its two-letter sound.", "drag": {"match": true, "rows": [{"pre": "ship", "ans": "sh"}, {"pre": "chin", "ans": "ch"}, {"pre": "thin", "ans": "th"}, {"pre": "whip", "ans": "wh"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_foundation", "idx": 17, "was": "Which word rhymes with ME?", "q": {"q": "Match each word to the word that rhymes with it.", "audio": "Match each word to the word that rhymes with it.", "drag": {"match": true, "rows": [{"pre": "go", "ans": "no"}, {"pre": "me", "ans": "we"}, {"pre": "she", "ans": "he"}, {"pre": "to", "ans": "you"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 2, "was": "cake, name, lane — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍰", "ans": "cake"}, {"pre": "🪁", "ans": "kite"}, {"pre": "👃", "ans": "nose"}, {"pre": "🚲", "ans": "bike"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 5, "was": "kite, mine, vine — which word belongs with these words?", "q": {"q": "Match each word to what it becomes with magic e.", "audio": "Match each word to what it becomes with magic e.", "drag": {"match": true, "rows": [{"pre": "cap", "ans": "cape"}, {"pre": "kit", "ans": "kite"}, {"pre": "hop", "ans": "hope"}, {"pre": "cub", "ans": "cube"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_e", "idx": 9, "was": "true, blue, clue — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🕊️", "ans": "dove"}, {"pre": "🧤", "ans": "glove"}, {"pre": "💙", "ans": "blue"}, {"pre": "🧴", "ans": "glue"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_building", "idx": 18, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "💧", "ans": "water"}, {"pre": "🏫", "ans": "school"}, {"pre": "👥", "ans": "people"}, {"pre": "🚪", "ans": "door"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 2, "was": "knit, knee, knife — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔪", "ans": "knife"}, {"pre": "🐑", "ans": "lamb"}, {"pre": "👍", "ans": "thumb"}, {"pre": "🪮", "ans": "comb"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 5, "was": "wrap, wren, write — which word belongs with these words?", "q": {"q": "Match each word to its silent-letter pair.", "audio": "Match each word to its silent-letter pair.", "drag": {"match": true, "rows": [{"pre": "knee", "ans": "kn"}, {"pre": "wrap", "ans": "wr"}, {"pre": "comb", "ans": "mb"}, {"pre": "gnome", "ans": "gn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "igh_ight", "idx": 2, "was": "high, sigh, nigh — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔦", "ans": "flashlight"}, {"pre": "🥊", "ans": "fight"}, {"pre": "⬆️", "ans": "high"}, {"pre": "🌙", "ans": "moonlight"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "prefixes", "idx": 2, "was": "unhappy, unfair, unlock — which word begins with the same prefix?", "q": {"q": "Match each prefix to its meaning.", "audio": "Match each prefix to its meaning.", "drag": {"match": true, "rows": [{"pre": "un-", "ans": "not"}, {"pre": "re-", "ans": "again"}, {"pre": "pre-", "ans": "before"}, {"pre": "mis-", "ans": "wrongly"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 2, "was": "running, jumping, clapping — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "run", "ans": "running"}, {"pre": "swim", "ans": "swimming"}, {"pre": "bake", "ans": "baking"}, {"pre": "smile", "ans": "smiling"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 8, "was": "helpful, careful, grateful — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "helpful", "ans": "full of help"}, {"pre": "careless", "ans": "without care"}, {"pre": "slowly", "ans": "in a slow way"}, {"pre": "joyful", "ans": "full of joy"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_expanding", "idx": 16, "was": "Which word starts with the same sound as 'whose'?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "difficult", "ans": "hard"}, {"pre": "famous", "ans": "known by many"}, {"pre": "important", "ans": "matters a lot"}, {"pre": "complete", "ans": "finished"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 2, "was": "action, station, nation — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚉", "ans": "station"}, {"pre": "📺", "ans": "television"}, {"pre": "💥", "ans": "explosion"}, {"pre": "🧙", "ans": "magician"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 7, "was": "vision, explosion, television — which word belongs with these words?", "q": {"q": "Match each word to its ending.", "audio": "Match each word to its ending.", "drag": {"match": true, "rows": [{"pre": "action", "ans": "tion"}, {"pre": "vision", "ans": "sion"}, {"pre": "mission", "ans": "ssion"}, {"pre": "musician", "ans": "cian"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 2, "was": "picture, nature, creature — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛋️", "ans": "furniture"}, {"pre": "🦅", "ans": "vulture"}, {"pre": "🌿", "ans": "nature"}, {"pre": "🎓", "ans": "lecture"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 5, "was": "famous, nervous, dangerous — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "nervous", "ans": "feeling worried"}, {"pre": "generous", "ans": "likes to give"}, {"pre": "dangerous", "ans": "not safe"}, {"pre": "curious", "ans": "wants to learn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 0, "was": "Which word belongs with biology, biome, biography?", "q": {"q": "Match each root to its meaning.", "audio": "Match each root to its meaning.", "drag": {"match": true, "rows": [{"pre": "bio", "ans": "life"}, {"pre": "geo", "ans": "earth"}, {"pre": "photo", "ans": "light"}, {"pre": "tele", "ans": "far"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 3, "was": "Which word belongs with geography, geology, geothermal?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "biology", "ans": "study of life"}, {"pre": "geology", "ans": "study of the earth"}, {"pre": "microscope", "ans": "sees tiny things"}, {"pre": "telescope", "ans": "sees far things"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "homophones", "idx": 17, "was": "Find the odd one out.", "q": {"q": "Match each word to the word that sounds the same.", "audio": "Match each word to the word that sounds the same.", "drag": {"match": true, "rows": [{"pre": "hear", "ans": "here"}, {"pre": "to", "ans": "two"}, {"pre": "sea", "ans": "see"}, {"pre": "tail", "ans": "tale"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_mastery", "idx": 19, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚲", "ans": "bicycle"}, {"pre": "📅", "ans": "calendar"}, {"pre": "🏝️", "ans": "island"}, {"pre": "💊", "ans": "medicine"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "doubling_rule", "idx": 2, "was": "running, hopping, swimming — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "hop", "ans": "hopping"}, {"pre": "sit", "ans": "sitting"}, {"pre": "swim", "ans": "swimming"}, {"pre": "run", "ans": "running"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "drop_e_rule", "idx": 2, "was": "hoping, baking, smiling — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "bake", "ans": "baking"}, {"pre": "hope", "ans": "hoping"}, {"pre": "smile", "ans": "smiling"}, {"pre": "ride", "ans": "riding"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "y_to_i_rule", "idx": 2, "was": "babies, cried, happiest — which word belongs with these words?", "q": {"q": "Match each word to its new form.", "audio": "Match each word to its new form.", "drag": {"match": true, "rows": [{"pre": "baby", "ans": "babies"}, {"pre": "cry", "ans": "cried"}, {"pre": "happy", "ans": "happiest"}, {"pre": "carry", "ans": "carried"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "able_ible_rule", "idx": 2, "was": "comfortable, washable, enjoyable — which word belongs with these words?", "q": {"q": "Match each word to its -able form.", "audio": "Match each word to its -able form.", "drag": {"match": true, "rows": [{"pre": "wash", "ans": "washable"}, {"pre": "enjoy", "ans": "enjoyable"}, {"pre": "teach", "ans": "teachable"}, {"pre": "read", "ans": "readable"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "syllable_splitting", "idx": 3, "was": "basket, rabbit, window — which word belongs with these words?", "q": {"q": "Match each word to its number of syllables (claps).", "audio": "Match each word to its number of syllables (claps).", "drag": {"match": true, "rows": [{"pre": "sun", "ans": "1"}, {"pre": "basket", "ans": "2"}, {"pre": "umbrella", "ans": "3"}, {"pre": "alligator", "ans": "4"}]}, "answer": "drag", "sec": "P"}}];
+  const R = [{"lesson": "short_a", "idx": 2, "was": "man, pan, van — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🎩", "ans": "hat"}, {"pre": "🥫", "ans": "can"}, {"pre": "🗺️", "ans": "map"}, {"pre": "🚐", "ans": "van"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_e", "idx": 2, "was": "hen, pen, ten — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "✈️", "ans": "jet"}, {"pre": "🖊️", "ans": "pen"}, {"pre": "🦵", "ans": "leg"}, {"pre": "🔔", "ans": "bell"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_i", "idx": 2, "was": "pin, win, tin — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🧰", "ans": "kit"}, {"pre": "🗑️", "ans": "bin"}, {"pre": "👄", "ans": "lip"}, {"pre": "📌", "ans": "pin"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_o", "idx": 2, "was": "top, hop, mop — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍲", "ans": "pot"}, {"pre": "🐸", "ans": "frog"}, {"pre": "🪵", "ans": "log"}, {"pre": "👮", "ans": "cop"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "short_u", "idx": 2, "was": "run, sun, fun — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛁", "ans": "tub"}, {"pre": "🐛", "ans": "bug"}, {"pre": "🥜", "ans": "nut"}, {"pre": "🏺", "ans": "jug"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 2, "was": "black, clap, flip — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🏴", "ans": "flag"}, {"pre": "🥁", "ans": "drum"}, {"pre": "🦢", "ans": "swan"}, {"pre": "🌱", "ans": "stem"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "blends", "idx": 5, "was": "grab, grin, grip — which word belongs with these words?", "q": {"q": "Match each word to its first two letters.", "audio": "Match each word to its first two letters.", "drag": {"match": true, "rows": [{"pre": "flag", "ans": "fl"}, {"pre": "drum", "ans": "dr"}, {"pre": "swan", "ans": "sw"}, {"pre": "snap", "ans": "sn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 2, "was": "ship, shop, shell — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍽️", "ans": "dish"}, {"pre": "🍑", "ans": "peach"}, {"pre": "🛞", "ans": "wheel"}, {"pre": "🦷", "ans": "teeth"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "digraphs", "idx": 5, "was": "chin, chip, chat — which word belongs with these words?", "q": {"q": "Match each word to its two-letter sound.", "audio": "Match each word to its two-letter sound.", "drag": {"match": true, "rows": [{"pre": "ship", "ans": "sh"}, {"pre": "chin", "ans": "ch"}, {"pre": "thin", "ans": "th"}, {"pre": "whip", "ans": "wh"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_foundation", "idx": 17, "was": "Which word rhymes with ME?", "q": {"q": "Match each word to the word that rhymes with it.", "audio": "Match each word to the word that rhymes with it.", "drag": {"match": true, "rows": [{"pre": "go", "ans": "no"}, {"pre": "me", "ans": "we"}, {"pre": "she", "ans": "he"}, {"pre": "to", "ans": "you"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 2, "was": "cake, name, lane — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🍰", "ans": "cake"}, {"pre": "🪁", "ans": "kite"}, {"pre": "👃", "ans": "nose"}, {"pre": "🚲", "ans": "bike"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "magic_e", "idx": 5, "was": "kite, mine, vine — which word belongs with these words?", "q": {"q": "Match each word to what it becomes with magic e.", "audio": "Match each word to what it becomes with magic e.", "drag": {"match": true, "rows": [{"pre": "cap", "ans": "cape"}, {"pre": "kit", "ans": "kite"}, {"pre": "hop", "ans": "hope"}, {"pre": "cub", "ans": "cube"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_e", "idx": 9, "was": "true, blue, clue — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🕊️", "ans": "dove"}, {"pre": "🧤", "ans": "glove"}, {"pre": "💙", "ans": "blue"}, {"pre": "🧴", "ans": "glue"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_building", "idx": 18, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "💧", "ans": "water"}, {"pre": "🏫", "ans": "school"}, {"pre": "👥", "ans": "people"}, {"pre": "🚪", "ans": "door"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 2, "was": "knit, knee, knife — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🔪", "ans": "knife"}, {"pre": "🐑", "ans": "lamb"}, {"pre": "👍", "ans": "thumb"}, {"pre": "🪮", "ans": "comb"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "silent_letters", "idx": 5, "was": "wrap, wren, write — which word belongs with these words?", "q": {"q": "Match each word to its silent-letter pair.", "audio": "Match each word to its silent-letter pair.", "drag": {"match": true, "rows": [{"pre": "knee", "ans": "kn"}, {"pre": "wrap", "ans": "wr"}, {"pre": "comb", "ans": "mb"}, {"pre": "gnome", "ans": "gn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "igh_ight", "idx": 2, "was": "high, sigh, nigh — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🥊", "ans": "fight"}, {"pre": "⬆️", "ans": "high"}, {"pre": "🌙", "ans": "night"}, {"pre": "💡", "ans": "light"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "prefixes", "idx": 2, "was": "unhappy, unfair, unlock — which word begins with the same prefix?", "q": {"q": "Match each prefix to its meaning.", "audio": "Match each prefix to its meaning.", "drag": {"match": true, "rows": [{"pre": "un-", "ans": "not"}, {"pre": "re-", "ans": "again"}, {"pre": "pre-", "ans": "before"}, {"pre": "mis-", "ans": "wrongly"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 2, "was": "running, jumping, clapping — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "run", "ans": "running"}, {"pre": "swim", "ans": "swimming"}, {"pre": "bake", "ans": "baking"}, {"pre": "smile", "ans": "smiling"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "suffixes", "idx": 8, "was": "helpful, careful, grateful — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "helpful", "ans": "full of help"}, {"pre": "careless", "ans": "without care"}, {"pre": "slowly", "ans": "in a slow way"}, {"pre": "joyful", "ans": "full of joy"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_expanding", "idx": 16, "was": "Which word starts with the same sound as 'whose'?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "difficult", "ans": "hard"}, {"pre": "famous", "ans": "known by many"}, {"pre": "important", "ans": "matters a lot"}, {"pre": "complete", "ans": "finished"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 2, "was": "action, station, nation — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚉", "ans": "station"}, {"pre": "📺", "ans": "television"}, {"pre": "💥", "ans": "explosion"}, {"pre": "🧙", "ans": "magician"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "tion_sion", "idx": 7, "was": "vision, explosion, television — which word belongs with these words?", "q": {"q": "Match each word to its ending.", "audio": "Match each word to its ending.", "drag": {"match": true, "rows": [{"pre": "action", "ans": "tion"}, {"pre": "vision", "ans": "sion"}, {"pre": "mission", "ans": "ssion"}, {"pre": "musician", "ans": "cian"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 2, "was": "picture, nature, creature — which word belongs with these words?", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🛋️", "ans": "furniture"}, {"pre": "🦅", "ans": "vulture"}, {"pre": "🌿", "ans": "nature"}, {"pre": "🎓", "ans": "lecture"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "ture_ous", "idx": 5, "was": "famous, nervous, dangerous — which word belongs with these words?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "nervous", "ans": "feeling worried"}, {"pre": "generous", "ans": "likes to give"}, {"pre": "dangerous", "ans": "not safe"}, {"pre": "curious", "ans": "wants to learn"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 0, "was": "Which word belongs with biology, biome, biography?", "q": {"q": "Match each root to its meaning.", "audio": "Match each root to its meaning.", "drag": {"match": true, "rows": [{"pre": "bio", "ans": "life"}, {"pre": "geo", "ans": "earth"}, {"pre": "photo", "ans": "light"}, {"pre": "tele", "ans": "far"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "greek_roots", "idx": 3, "was": "Which word belongs with geography, geology, geothermal?", "q": {"q": "Match each word to its meaning.", "audio": "Match each word to its meaning.", "drag": {"match": true, "rows": [{"pre": "biology", "ans": "study of life"}, {"pre": "geology", "ans": "study of the earth"}, {"pre": "microscope", "ans": "sees tiny things"}, {"pre": "telescope", "ans": "sees far things"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "homophones", "idx": 17, "was": "Find the odd one out.", "q": {"q": "Match each word to the word that sounds the same.", "audio": "Match each word to the word that sounds the same.", "drag": {"match": true, "rows": [{"pre": "hear", "ans": "here"}, {"pre": "to", "ans": "two"}, {"pre": "sea", "ans": "see"}, {"pre": "tail", "ans": "tale"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "sight_words_mastery", "idx": 19, "was": "Find the odd one out.", "q": {"q": "Match each picture to its word.", "audio": "Match each picture to its word.", "drag": {"match": true, "rows": [{"pre": "🚲", "ans": "bicycle"}, {"pre": "📅", "ans": "calendar"}, {"pre": "🏝️", "ans": "island"}, {"pre": "💊", "ans": "medicine"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "doubling_rule", "idx": 2, "was": "running, hopping, swimming — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "hop", "ans": "hopping"}, {"pre": "sit", "ans": "sitting"}, {"pre": "swim", "ans": "swimming"}, {"pre": "run", "ans": "running"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "drop_e_rule", "idx": 2, "was": "hoping, baking, smiling — which word belongs with these words?", "q": {"q": "Match each word to its -ing form.", "audio": "Match each word to its -ing form.", "drag": {"match": true, "rows": [{"pre": "bake", "ans": "baking"}, {"pre": "hope", "ans": "hoping"}, {"pre": "smile", "ans": "smiling"}, {"pre": "ride", "ans": "riding"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "y_to_i_rule", "idx": 2, "was": "babies, cried, happiest — which word belongs with these words?", "q": {"q": "Match each word to its new form.", "audio": "Match each word to its new form.", "drag": {"match": true, "rows": [{"pre": "baby", "ans": "babies"}, {"pre": "cry", "ans": "cried"}, {"pre": "happy", "ans": "happiest"}, {"pre": "carry", "ans": "carried"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "able_ible_rule", "idx": 2, "was": "comfortable, washable, enjoyable — which word belongs with these words?", "q": {"q": "Match each word to its -able form.", "audio": "Match each word to its -able form.", "drag": {"match": true, "rows": [{"pre": "wash", "ans": "washable"}, {"pre": "enjoy", "ans": "enjoyable"}, {"pre": "teach", "ans": "teachable"}, {"pre": "read", "ans": "readable"}]}, "answer": "drag", "sec": "P"}}, {"lesson": "syllable_splitting", "idx": 3, "was": "basket, rabbit, window — which word belongs with these words?", "q": {"q": "Match each word to its number of syllables (claps).", "audio": "Match each word to its number of syllables (claps).", "drag": {"match": true, "rows": [{"pre": "sun", "ans": "1"}, {"pre": "basket", "ans": "2"}, {"pre": "umbrella", "ans": "3"}, {"pre": "alligator", "ans": "4"}]}, "answer": "drag", "sec": "P"}}];
   R.forEach(r => {
     LEVELS.forEach(lv => lv.lessons.forEach(ls => {
       if (ls.id !== r.lesson || !ls.quizzes) return;
@@ -17078,7 +17378,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 164;
+const APP_VERSION = 165;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -17899,7 +18199,7 @@ function evalRenderDrag(q, idx, total) {
   const words = D.rows.map(r => r.ans).concat(D.extra || []);
   for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
   if (D.letters && words.length > 1 && words.every(w => w === words[0]) === false) { const target = D.rows.map(r => r.ans).join(''); let g = 0; while (words.join('') === target && g++ < 20) { for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; } } }
-  const check = document.createElement('button'); check.className = 'quiz-submit-btn'; check.textContent = 'Check my answers ✓'; check.disabled = true;
+  const check = document.createElement('button'); check.className = 'quiz-submit-btn'; check.textContent = D.letters ? 'Check my answer ✓' : 'Check my answers ✓'; check.disabled = true;
   const refresh = () => { check.disabled = !slots.every(sl => sl.firstChild); };
   const place = (chip, slot) => {
     if (answered) return;
@@ -19440,6 +19740,13 @@ MOVES.forEach(function(m){
 var SPLIT={"Beginner::Vowel Teams": {"rain": "vowel_teams", "wait": "vowel_teams", "mail": "vowel_teams", "sail": "vowel_teams", "tail": "vowel_teams", "train": "vowel_teams", "brain": "vowel_teams", "chain": "vowel_teams", "plain": "vowel_teams", "snail": "vowel_teams", "play": "vowel_teams", "stay": "vowel_teams", "day": "vowel_teams", "way": "vowel_teams", "say": "vowel_teams", "clay": "vowel_teams", "spray": "vowel_teams", "tray": "vowel_teams", "stray": "vowel_teams", "sway": "vowel_teams", "feet": "long_e_teams", "need": "long_e_teams", "seed": "long_e_teams", "tree": "long_e_teams", "free": "long_e_teams", "sleep": "long_e_teams", "sweep": "long_e_teams", "green": "long_e_teams", "screen": "long_e_teams", "street": "long_e_teams", "dream": "long_e_teams", "leaf": "long_e_teams", "seat": "long_e_teams", "meat": "long_e_teams", "beach": "long_e_teams", "reach": "long_e_teams", "teach": "long_e_teams", "steam": "long_e_teams", "cream": "long_e_teams", "wheat": "long_e_teams", "boat": "long_o_teams", "coat": "long_o_teams", "road": "long_o_teams", "load": "long_o_teams", "snow": "long_o_teams", "flow": "long_o_teams", "crow": "long_o_teams", "grow": "long_o_teams", "below": "long_o_teams", "elbow": "long_o_teams"}, "Beginner::Diphthongs": {"coin": "diphthongs", "soil": "diphthongs", "foil": "diphthongs", "boil": "diphthongs", "coil": "diphthongs", "join": "diphthongs", "point": "diphthongs", "moist": "diphthongs", "avoid": "diphthongs", "appoint": "diphthongs", "toy": "diphthongs", "boy": "diphthongs", "joy": "diphthongs", "ploy": "diphthongs", "coy": "diphthongs", "roy": "diphthongs", "royal": "diphthongs", "loyal": "diphthongs", "enjoy": "diphthongs", "destroy": "diphthongs", "cloud": "ou_ow", "shout": "ou_ow", "round": "ou_ow", "found": "ou_ow", "mouth": "ou_ow", "about": "ou_ow", "proud": "ou_ow", "sound": "ou_ow", "ground": "ou_ow", "sprout": "ou_ow", "howl": "ou_ow", "crown": "ou_ow", "brown": "ou_ow", "town": "ou_ow", "gown": "ou_ow", "down": "ou_ow", "growl": "ou_ow", "frown": "ou_ow", "clown": "ou_ow", "drown": "ou_ow"}, "Advanced::OO Sounds": {"moon": "oo_sounds", "food": "oo_sounds", "pool": "oo_sounds", "boot": "oo_sounds", "tooth": "oo_sounds", "drool": "oo_sounds", "bloom": "oo_sounds", "spoon": "oo_sounds", "smooth": "oo_sounds", "proof": "oo_sounds", "book": "oo_sounds", "good": "oo_sounds", "wood": "oo_sounds", "foot": "oo_sounds", "cook": "oo_sounds", "hook": "oo_sounds", "look": "oo_sounds", "stood": "oo_sounds", "shook": "oo_sounds", "wool": "oo_sounds", "blue": "oo_same_sound", "glue": "oo_same_sound", "clue": "oo_same_sound", "true": "oo_same_sound", "flew": "oo_same_sound", "drew": "oo_same_sound", "brew": "oo_same_sound", "chew": "oo_same_sound", "threw": "oo_same_sound", "screw": "oo_same_sound", "fruit": "oo_same_sound", "juice": "oo_same_sound", "suit": "oo_same_sound", "bruise": "oo_same_sound", "cruise": "oo_same_sound", "soup": "oo_same_sound", "group": "oo_same_sound", "youth": "oo_same_sound", "through": "oo_same_sound", "wound": "oo_same_sound"}, "Beginner::Bossy R": {"star": "bossy_r", "farm": "bossy_r", "bark": "bossy_r", "card": "bossy_r", "hard": "bossy_r", "park": "bossy_r", "dark": "bossy_r", "sharp": "bossy_r", "scarf": "bossy_r", "marsh": "bossy_r", "corn": "bossy_r", "fort": "bossy_r", "born": "bossy_r", "port": "bossy_r", "sort": "bossy_r", "sport": "bossy_r", "storm": "bossy_r", "short": "bossy_r", "torch": "bossy_r", "north": "bossy_r", "fern": "bossy_r_er_ir_ur", "her": "bossy_r_er_ir_ur", "verb": "bossy_r_er_ir_ur", "herd": "bossy_r_er_ir_ur", "stern": "bossy_r_er_ir_ur", "germ": "bossy_r_er_ir_ur", "term": "bossy_r_er_ir_ur", "perch": "bossy_r_er_ir_ur", "nerve": "bossy_r_er_ir_ur", "verse": "bossy_r_er_ir_ur", "bird": "bossy_r_er_ir_ur", "girl": "bossy_r_er_ir_ur", "stir": "bossy_r_er_ir_ur", "first": "bossy_r_er_ir_ur", "shirt": "bossy_r_er_ir_ur", "third": "bossy_r_er_ir_ur", "birth": "bossy_r_er_ir_ur", "chirp": "bossy_r_er_ir_ur", "swirl": "bossy_r_er_ir_ur", "twirl": "bossy_r_er_ir_ur", "burn": "bossy_r_er_ir_ur", "turn": "bossy_r_er_ir_ur", "hurt": "bossy_r_er_ir_ur", "curl": "bossy_r_er_ir_ur", "surf": "bossy_r_er_ir_ur", "purse": "bossy_r_er_ir_ur", "burst": "bossy_r_er_ir_ur", "nurse": "bossy_r_er_ir_ur", "curve": "bossy_r_er_ir_ur", "turkey": "bossy_r_er_ir_ur"}};
 function fix(r){var m=SPLIT[r.level+'::'+r.lesson];if(m&&m[r.word.toLowerCase()])r.lessonId=m[r.word.toLowerCase()];}
 WORD_BLOCKS_DATA.forEach(fix);CHALLENGE_WORDS.forEach(fix);
+})();</script>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "eggcup", "correctBlocks": ["egg", "cup"], "wrongBlocks": ["cap", "shell"], "displayBlocks": ["cup", "egg", "shell", "cap"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "buttercup", "correctBlocks": ["butter", "cup"], "wrongBlocks": ["cap", "fly"], "displayBlocks": ["fly", "cap", "cup", "butter"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "cupcake", "correctBlocks": ["cup", "cake"], "wrongBlocks": ["cap", "bake"], "displayBlocks": ["cup", "cap", "bake", "cake"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "makeup", "correctBlocks": ["make", "up"], "wrongBlocks": ["cake", "in"], "displayBlocks": ["cake", "make", "in", "up"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "pickup", "correctBlocks": ["pick", "up"], "wrongBlocks": ["pack", "in"], "displayBlocks": ["pick", "in", "pack", "up"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "sunlight", "correctBlocks": ["sun", "light"], "wrongBlocks": ["moon", "night"], "displayBlocks": ["moon", "sun", "night", "light"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "moonlight", "correctBlocks": ["moon", "light"], "wrongBlocks": ["sun", "night"], "displayBlocks": ["sun", "night", "moon", "light"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "flashlight", "correctBlocks": ["flash", "light"], "wrongBlocks": ["splash", "night"], "displayBlocks": ["night", "light", "splash", "flash"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "spotlight", "correctBlocks": ["spot", "light"], "wrongBlocks": ["spit", "night"], "displayBlocks": ["light", "night", "spot", "spit"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "highlight", "correctBlocks": ["high", "light"], "wrongBlocks": ["hi", "night"], "displayBlocks": ["high", "hi", "night", "light"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "sunshine", "correctBlocks": ["sun", "shine"], "wrongBlocks": ["son", "shin"], "displayBlocks": ["son", "shine", "sun", "shin"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "sunset", "correctBlocks": ["sun", "set"], "wrongBlocks": ["sin", "sit"], "displayBlocks": ["sin", "sit", "sun", "set"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "sunflower", "correctBlocks": ["sun", "flower"], "wrongBlocks": ["son", "flour"], "displayBlocks": ["son", "sun", "flour", "flower"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "rainbow", "correctBlocks": ["rain", "bow"], "wrongBlocks": ["rein", "bowl"], "displayBlocks": ["rain", "bow", "rein", "bowl"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "raindrop", "correctBlocks": ["rain", "drop"], "wrongBlocks": ["ran", "drip"], "displayBlocks": ["drip", "ran", "drop", "rain"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "butterfly", "correctBlocks": ["butter", "fly"], "wrongBlocks": ["better", "flee"], "displayBlocks": ["flee", "butter", "fly", "better"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "popcorn", "correctBlocks": ["pop", "corn"], "wrongBlocks": ["pup", "cord"], "displayBlocks": ["cord", "pop", "corn", "pup"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "notebook", "correctBlocks": ["note", "book"], "wrongBlocks": ["nut", "look"], "displayBlocks": ["note", "book", "look", "nut"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "bedroom", "correctBlocks": ["bed", "room"], "wrongBlocks": ["bad", "broom"], "displayBlocks": ["room", "bed", "bad", "broom"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "playground", "correctBlocks": ["play", "ground"], "wrongBlocks": ["plan", "round"], "displayBlocks": ["ground", "plan", "play", "round"], "prompt": ""}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "family": "compound", "word": "bathtub", "correctBlocks": ["bath", "tub"], "wrongBlocks": ["path", "tab"], "displayBlocks": ["tab", "tub", "bath", "path"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "cupcake", "blocks": ["cup", "cake"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "sunshine", "blocks": ["sun", "shine"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "sunset", "blocks": ["sun", "set"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "sunflower", "blocks": ["sun", "flower"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "rainbow", "blocks": ["rain", "bow"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "raindrop", "blocks": ["rain", "drop"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "butterfly", "blocks": ["butter", "fly"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "popcorn", "blocks": ["pop", "corn"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "notebook", "blocks": ["note", "book"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "bedroom", "blocks": ["bed", "room"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "playground", "blocks": ["play", "ground"]}, {"level": "Advanced", "lesson": "Compound Words", "lessonId": "compound_words", "word": "bathtub", "blocks": ["bath", "tub"]}]);
+(function(){
+// Compound Words: moved words keep their old key for saved mastery; old igh Word Blocks rows are replaced by the new ones.
+var MV={"eggcup": "Short U", "buttercup": "Short U", "makeup": "Short U", "pickup": "Short U", "sunlight": "-igh & -ight", "moonlight": "-igh & -ight", "flashlight": "-igh & -ight", "spotlight": "-igh & -ight", "highlight": "-igh & -ight"};
+for(var i=WORD_BLOCKS_DATA.length-1;i>=0;i--){var r=WORD_BLOCKS_DATA[i];if(r.lesson==='-igh & -ight'&&MV[r.word.toLowerCase()])WORD_BLOCKS_DATA.splice(i,1);}
+CHALLENGE_WORDS.forEach(function(r){if(MV[r.word.toLowerCase()]===r.lesson){MOVED_WORD_ID['Advanced::'+r.lesson+'::'+r.word]=r.level+'::'+r.lesson+'::'+r.word;r.lessonId='compound_words';r.level='Advanced';}});
 })();</script>
 <style>.pd-card.lessons{border-color:rgba(255,209,102,.4)}.pd-card.lessons .pd-card-num{color:var(--gold)}.pd-card.spell{border-color:rgba(6,214,160,.4)}.pd-card.spell .pd-card-num{color:var(--teal)}.pd-card .pd-card-trend{color:#7a9cc0}</style><style>
 .np-sub{font-size:.72rem;line-height:1.45;color:#9db4d6;margin:-4px 0 10px}
