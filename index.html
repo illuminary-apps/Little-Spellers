@@ -1237,6 +1237,9 @@ html, body {
 .dd-pre.emo { font-size:2.3rem; line-height:1; }
 .dd-arrow { opacity:.6; }
 .dd-slot { min-width:5.2em; min-height:2.6em; padding:0 .6em; border:3px dashed var(--star-dim); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,.04); transition:border-color .15s, background .15s; }
+.dd-row.letters { gap:6px; flex-wrap:nowrap; }
+.dd-slot.letter { min-width:0; width:2.1em; min-height:2.5em; padding:0; font-size:1.4rem; text-transform:lowercase; }
+.dd-tray.lettertray .dd-chip { padding:.4em .75em; font-size:1.4rem; }
 .dd-slot.over { border-color:var(--lavender); background:rgba(180,160,255,.18); }
 .dd-slot.filled { border-style:solid; }
 .dd-slot.correct { border-color:var(--teal); background:rgba(6,214,160,.15); }
@@ -5119,16 +5122,31 @@ const LEVELS = [
             "pic": "🦊"
           },
           {
-            "q": "Unscramble the letters: k c i u q",
-            "options": [
-              "quick",
-              "quack",
-              "quilt",
-              "quiz"
-            ],
-            "answer": "quick",
-            "sec": "P",
-            "audio": "Unscramble the letters: k, c, i, u, q."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "q"
+                },
+                {
+                  "ans": "u"
+                },
+                {
+                  "ans": "i"
+                },
+                {
+                  "ans": "c"
+                },
+                {
+                  "ans": "k"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Find the word you hear.",
@@ -5415,16 +5433,28 @@ const LEVELS = [
             "pic": "🪺"
           },
           {
-            "q": "Unscramble the letters: l t e b",
-            "options": [
-              "belt",
-              "bolt",
-              "boat",
-              "bell"
-            ],
-            "answer": "belt",
-            "sec": "P",
-            "audio": "Unscramble the letters: l, t, e, b."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "b"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "l"
+                },
+                {
+                  "ans": "t"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "After bump and jump, which word continues the pattern?",
@@ -5728,16 +5758,31 @@ const LEVELS = [
             "pic": "💪"
           },
           {
-            "q": "Unscramble the letters: t s r c u",
-            "options": [
-              "crust",
-              "crash",
-              "crush",
-              "brush"
-            ],
-            "answer": "crust",
-            "sec": "P",
-            "audio": "Unscramble the letters: t, s, r, c, u."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "c"
+                },
+                {
+                  "ans": "r"
+                },
+                {
+                  "ans": "u"
+                },
+                {
+                  "ans": "s"
+                },
+                {
+                  "ans": "t"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "I can ___ very fast.",
@@ -6058,16 +6103,25 @@ const LEVELS = [
             "pic": "💃"
           },
           {
-            "q": "Unscramble the letters: m e g",
-            "options": [
-              "gem",
-              "gym",
-              "germ",
-              "gel"
-            ],
-            "answer": "gem",
-            "sec": "P",
-            "audio": "Unscramble the letters: m, e, g."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "g"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "m"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "The elephant is very ___.",
@@ -6331,15 +6385,30 @@ const LEVELS = [
             "sec": "P"
           },
           {
-            "q": "Unscramble the letters: n i a r t",
-            "audio": "Unscramble the letters: n i a r t",
-            "options": [
-              "trail",
-              "brain",
-              "drain",
-              "train"
-            ],
-            "answer": "train",
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "t"
+                },
+                {
+                  "ans": "r"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "i"
+                },
+                {
+                  "ans": "n"
+                }
+              ]
+            },
+            "answer": "drag",
             "sec": "P"
           },
           {
@@ -6853,15 +6922,27 @@ const LEVELS = [
             "sec": "P"
           },
           {
-            "q": "Unscramble the letters: o a b t",
-            "audio": "Unscramble the letters: o a b t",
-            "options": [
-              "bath",
-              "boot",
-              "bolt",
-              "boat"
-            ],
-            "answer": "boat",
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "b"
+                },
+                {
+                  "ans": "o"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "t"
+                }
+              ]
+            },
+            "answer": "drag",
             "sec": "P"
           },
           {
@@ -7123,16 +7204,25 @@ const LEVELS = [
             "item": "I will dash to do my best."
           },
           {
-            "q": "Unscramble the letters: y l f",
-            "options": [
-              "fly",
-              "fry",
-              "fir",
-              "fun"
-            ],
-            "answer": "fly",
-            "sec": "P",
-            "audio": "Unscramble the letters: y, l, f."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "f"
+                },
+                {
+                  "ans": "l"
+                },
+                {
+                  "ans": "y"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Can you name this sweet treat? cand ______",
@@ -7364,16 +7454,31 @@ const LEVELS = [
             "item": "The baby dash because she was hungry."
           },
           {
-            "q": "Unscramble the letters: f e i h c",
-            "options": [
-              "chief",
-              "check",
-              "chime",
-              "chef"
-            ],
-            "answer": "chief",
-            "sec": "P",
-            "audio": "Unscramble the letters: f, e, i, h, c."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "c"
+                },
+                {
+                  "ans": "h"
+                },
+                {
+                  "ans": "i"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "f"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "sh ______ ld",
@@ -7602,16 +7707,31 @@ const LEVELS = [
             "item": "I am dash for school."
           },
           {
-            "q": "Unscramble the letters: y v a e h",
-            "options": [
-              "heavy",
-              "hairy",
-              "heady",
-              "happy"
-            ],
-            "answer": "heavy",
-            "sec": "P",
-            "audio": "Unscramble the letters: y, v, a, e, h."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "h"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "v"
+                },
+                {
+                  "ans": "y"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "f ______ ther",
@@ -8959,16 +9079,28 @@ const LEVELS = [
             "item": "I will dash a picture."
           },
           {
-            "q": "Unscramble the letters: n w l a",
-            "options": [
-              "lawn",
-              "land",
-              "lane",
-              "loan"
-            ],
-            "answer": "lawn",
-            "sec": "P",
-            "audio": "Unscramble the letters: n, w, l, a."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "l"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "w"
+                },
+                {
+                  "ans": "n"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "My dog shook my hand with his p ______",
@@ -9196,16 +9328,28 @@ const LEVELS = [
             "item": "He drew a house with a piece of dash."
           },
           {
-            "q": "Unscramble the letters: l c l a",
-            "options": [
-              "call",
-              "cell",
-              "coil",
-              "calm"
-            ],
-            "answer": "call",
-            "sec": "P",
-            "audio": "Unscramble the letters: l, c, l, a."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "c"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "l"
+                },
+                {
+                  "ans": "l"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "Put some s ______ t on your food.",
@@ -9462,16 +9606,28 @@ const LEVELS = [
             "audio": "Which word rhymes with worm?"
           },
           {
-            "q": "Unscramble the letters: m r a w",
-            "options": [
-              "warm",
-              "worm",
-              "wart",
-              "farm"
-            ],
-            "answer": "warm",
-            "sec": "P",
-            "audio": "Unscramble the letters: m, r, a, w."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "w"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "r"
+                },
+                {
+                  "ans": "m"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "After hair and fair, which word continues the pattern?",
@@ -9726,16 +9882,31 @@ const LEVELS = [
             "audio": "soup, group, youth — which word does NOT belong with these words?"
           },
           {
-            "q": "Unscramble the letters: g n u o y",
-            "options": [
-              "young",
-              "youth",
-              "gown",
-              "song"
-            ],
-            "answer": "young",
-            "sec": "P",
-            "audio": "Unscramble the letters: g, n, u, o, y."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "y"
+                },
+                {
+                  "ans": "o"
+                },
+                {
+                  "ans": "u"
+                },
+                {
+                  "ans": "n"
+                },
+                {
+                  "ans": "g"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "After four and your, which word continues the pattern?",
@@ -10026,16 +10197,31 @@ const LEVELS = [
             "item": "Please do it dash."
           },
           {
-            "q": "Unscramble the letters: l e m a c",
-            "options": [
-              "camel",
-              "label",
-              "cable",
-              "canal"
-            ],
-            "answer": "camel",
-            "sec": "P",
-            "audio": "Unscramble the letters: l, e, m, a, c."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "c"
+                },
+                {
+                  "ans": "a"
+                },
+                {
+                  "ans": "m"
+                },
+                {
+                  "ans": "e"
+                },
+                {
+                  "ans": "l"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "A cam ______ l has a hump.",
@@ -10221,16 +10407,34 @@ const LEVELS = [
             "audio": "bought, thought, brought — which word does NOT belong with these words?"
           },
           {
-            "q": "Unscramble the letters: t h u o g b",
-            "options": [
-              "bought",
-              "tough",
-              "though",
-              "ought"
-            ],
-            "answer": "bought",
-            "sec": "P",
-            "audio": "Unscramble the letters: t, h, u, o, g, b."
+            "q": "Unscramble the letters to make a word.",
+            "audio": "Unscramble the letters to make a word.",
+            "drag": {
+              "letters": true,
+              "match": false,
+              "rows": [
+                {
+                  "ans": "b"
+                },
+                {
+                  "ans": "o"
+                },
+                {
+                  "ans": "u"
+                },
+                {
+                  "ans": "g"
+                },
+                {
+                  "ans": "h"
+                },
+                {
+                  "ans": "t"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
           },
           {
             "q": "After tough and rough, which word continues the pattern?",
@@ -16874,7 +17078,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 163;
+const APP_VERSION = 164;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -17677,11 +17881,14 @@ function evalRenderDrag(q, idx, total) {
   const ab = document.createElement('button'); ab.className = 'quiz-audio-btn'; ab.innerHTML = '🔊 Hear the question';
   ab.addEventListener('click', () => { ab.classList.add('playing'); speakQuizAudio(q.audio || q.q, () => ab.classList.remove('playing')); }); wrap.appendChild(ab);
   const rowsEl = document.createElement('div'); rowsEl.className = 'dd-rows';
-  const tray = document.createElement('div'); tray.className = 'dd-tray';
+  const tray = document.createElement('div'); tray.className = 'dd-tray' + (q.drag.letters ? ' lettertray' : '');
   const fb = document.createElement('div'); fb.className = 'quiz-feedback';
   const D = q.drag, isMatch = !!D.match; let answered = false, selChip = null;
   const slots = [];
+  const lettersRow = D.letters ? document.createElement('div') : null;
+  if (lettersRow) { lettersRow.className = 'dd-row letters'; rowsEl.appendChild(lettersRow); }
   D.rows.forEach(r => {
+    if (lettersRow) { const slot = document.createElement('span'); slot.className = 'dd-slot letter'; slot.dataset.ans = r.ans; lettersRow.appendChild(slot); slots.push(slot); return; }
     const row = document.createElement('div'); row.className = 'dd-row' + (isMatch ? ' match' : '');
     if (r.pre) { const e = document.createElement('span'); e.className = 'dd-pre' + (/^[\x00-\x7F]+$/.test(r.pre) ? '' : ' emo'); e.textContent = r.pre; row.appendChild(e); }
     if (isMatch) { const a = document.createElement('span'); a.className = 'dd-arrow'; a.textContent = '→'; row.appendChild(a); }
@@ -17691,6 +17898,7 @@ function evalRenderDrag(q, idx, total) {
   });
   const words = D.rows.map(r => r.ans).concat(D.extra || []);
   for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
+  if (D.letters && words.length > 1 && words.every(w => w === words[0]) === false) { const target = D.rows.map(r => r.ans).join(''); let g = 0; while (words.join('') === target && g++ < 20) { for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; } } }
   const check = document.createElement('button'); check.className = 'quiz-submit-btn'; check.textContent = 'Check my answers ✓'; check.disabled = true;
   const refresh = () => { check.disabled = !slots.every(sl => sl.firstChild); };
   const place = (chip, slot) => {
