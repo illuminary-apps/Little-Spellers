@@ -12785,6 +12785,283 @@ const LEVELS = [
         ]
       },
       {
+        "id": "possessives",
+        "name": "Possessives",
+        "icon": "🐕",
+        "desc": "who owns it · dog’s bone, dogs’ bones",
+        "rule": "Possessives",
+        "example": "dog’s · girl’s · dogs’",
+        "families": [
+          {
+            "label": "Animal owners",
+            "words": [
+              "lion’s",
+              "bear’s",
+              "fox’s",
+              "dog’s",
+              "cat’s",
+              "bird’s",
+              "bee’s",
+              "puppy’s"
+            ]
+          },
+          {
+            "label": "People owners",
+            "words": [
+              "girl’s",
+              "boy’s",
+              "baby’s",
+              "mom’s",
+              "dad’s",
+              "friend’s"
+            ]
+          },
+          {
+            "label": "Job and royal owners",
+            "words": [
+              "teacher’s",
+              "farmer’s",
+              "nurse’s",
+              "doctor’s",
+              "king’s",
+              "queen’s"
+            ]
+          },
+          {
+            "label": "Owners that already end in s",
+            "words": [
+              "dogs’",
+              "cats’",
+              "girls’",
+              "boys’",
+              "bees’",
+              "birds’"
+            ]
+          }
+        ],
+        "quizzes": [
+          {
+            "q": "Match each to the one that shows who owns it.",
+            "audio": "Match each to the one that shows who owns it.",
+            "drag": {
+              "match": true,
+              "rows": [
+                {
+                  "pre": "the hat of the girl",
+                  "ans": "girl’s hat"
+                },
+                {
+                  "pre": "the nest of the bird",
+                  "ans": "bird’s nest"
+                },
+                {
+                  "pre": "the toy of the baby",
+                  "ans": "baby’s toy"
+                },
+                {
+                  "pre": "the bone of the dog",
+                  "ans": "dog’s bone"
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Drag the correctly spelled word into each sentence. Two chips are spelled wrong!",
+            "audio": "Drag the correctly spelled word into each sentence. Two chips are spelled wrong.",
+            "drag": {
+              "match": false,
+              "rows": [
+                {
+                  "pre": "The",
+                  "ans": "cat’s",
+                  "post": "tail is long."
+                },
+                {
+                  "pre": "The",
+                  "ans": "teacher’s",
+                  "post": "desk is tidy."
+                },
+                {
+                  "pre": "I found my",
+                  "ans": "dad’s",
+                  "post": "hat."
+                }
+              ],
+              "extra": [
+                "cats’s",
+                "dads"
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Drag the correct word into each sentence. Some mean MORE THAN ONE and some show WHO OWNS.",
+            "audio": "Drag the correct word into each sentence. Some mean more than one and some show who owns.",
+            "drag": {
+              "match": false,
+              "rows": [
+                {
+                  "pre": "Two",
+                  "ans": "bees",
+                  "post": "are buzzing."
+                },
+                {
+                  "pre": "The",
+                  "ans": "bee’s",
+                  "post": "hive is full of honey."
+                },
+                {
+                  "pre": "Three",
+                  "ans": "puppies",
+                  "post": "are sleeping."
+                },
+                {
+                  "pre": "The",
+                  "ans": "puppy’s",
+                  "post": "bed is soft."
+                }
+              ]
+            },
+            "answer": "drag",
+            "sec": "P"
+          },
+          {
+            "q": "Which one shows the ball belongs to the boy?",
+            "options": [
+              "boy’s ball",
+              "boys ball",
+              "boy’z ball",
+              "boy ball"
+            ],
+            "answer": "boy’s ball",
+            "sec": "P",
+            "audio": "Which one shows the ball belongs to the boy?"
+          },
+          {
+            "q": "Which one shows the toys belong to the TWO girls?",
+            "options": [
+              "girls’ toys",
+              "girl’s toys",
+              "girls toys",
+              "girls’s toys"
+            ],
+            "answer": "girls’ toys",
+            "sec": "P",
+            "audio": "Which one shows the toys belong to the two girls?"
+          },
+          {
+            "q": "Select ALL the words that show who owns something.",
+            "options": [
+              "farmer’s",
+              "farmers",
+              "nurse’s",
+              "nurses"
+            ],
+            "answer": "farmer’s, nurse’s",
+            "sec": "P",
+            "audio": "Select all the words that show who owns something."
+          },
+          {
+            "q": "mom’s, friend’s, doctor’s — which word does NOT belong with these words?",
+            "options": [
+              "moms",
+              "nurse’s",
+              "queen’s"
+            ],
+            "answer": "moms",
+            "sec": "P",
+            "audio": "mom’s, friend’s, doctor’s — which word does NOT belong with these words?"
+          },
+          {
+            "q": "Which sentence is written right?",
+            "options": [
+              "The fox’s tail is red.",
+              "The foxs tail is red.",
+              "The fox’z tail is red."
+            ],
+            "answer": "The fox’s tail is red.",
+            "sec": "P",
+            "audio": "Which sentence is written right?"
+          },
+          {
+            "q": "The ___ crown is shiny.",
+            "options": [
+              "queens",
+              "queen’s",
+              "queen’z"
+            ],
+            "answer": "queen’s",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "The dash crown is shiny."
+          },
+          {
+            "q": "That is my ___ car.",
+            "options": [
+              "moms",
+              "mom’z",
+              "mom’s"
+            ],
+            "answer": "mom’s",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "That is my dash car."
+          },
+          {
+            "q": "I played at my ___ house.",
+            "options": [
+              "friend’s",
+              "friends",
+              "friend’z"
+            ],
+            "answer": "friend’s",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "I played at my dash house."
+          },
+          {
+            "q": "The ___ barn is red.",
+            "options": [
+              "farmers",
+              "farmer’s",
+              "farmer’z"
+            ],
+            "answer": "farmer’s",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "The dash barn is red."
+          },
+          {
+            "q": "Both ___ nests are very high.",
+            "options": [
+              "birds",
+              "bird’s",
+              "birds’"
+            ],
+            "answer": "birds’",
+            "sec": "U",
+            "lead": "Fill in the missing word.",
+            "item": "Both dash nests are very high."
+          },
+          {
+            "q": "doctor’ ______ bag",
+            "options": [
+              "s",
+              "es",
+              "z"
+            ],
+            "answer": "s",
+            "sec": "U",
+            "lead": "Fill in the missing letters.",
+            "item": "doctor, apostrophe, dash, bag.",
+            "pic": "🩺🎒"
+          }
+        ]
+      },
+      {
         id: 'sight_words_expanding',
         name: '⭐ Sight Words',
         icon: '⭐',
@@ -18594,7 +18871,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 169;
+const APP_VERSION = 170;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19988,7 +20265,7 @@ function renderWordBlocksLesson(body) {
   const questions  = WORD_BLOCKS_DATA.filter(r => wbRowInLesson(r, currentLesson));
   if (!questions.length) { lessonPhase = 'quiz'; quizIndex = 0; renderPhase(); return; }
 
-  if (wbShowIntro && questions[0].kind === 'contract') { wbShowIntro = false; wbLessonIndex = 0; }
+  if (wbShowIntro && (questions[0].kind === 'contract' || questions[0].kind === 'modify')) { wbShowIntro = false; wbLessonIndex = 0; }
   if (wbShowIntro) { wbShowIntro = false; wbRenderIntro(body, questions); }
   else             { wbRenderLessonQ(body, questions); }
 }
@@ -20261,7 +20538,155 @@ function wbRenderContract(wrap, q, questions, body) {
       }, 1600);
     } else {
       fb.className = 'wb-feedback wrong';
-      fb.textContent = apAt === null && w.indexOf(AP) < 0 && attempts < 2 ? 'Add the apostrophe! ✨' : ['Try again! 💪', 'Almost there! 🌈', 'Look at the dropped letters 🔍', 'You can do it! ⭐'][Math.min(attempts - 1, 3)];
+      fb.textContent = q.hint ? 'Not quite. ' + q.hint : apAt === null && w.indexOf(AP) < 0 && attempts < 2 ? 'Add the apostrophe! \u2728' : ['Try again! 💪', 'Almost there! 🌈', 'Look at the dropped letters 🔍', 'You can do it! ⭐'][Math.min(attempts - 1, 3)];
+      row.classList.remove('ct-shake'); void row.offsetWidth; row.classList.add('ct-shake');
+    }
+  });
+  wrap.appendChild(checkBtn);
+
+  const skipWordBtn = document.createElement('button');
+  skipWordBtn.style.cssText = 'font-family:var(--ff-body);font-size:0.85rem;color:rgba(255,255,255,0.6);background:none;border:none;cursor:pointer;margin-top:2px;';
+  skipWordBtn.textContent = 'Skip this word';
+  skipWordBtn.addEventListener('click', () => {
+    wbLessonSkipped++; wbLessonIndex++;
+    const body2 = document.getElementById('lesson-body'); body2.innerHTML = '';
+    wbRenderLessonQ(body2, questions);
+  });
+  wrap.appendChild(skipWordBtn);
+  const skipAllBtn = document.createElement('button');
+  skipAllBtn.className = 'wb-skip-btn'; skipAllBtn.style.cssText = 'margin-top:4px;align-self:center;';
+  skipAllBtn.textContent = '⏭ Jump straight to the Quiz';
+  skipAllBtn.addEventListener('click', () => { lessonPhase = 'quiz'; quizIndex = 0; renderPhase(); });
+  wrap.appendChild(skipAllBtn);
+
+  body.appendChild(wrap);
+  draw();
+  setTimeout(() => { spk.classList.add('playing'); wbSpeak(q, () => spk.classList.remove('playing')); }, 450);
+}
+
+/* ── Change the word: +/− on the last letter, drag or tap an ending into the ending box ── */
+function wbRenderModify(wrap, q, questions, body) {
+  let attempts = 0, done = false;
+  const T = [...q.base].map(c => ({ c, d: false, x: false }));
+  let ext = [], park = [...q.park];
+
+  document.getElementById('wb-back-btn').onclick = () => { lessonPhase = 'practice'; renderPhase(); };
+  wrap.querySelectorAll('.wb-question').forEach(e => e.remove());
+
+  const title = document.createElement('div'); title.className = 'wb-question'; title.textContent = 'Change the word';
+  wrap.appendChild(title);
+  const sub = document.createElement('div'); sub.className = 'ct-sub';
+  sub.textContent = q.pm ? 'Use + and − on the last letter. Tap or drag an ending into the box.' : 'Tap or drag the pieces into the box.';
+  wrap.appendChild(sub);
+
+  const spk = document.createElement('button');
+  spk.className = 'wb-speaker-btn'; spk.innerHTML = '🔊 Hear it';
+  spk.addEventListener('click', () => { spk.classList.add('playing'); wbSpeak(q, () => spk.classList.remove('playing')); });
+  wrap.appendChild(spk);
+
+  const row = document.createElement('div'); row.className = 'md-row';
+  const bottom = document.createElement('div'); bottom.className = 'ct-bottom';
+  const trayWrap = document.createElement('div'); trayWrap.className = 'ct-col';
+  const trayLbl = document.createElement('div'); trayLbl.className = 'ct-lab'; trayLbl.textContent = q.pm ? 'Dropped letters' : '';
+  const tray = document.createElement('div'); tray.className = 'ct-tray';
+  trayWrap.append(trayLbl, tray);
+  const parkWrap = document.createElement('div'); parkWrap.className = 'ct-col';
+  const parkLbl = document.createElement('div'); parkLbl.className = 'ct-lab'; parkLbl.textContent = q.pm ? 'Word endings' : 'Pieces';
+  const parkEl = document.createElement('div'); parkEl.className = 'ct-park md-park';
+  parkWrap.append(parkLbl, parkEl);
+  if (q.pm) bottom.append(trayWrap);
+  bottom.append(parkWrap);
+  wrap.append(row, bottom);
+  const fb = document.createElement('div'); fb.className = 'wb-feedback'; wrap.appendChild(fb);
+
+  function build() { return T.filter(t => !t.d).map(t => t.c).join('') + ext.join(''); }
+
+  function draw() {
+    row.innerHTML = ''; row.className = 'md-row' + (done ? ' md-merged' : '');
+    const stem = document.createElement('div'); stem.className = 'md-stem'; row.appendChild(stem);
+    const vis = T.filter(t => !t.d), lastT = vis[vis.length - 1];
+    T.forEach((t, i) => {
+      if (t.d) return;
+      const b = document.createElement('div'); b.className = 'ct-box md-box' + (t.x ? ' md-dbl' : '') + (done ? ' ct-ok' : '');
+      b.textContent = t.c;
+      if (q.pm && t === lastT && !done) {
+        if (!t.x) {
+          const p = document.createElement('button'); p.className = 'md-pm md-plus'; p.textContent = '+';
+          p.addEventListener('click', e => { e.stopPropagation(); T.splice(i + 1, 0, { c: t.c, d: false, x: true }); draw(); });
+          b.appendChild(p);
+        }
+        const m = document.createElement('button'); m.className = 'md-pm md-minus'; m.textContent = '−';
+        m.addEventListener('click', e => { e.stopPropagation(); if (t.x) T.splice(i, 1); else t.d = true; draw(); });
+        b.appendChild(m);
+      }
+      stem.appendChild(b);
+    });
+    const slot = document.createElement('div'); slot.className = 'md-slot'; slot.id = 'md-slot';
+    ext.forEach((e, i) => {
+      const b = document.createElement('div'); b.className = 'md-blk' + (done ? ' ct-ok' : ''); b.textContent = e;
+      b.addEventListener('click', () => { if (done) return; park.push(ext.splice(i, 1)[0]); draw(); });
+      slot.appendChild(b);
+    });
+    row.appendChild(slot);
+    tray.innerHTML = '';
+    T.forEach((t, i) => {
+      if (t.d) {
+        const b = document.createElement('button'); b.className = 'ct-box ct-small'; b.textContent = t.c;
+        b.addEventListener('click', () => { if (!done) { t.d = false; draw(); } });
+        tray.appendChild(b);
+      }
+    });
+    if (!tray.children.length) { const e = document.createElement('span'); e.className = 'ct-none'; e.textContent = 'nothing yet'; tray.appendChild(e); }
+    parkEl.innerHTML = '';
+    park.forEach((p, i) => {
+      const b = document.createElement('div'); b.className = 'md-blk'; b.textContent = p;
+      b.addEventListener('pointerdown', e => startDrag(e, i));
+      parkEl.appendChild(b);
+    });
+  }
+
+  function startDrag(e, i) {
+    if (done) return;
+    e.preventDefault();
+    const src = e.currentTarget, sx = e.clientX, sy = e.clientY;
+    let g = null, moved = false;
+    const mv = ev => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      moved = true;
+      if (!g) { g = src.cloneNode(true); g.className = 'md-blk ct-ghost'; document.body.appendChild(g); }
+      g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px';
+    };
+    const up = ev => {
+      document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', up);
+      if (g) g.remove();
+      if (!moved) { ext.push(park.splice(i, 1)[0]); draw(); return; }
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      if (el && el.closest && el.closest('#md-slot')) { ext.push(park.splice(i, 1)[0]); draw(); }
+    };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', up);
+  }
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'wb-submit-btn'; checkBtn.textContent = 'Check ✓';
+  checkBtn.addEventListener('click', () => {
+    if (done) return;
+    attempts++;
+    if (build() === q.word) {
+      done = true; wbLessonCorrect++; draw();
+      fb.className = 'wb-feedback correct'; fb.textContent = '🌟 Brilliant!';
+      checkBtn.disabled = true;
+      speak('Brilliant!', null, 1.0);
+      burstStar(window.innerWidth / 2, 200);
+      setTimeout(() => {
+        wbLessonIndex++;
+        const body2 = document.getElementById('lesson-body'); body2.innerHTML = '';
+        wbRenderLessonQ(body2, questions);
+      }, 1600);
+    } else {
+      fb.className = 'wb-feedback wrong';
+      fb.textContent = q.hint ? 'Not quite. ' + q.hint : 'Try again! 💪';
       row.classList.remove('ct-shake'); void row.offsetWidth; row.classList.add('ct-shake');
     }
   });
@@ -20356,6 +20781,7 @@ function wbRenderLessonQ(body, questions) {
   }
 
   if (q.kind === 'contract') { wbRenderContract(wrap, q, questions, body); return; }
+  if (q.kind === 'modify') { wbRenderModify(wrap, q, questions, body); return; }
 
   /* speaker */
   const spkBtn = document.createElement('button');
@@ -21114,9 +21540,9 @@ for(var i=WORD_BLOCKS_DATA.length-1;i>=0;i--){var r=WORD_BLOCKS_DATA[i];if(r.les
 CHALLENGE_WORDS.forEach(function(r){if(MV[r.word.toLowerCase()]===r.lesson){MOVED_WORD_ID['Advanced::'+r.lesson+'::'+r.word]=r.level+'::'+r.lesson+'::'+r.word;r.lessonId='compound_words';r.level='Advanced';}});
 })();</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "phone", "correctBlocks": ["ph", "o", "ne"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "f", "ne", "o"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "photo", "correctBlocks": ["ph", "o", "to"], "wrongBlocks": ["f"], "displayBlocks": ["o", "ph", "f", "to"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "graph", "correctBlocks": ["gr", "a", "ph"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "f", "gr", "a"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "phonics", "correctBlocks": ["ph", "o", "ni", "cs"], "wrongBlocks": ["f"], "displayBlocks": ["o", "ph", "cs", "ni", "f"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "dolphin", "correctBlocks": ["dol", "ph", "in"], "wrongBlocks": ["f"], "displayBlocks": ["in", "f", "dol", "ph"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "elephant", "correctBlocks": ["el", "e", "ph", "ant"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "e", "el", "ant", "f"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "alphabet", "correctBlocks": ["al", "ph", "a", "bet"], "wrongBlocks": ["f"], "displayBlocks": ["f", "bet", "al", "a", "ph"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "trophy", "correctBlocks": ["tr", "o", "ph", "y"], "wrongBlocks": ["f"], "displayBlocks": ["y", "ph", "f", "tr", "o"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "photon", "correctBlocks": ["ph", "o", "ton"], "wrongBlocks": ["f"], "displayBlocks": ["f", "o", "ph", "ton"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "photograph", "correctBlocks": ["ph", "o", "to", "graph"], "wrongBlocks": ["f", "graf"], "displayBlocks": ["f", "graf", "to", "ph", "o", "graph"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "physical", "correctBlocks": ["ph", "y", "si", "cal"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "cal", "f", "si", "y"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "nephew", "correctBlocks": ["ne", "ph", "ew"], "wrongBlocks": ["f"], "displayBlocks": ["ew", "f", "ph", "ne"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "pharmacy", "correctBlocks": ["ph", "ar", "ma", "cy"], "wrongBlocks": ["f"], "displayBlocks": ["cy", "ma", "ph", "f", "ar"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "phrase", "correctBlocks": ["ph", "r", "a", "se"], "wrongBlocks": ["f"], "displayBlocks": ["a", "f", "ph", "r", "se"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "sphere", "correctBlocks": ["s", "ph", "ere"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "f", "s", "ere"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "triumph", "correctBlocks": ["tr", "i", "um", "ph"], "wrongBlocks": ["f"], "displayBlocks": ["f", "ph", "um", "i", "tr"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "paragraph", "correctBlocks": ["par", "a", "gra", "ph"], "wrongBlocks": ["f"], "displayBlocks": ["f", "par", "ph", "a", "gra"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "telephone", "correctBlocks": ["tele", "ph", "o", "ne"], "wrongBlocks": ["f"], "displayBlocks": ["tele", "ne", "ph", "f", "o"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "microphone", "correctBlocks": ["micro", "ph", "o", "ne"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "ne", "o", "f", "micro"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "autograph", "correctBlocks": ["au", "to", "gra", "ph"], "wrongBlocks": ["f"], "displayBlocks": ["ph", "au", "to", "gra", "f"], "prompt": ""}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "family": "ph", "word": "headphones", "correctBlocks": ["head", "ph", "o", "nes"], "wrongBlocks": ["f"], "displayBlocks": ["f", "head", "o", "nes", "ph"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "phone", "blocks": ["ph", "one"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "photo", "blocks": ["ph", "oto"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "graph", "blocks": ["gr", "aph"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "phonics", "blocks": ["ph", "onics"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "dolphin", "blocks": ["dol", "phin"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "elephant", "blocks": ["el", "ephant"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "alphabet", "blocks": ["al", "phabet"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "trophy", "blocks": ["tr", "ophy"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "photon", "blocks": ["ph", "oton"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "photograph", "blocks": ["ph", "otograph"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "physical", "blocks": ["ph", "ysical"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "nephew", "blocks": ["ne", "phew"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "pharmacy", "blocks": ["ph", "armacy"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "phrase", "blocks": ["ph", "rase"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "sphere", "blocks": ["s", "phere"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "triumph", "blocks": ["tr", "iumph"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "paragraph", "blocks": ["par", "agraph"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "telephone", "blocks": ["tele", "phone"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "microphone", "blocks": ["micro", "phone"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "autograph", "blocks": ["au", "tograph"]}, {"level": "Advanced", "lesson": "PH Words", "lessonId": "ph_words", "word": "headphones", "blocks": ["head", "phones"]}]);</script>
-<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "jumped", "correctBlocks": ["jump", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["t", "ed", "jump", "id"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "walked", "correctBlocks": ["walk", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["ed", "t", "id", "walk"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "helped", "correctBlocks": ["help", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["help", "ed", "t", "id"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "asked", "correctBlocks": ["ask", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["ask", "ed", "t", "id"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "picked", "correctBlocks": ["pick", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["pick", "id", "ed", "t"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "played", "correctBlocks": ["play", "ed"], "wrongBlocks": ["d", "id"], "displayBlocks": ["play", "d", "ed", "id"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "called", "correctBlocks": ["call", "ed"], "wrongBlocks": ["d", "id"], "displayBlocks": ["d", "ed", "id", "call"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "cleaned", "correctBlocks": ["clean", "ed"], "wrongBlocks": ["d", "id"], "displayBlocks": ["id", "ed", "clean", "d"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "opened", "correctBlocks": ["open", "ed"], "wrongBlocks": ["d", "id"], "displayBlocks": ["id", "d", "open", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "rained", "correctBlocks": ["rain", "ed"], "wrongBlocks": ["d", "id"], "displayBlocks": ["d", "id", "ed", "rain"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "wanted", "correctBlocks": ["want", "ed"], "wrongBlocks": ["id", "t"], "displayBlocks": ["ed", "id", "want", "t"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "needed", "correctBlocks": ["need", "ed"], "wrongBlocks": ["id", "t"], "displayBlocks": ["need", "t", "id", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "painted", "correctBlocks": ["paint", "ed"], "wrongBlocks": ["id", "t"], "displayBlocks": ["id", "paint", "ed", "t"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "planted", "correctBlocks": ["plant", "ed"], "wrongBlocks": ["id", "t"], "displayBlocks": ["t", "ed", "id", "plant"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "melted", "correctBlocks": ["melt", "ed"], "wrongBlocks": ["id", "t"], "displayBlocks": ["t", "melt", "id", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hopped", "correctBlocks": ["hop", "p", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["t", "hop", "id", "ed", "p"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "stopped", "correctBlocks": ["stop", "p", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["t", "p", "id", "ed", "stop"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "clapped", "correctBlocks": ["clap", "p", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["id", "p", "ed", "clap", "t"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "planned", "correctBlocks": ["plan", "n", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["n", "id", "plan", "t", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hugged", "correctBlocks": ["hug", "g", "ed"], "wrongBlocks": ["t", "id"], "displayBlocks": ["ed", "g", "id", "hug", "t"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hoped", "correctBlocks": ["hop", "ed"], "wrongBlocks": ["hope", "t"], "displayBlocks": ["t", "hop", "hope", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "smiled", "correctBlocks": ["smil", "ed"], "wrongBlocks": ["smile", "t"], "displayBlocks": ["smile", "ed", "t", "smil"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "baked", "correctBlocks": ["bak", "ed"], "wrongBlocks": ["bake", "t"], "displayBlocks": ["t", "bak", "bake", "ed"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "liked", "correctBlocks": ["lik", "ed"], "wrongBlocks": ["like", "t"], "displayBlocks": ["lik", "ed", "t", "like"], "prompt": ""}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "danced", "correctBlocks": ["danc", "ed"], "wrongBlocks": ["dance", "t"], "displayBlocks": ["dance", "ed", "t", "danc"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "jumped", "blocks": ["jump", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "walked", "blocks": ["walk", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "helped", "blocks": ["help", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "asked", "blocks": ["ask", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "picked", "blocks": ["pick", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "played", "blocks": ["play", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "called", "blocks": ["call", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "cleaned", "blocks": ["clean", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "opened", "blocks": ["open", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "rained", "blocks": ["rain", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "wanted", "blocks": ["want", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "needed", "blocks": ["need", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "painted", "blocks": ["paint", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "planted", "blocks": ["plant", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "melted", "blocks": ["melt", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hopped", "blocks": ["hop", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "stopped", "blocks": ["stop", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "clapped", "blocks": ["clap", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "planned", "blocks": ["plan", "ned"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hugged", "blocks": ["hug", "ged"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hoped", "blocks": ["hop", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "smiled", "blocks": ["smil", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "baked", "blocks": ["bak", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "liked", "blocks": ["lik", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "danced", "blocks": ["danc", "ed"]}]);</script>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "jumped", "correctBlocks": ["jumped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "jump", "park": ["ed", "t", "id"], "pm": true, "hint": "jump stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "walked", "correctBlocks": ["walked"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "walk", "park": ["ed", "t", "id"], "pm": true, "hint": "walk stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "helped", "correctBlocks": ["helped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "help", "park": ["ed", "t", "id"], "pm": true, "hint": "help stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "asked", "correctBlocks": ["asked"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "ask", "park": ["ed", "t", "id"], "pm": true, "hint": "ask stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "picked", "correctBlocks": ["picked"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "pick", "park": ["ed", "t", "id"], "pm": true, "hint": "pick stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "played", "correctBlocks": ["played"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "play", "park": ["ed", "d", "id"], "pm": true, "hint": "play stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "called", "correctBlocks": ["called"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "call", "park": ["ed", "d", "id"], "pm": true, "hint": "call stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "cleaned", "correctBlocks": ["cleaned"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "clean", "park": ["ed", "d", "id"], "pm": true, "hint": "clean stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "opened", "correctBlocks": ["opened"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "open", "park": ["ed", "d", "id"], "pm": true, "hint": "open stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "rained", "correctBlocks": ["rained"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "rain", "park": ["ed", "d", "id"], "pm": true, "hint": "rain stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "wanted", "correctBlocks": ["wanted"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "want", "park": ["ed", "id", "t"], "pm": true, "hint": "want stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "needed", "correctBlocks": ["needed"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "need", "park": ["ed", "id", "t"], "pm": true, "hint": "need stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "painted", "correctBlocks": ["painted"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "paint", "park": ["ed", "id", "t"], "pm": true, "hint": "paint stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "planted", "correctBlocks": ["planted"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "plant", "park": ["ed", "id", "t"], "pm": true, "hint": "plant stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "melted", "correctBlocks": ["melted"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "melt", "park": ["ed", "id", "t"], "pm": true, "hint": "melt stays the same. Just add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hopped", "correctBlocks": ["hopped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "hop", "park": ["ed", "t", "id"], "pm": true, "hint": "The p needs to double before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "stopped", "correctBlocks": ["stopped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "stop", "park": ["ed", "t", "id"], "pm": true, "hint": "The p needs to double before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "clapped", "correctBlocks": ["clapped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "clap", "park": ["ed", "t", "id"], "pm": true, "hint": "The p needs to double before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "planned", "correctBlocks": ["planned"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "plan", "park": ["ed", "t", "id"], "pm": true, "hint": "The n needs to double before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hugged", "correctBlocks": ["hugged"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "hug", "park": ["ed", "t", "id"], "pm": true, "hint": "The g needs to double before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "hoped", "correctBlocks": ["hoped"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "hope", "park": ["ed", "t", "id"], "pm": true, "hint": "The e needs to be removed before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "smiled", "correctBlocks": ["smiled"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "smile", "park": ["ed", "t", "id"], "pm": true, "hint": "The e needs to be removed before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "baked", "correctBlocks": ["baked"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "bake", "park": ["ed", "t", "id"], "pm": true, "hint": "The e needs to be removed before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "liked", "correctBlocks": ["liked"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "like", "park": ["ed", "t", "id"], "pm": true, "hint": "The e needs to be removed before we add ed."}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "family": "ph", "word": "danced", "correctBlocks": ["danced"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "kind": "modify", "base": "dance", "park": ["ed", "t", "id"], "pm": true, "hint": "The e needs to be removed before we add ed."}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "jumped", "blocks": ["jump", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "walked", "blocks": ["walk", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "helped", "blocks": ["help", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "asked", "blocks": ["ask", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "picked", "blocks": ["pick", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "played", "blocks": ["play", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "called", "blocks": ["call", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "cleaned", "blocks": ["clean", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "opened", "blocks": ["open", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "rained", "blocks": ["rain", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "wanted", "blocks": ["want", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "needed", "blocks": ["need", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "painted", "blocks": ["paint", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "planted", "blocks": ["plant", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "melted", "blocks": ["melt", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hopped", "blocks": ["hop", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "stopped", "blocks": ["stop", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "clapped", "blocks": ["clap", "ped"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "planned", "blocks": ["plan", "ned"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hugged", "blocks": ["hug", "ged"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "hoped", "blocks": ["hop", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "smiled", "blocks": ["smil", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "baked", "blocks": ["bak", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "liked", "blocks": ["lik", "ed"]}, {"level": "Advanced", "lesson": "ED Endings", "lessonId": "ed_endings", "word": "danced", "blocks": ["danc", "ed"]}]);</script>
 <script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "cats", "correctBlocks": ["cat", "s"], "wrongBlocks": ["es", "z"], "displayBlocks": ["s", "z", "cat", "es"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "dogs", "correctBlocks": ["dog", "s"], "wrongBlocks": ["es", "z"], "displayBlocks": ["z", "s", "es", "dog"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "books", "correctBlocks": ["book", "s"], "wrongBlocks": ["es", "z"], "displayBlocks": ["book", "s", "es", "z"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "cups", "correctBlocks": ["cup", "s"], "wrongBlocks": ["es", "z"], "displayBlocks": ["cup", "s", "es", "z"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "boxes", "correctBlocks": ["box", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["s", "es", "box", "ez"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "foxes", "correctBlocks": ["fox", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["fox", "es", "ez", "s"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "buses", "correctBlocks": ["bus", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["es", "bus", "s", "ez"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "dishes", "correctBlocks": ["dish", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["s", "dish", "ez", "es"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "brushes", "correctBlocks": ["brush", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["ez", "es", "s", "brush"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "benches", "correctBlocks": ["bench", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["es", "bench", "ez", "s"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "glasses", "correctBlocks": ["glass", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["ez", "es", "s", "glass"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "kisses", "correctBlocks": ["kiss", "es"], "wrongBlocks": ["s", "ez"], "displayBlocks": ["es", "ez", "s", "kiss"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "babies", "correctBlocks": ["bab", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["ies", "bab", "ys", "es"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "puppies", "correctBlocks": ["pupp", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["es", "ys", "ies", "pupp"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "ponies", "correctBlocks": ["pon", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["ys", "es", "ies", "pon"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "berries", "correctBlocks": ["berr", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["ys", "ies", "es", "berr"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "ladies", "correctBlocks": ["lad", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["es", "lad", "ies", "ys"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "bunnies", "correctBlocks": ["bunn", "ies"], "wrongBlocks": ["ys", "es"], "displayBlocks": ["es", "ys", "bunn", "ies"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "toys", "correctBlocks": ["toy", "s"], "wrongBlocks": ["ies", "es"], "displayBlocks": ["ies", "toy", "es", "s"], "prompt": ""}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "family": "ph", "word": "keys", "correctBlocks": ["key", "s"], "wrongBlocks": ["ies", "es"], "displayBlocks": ["es", "ies", "key", "s"], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "cats", "blocks": ["cat", "s"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "dogs", "blocks": ["dog", "s"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "books", "blocks": ["book", "s"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "cups", "blocks": ["cup", "s"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "boxes", "blocks": ["box", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "foxes", "blocks": ["fox", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "buses", "blocks": ["bus", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "dishes", "blocks": ["dish", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "brushes", "blocks": ["brush", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "benches", "blocks": ["bench", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "glasses", "blocks": ["glass", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "kisses", "blocks": ["kiss", "es"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "babies", "blocks": ["bab", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "puppies", "blocks": ["pupp", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "ponies", "blocks": ["pon", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "berries", "blocks": ["berr", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "ladies", "blocks": ["lad", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "bunnies", "blocks": ["bunn", "ies"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "toys", "blocks": ["toy", "s"]}, {"level": "Advanced", "lesson": "Plurals", "lessonId": "plurals", "word": "keys", "blocks": ["key", "s"]}]);</script>
-<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "don’t", "kind": "contract", "from": "do not", "correctBlocks": ["don’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "can’t", "kind": "contract", "from": "can not", "correctBlocks": ["can’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "isn’t", "kind": "contract", "from": "is not", "correctBlocks": ["isn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "didn’t", "kind": "contract", "from": "did not", "correctBlocks": ["didn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "doesn’t", "kind": "contract", "from": "does not", "correctBlocks": ["doesn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "hasn’t", "kind": "contract", "from": "has not", "correctBlocks": ["hasn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "I’m", "kind": "contract", "from": "I am", "correctBlocks": ["I’m"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "it’s", "kind": "contract", "from": "it is", "correctBlocks": ["it’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "he’s", "kind": "contract", "from": "he is", "correctBlocks": ["he’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "she’s", "kind": "contract", "from": "she is", "correctBlocks": ["she’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "that’s", "kind": "contract", "from": "that is", "correctBlocks": ["that’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "what’s", "kind": "contract", "from": "what is", "correctBlocks": ["what’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "you’re", "kind": "contract", "from": "you are", "correctBlocks": ["you’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’re", "kind": "contract", "from": "we are", "correctBlocks": ["we’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "they’re", "kind": "contract", "from": "they are", "correctBlocks": ["they’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "I’ll", "kind": "contract", "from": "I will", "correctBlocks": ["I’ll"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’ll", "kind": "contract", "from": "we will", "correctBlocks": ["we’ll"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "I’ve", "kind": "contract", "from": "I have", "correctBlocks": ["I’ve"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’ve", "kind": "contract", "from": "we have", "correctBlocks": ["we’ve"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "let’s", "kind": "contract", "from": "let us", "correctBlocks": ["let’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "don’t", "blocks": ["do", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "can’t", "blocks": ["ca", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "isn’t", "blocks": ["is", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "didn’t", "blocks": ["did", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "doesn’t", "blocks": ["does", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "hasn’t", "blocks": ["has", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’m", "blocks": ["I", "’m"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "it’s", "blocks": ["it", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "he’s", "blocks": ["he", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "she’s", "blocks": ["she", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "that’s", "blocks": ["that", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "what’s", "blocks": ["what", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "you’re", "blocks": ["you", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’re", "blocks": ["we", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "they’re", "blocks": ["they", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’ll", "blocks": ["I", "’ll"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’ll", "blocks": ["we", "’ll"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’ve", "blocks": ["I", "’ve"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’ve", "blocks": ["we", "’ve"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "let’s", "blocks": ["let", "’s"]}]);</script>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "don’t", "kind": "contract", "from": "do not", "correctBlocks": ["don’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "can’t", "kind": "contract", "from": "can not", "correctBlocks": ["can’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "isn’t", "kind": "contract", "from": "is not", "correctBlocks": ["isn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "didn’t", "kind": "contract", "from": "did not", "correctBlocks": ["didn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "doesn’t", "kind": "contract", "from": "does not", "correctBlocks": ["doesn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Not words", "word": "hasn’t", "kind": "contract", "from": "has not", "correctBlocks": ["hasn’t"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The o is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "I’m", "kind": "contract", "from": "I am", "correctBlocks": ["I’m"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The a is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "it’s", "kind": "contract", "from": "it is", "correctBlocks": ["it’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The i is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "he’s", "kind": "contract", "from": "he is", "correctBlocks": ["he’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The i is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "she’s", "kind": "contract", "from": "she is", "correctBlocks": ["she’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The i is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "that’s", "kind": "contract", "from": "that is", "correctBlocks": ["that’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The i is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "what’s", "kind": "contract", "from": "what is", "correctBlocks": ["what’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The i is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "you’re", "kind": "contract", "from": "you are", "correctBlocks": ["you’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The a is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’re", "kind": "contract", "from": "we are", "correctBlocks": ["we’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The a is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "they’re", "kind": "contract", "from": "they are", "correctBlocks": ["they’re"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The a is dropped and an apostrophe takes its place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "I’ll", "kind": "contract", "from": "I will", "correctBlocks": ["I’ll"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The wi are dropped and an apostrophe takes their place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’ll", "kind": "contract", "from": "we will", "correctBlocks": ["we’ll"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The wi are dropped and an apostrophe takes their place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "I’ve", "kind": "contract", "from": "I have", "correctBlocks": ["I’ve"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The ha are dropped and an apostrophe takes their place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Are, will and have words", "word": "we’ve", "kind": "contract", "from": "we have", "correctBlocks": ["we’ve"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The ha are dropped and an apostrophe takes their place."}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "family": "Is and am words", "word": "let’s", "kind": "contract", "from": "let us", "correctBlocks": ["let’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": "", "hint": "The u is dropped and an apostrophe takes its place."}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "don’t", "blocks": ["do", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "can’t", "blocks": ["ca", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "isn’t", "blocks": ["is", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "didn’t", "blocks": ["did", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "doesn’t", "blocks": ["does", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "hasn’t", "blocks": ["has", "n’t"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’m", "blocks": ["I", "’m"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "it’s", "blocks": ["it", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "he’s", "blocks": ["he", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "she’s", "blocks": ["she", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "that’s", "blocks": ["that", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "what’s", "blocks": ["what", "’s"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "you’re", "blocks": ["you", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’re", "blocks": ["we", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "they’re", "blocks": ["they", "’re"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’ll", "blocks": ["I", "’ll"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’ll", "blocks": ["we", "’ll"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "I’ve", "blocks": ["I", "’ve"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "we’ve", "blocks": ["we", "’ve"]}, {"level": "Advanced", "lesson": "Contractions", "lessonId": "contractions", "word": "let’s", "blocks": ["let", "’s"]}]);</script>
 <style>
 .ct-sub{font-family:var(--ff-body);font-size:.9rem;color:var(--white);opacity:.75;text-align:center;margin-top:-4px}
 .ct-row{display:flex;gap:6px;justify-content:center;align-items:center;min-height:76px;width:100%}
@@ -21139,6 +21565,20 @@ CHALLENGE_WORDS.forEach(function(r){if(MV[r.word.toLowerCase()]===r.lesson){MOVE
 .ct-none{color:var(--white);opacity:.4;font-family:var(--ff-body);font-size:.9rem}
 .ct-shake{animation:ctshk .4s}
 @keyframes ctshk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<script>WORD_BLOCKS_DATA.push(...[{"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "lion’s", "kind": "modify", "base": "lion", "park": ["’", "s"], "pm": false, "hint": "lion needs an apostrophe and an s.", "correctBlocks": ["lion’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "bear’s", "kind": "modify", "base": "bear", "park": ["’", "s"], "pm": false, "hint": "bear needs an apostrophe and an s.", "correctBlocks": ["bear’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "king’s", "kind": "modify", "base": "king", "park": ["’", "s"], "pm": false, "hint": "king needs an apostrophe and an s.", "correctBlocks": ["king’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "girl’s", "kind": "modify", "base": "girl", "park": ["’", "s"], "pm": false, "hint": "girl needs an apostrophe and an s.", "correctBlocks": ["girl’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "bird’s", "kind": "modify", "base": "bird", "park": ["’", "s"], "pm": false, "hint": "bird needs an apostrophe and an s.", "correctBlocks": ["bird’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "baby’s", "kind": "modify", "base": "baby", "park": ["’", "s"], "pm": false, "hint": "baby needs an apostrophe and an s.", "correctBlocks": ["baby’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "dog’s", "kind": "modify", "base": "dog", "park": ["’", "s"], "pm": false, "hint": "dog needs an apostrophe and an s.", "correctBlocks": ["dog’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "cat’s", "kind": "modify", "base": "cat", "park": ["’", "s"], "pm": false, "hint": "cat needs an apostrophe and an s.", "correctBlocks": ["cat’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "teacher’s", "kind": "modify", "base": "teacher", "park": ["’", "s"], "pm": false, "hint": "teacher needs an apostrophe and an s.", "correctBlocks": ["teacher’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "dad’s", "kind": "modify", "base": "dad", "park": ["’", "s"], "pm": false, "hint": "dad needs an apostrophe and an s.", "correctBlocks": ["dad’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "bee’s", "kind": "modify", "base": "bee", "park": ["’", "s"], "pm": false, "hint": "bee needs an apostrophe and an s.", "correctBlocks": ["bee’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "puppy’s", "kind": "modify", "base": "puppy", "park": ["’", "s"], "pm": false, "hint": "puppy needs an apostrophe and an s.", "correctBlocks": ["puppy’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "boy’s", "kind": "modify", "base": "boy", "park": ["’", "s"], "pm": false, "hint": "boy needs an apostrophe and an s.", "correctBlocks": ["boy’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "farmer’s", "kind": "modify", "base": "farmer", "park": ["’", "s"], "pm": false, "hint": "farmer needs an apostrophe and an s.", "correctBlocks": ["farmer’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "nurse’s", "kind": "modify", "base": "nurse", "park": ["’", "s"], "pm": false, "hint": "nurse needs an apostrophe and an s.", "correctBlocks": ["nurse’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "doctor’s", "kind": "modify", "base": "doctor", "park": ["’", "s"], "pm": false, "hint": "doctor needs an apostrophe and an s.", "correctBlocks": ["doctor’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "mom’s", "kind": "modify", "base": "mom", "park": ["’", "s"], "pm": false, "hint": "mom needs an apostrophe and an s.", "correctBlocks": ["mom’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "People owners", "word": "friend’s", "kind": "modify", "base": "friend", "park": ["’", "s"], "pm": false, "hint": "friend needs an apostrophe and an s.", "correctBlocks": ["friend’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Animal owners", "word": "fox’s", "kind": "modify", "base": "fox", "park": ["’", "s"], "pm": false, "hint": "fox needs an apostrophe and an s.", "correctBlocks": ["fox’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Job and royal owners", "word": "queen’s", "kind": "modify", "base": "queen", "park": ["’", "s"], "pm": false, "hint": "queen needs an apostrophe and an s.", "correctBlocks": ["queen’s"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "dogs’", "kind": "modify", "base": "dogs", "park": ["’", "s"], "pm": false, "hint": "Since dogs already has an s, we only add an apostrophe.", "correctBlocks": ["dogs’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "cats’", "kind": "modify", "base": "cats", "park": ["’", "s"], "pm": false, "hint": "Since cats already has an s, we only add an apostrophe.", "correctBlocks": ["cats’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "girls’", "kind": "modify", "base": "girls", "park": ["’", "s"], "pm": false, "hint": "Since girls already has an s, we only add an apostrophe.", "correctBlocks": ["girls’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "boys’", "kind": "modify", "base": "boys", "park": ["’", "s"], "pm": false, "hint": "Since boys already has an s, we only add an apostrophe.", "correctBlocks": ["boys’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "bees’", "kind": "modify", "base": "bees", "park": ["’", "s"], "pm": false, "hint": "Since bees already has an s, we only add an apostrophe.", "correctBlocks": ["bees’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "family": "Owners that already end in s", "word": "birds’", "kind": "modify", "base": "birds", "park": ["’", "s"], "pm": false, "hint": "Since birds already has an s, we only add an apostrophe.", "correctBlocks": ["birds’"], "wrongBlocks": [], "displayBlocks": [], "prompt": ""}]);CHALLENGE_WORDS.push(...[{"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "lion’s", "blocks": ["lion", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "bear’s", "blocks": ["bear", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "king’s", "blocks": ["king", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "girl’s", "blocks": ["girl", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "bird’s", "blocks": ["bird", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "baby’s", "blocks": ["baby", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "dog’s", "blocks": ["dog", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "cat’s", "blocks": ["cat", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "teacher’s", "blocks": ["teacher", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "dad’s", "blocks": ["dad", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "bee’s", "blocks": ["bee", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "puppy’s", "blocks": ["puppy", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "boy’s", "blocks": ["boy", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "farmer’s", "blocks": ["farmer", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "nurse’s", "blocks": ["nurse", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "doctor’s", "blocks": ["doctor", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "mom’s", "blocks": ["mom", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "friend’s", "blocks": ["friend", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "fox’s", "blocks": ["fox", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "queen’s", "blocks": ["queen", "’s"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "dogs’", "blocks": ["dogs", "’"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "cats’", "blocks": ["cats", "’"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "girls’", "blocks": ["girls", "’"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "boys’", "blocks": ["boys", "’"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "bees’", "blocks": ["bees", "’"]}, {"level": "Advanced", "lesson": "Possessives", "lessonId": "possessives", "word": "birds’", "blocks": ["birds", "’"]}]);</script>
+<style>
+.md-row{display:flex;gap:6px;justify-content:center;align-items:center;min-height:130px;width:100%;transition:gap .5s}
+.md-stem{display:flex;gap:6px;transition:gap .5s}
+.md-merged,.md-merged .md-stem{gap:0}
+.md-box{position:relative}
+.md-box.md-dbl{border-color:var(--gold);color:var(--gold)}
+.md-pm{position:absolute;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;font:800 1.25rem/26px system-ui;text-align:center;border:2px solid var(--navy);cursor:pointer;padding:0}
+.md-plus{top:-40px;background:var(--gold);color:#241a00}.md-minus{bottom:-40px;background:var(--coral);color:#3a0010}
+.md-slot{border:2px dashed var(--gold);background:rgba(255,209,102,.07);min-width:78px;height:70px;border-radius:16px;display:flex;gap:6px;align-items:center;justify-content:center;padding:0 6px;transition:all .5s}
+.md-merged .md-slot{border-color:transparent;background:none;padding:0;min-width:0;height:auto;gap:0}
+.md-blk{min-width:46px;height:56px;border-radius:14px;display:grid;place-items:center;padding:0 8px;border:2px solid var(--gold);background:var(--navy3);color:var(--gold);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:2rem;line-height:1}
+.md-park{min-height:76px}
 </style>
 <style>.pd-card.lessons{border-color:rgba(255,209,102,.4)}.pd-card.lessons .pd-card-num{color:var(--gold)}.pd-card.spell{border-color:rgba(6,214,160,.4)}.pd-card.spell .pd-card-num{color:var(--teal)}.pd-card .pd-card-trend{color:#7a9cc0}</style><style>
 .np-sub{font-size:.72rem;line-height:1.45;color:#9db4d6;margin:-4px 0 10px}
