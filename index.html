@@ -18871,7 +18871,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 173;
+const APP_VERSION = 174;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19804,14 +19804,17 @@ function evalRenderQ(q, idx, total) {
 
 function wgOpen(src, title) {
   document.getElementById('wgame-title').textContent = title;
-  document.getElementById('wgame-frame').src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'c=' + encodeURIComponent(getActiveProfileId()) + '&v=' + APP_VERSION;
+  /* replace(), not .src: assigning .src adds an entry to the phone's Back history, so the first Back
+     swipe only stepped back inside the frame and never left the game */
+  const url = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'c=' + encodeURIComponent(getActiveProfileId()) + '&v=' + APP_VERSION, fr = document.getElementById('wgame-frame');
+  try { fr.contentWindow.location.replace(new URL(url, location.href).href); } catch (e) { fr.src = url; }
   showScreen('wgame-screen');
 }
 window.addEventListener('message', e => { if (e.data === 'wg-exit') { const sc = document.getElementById('wgame-screen'); if (sc && sc.classList.contains('active')) wgExit(); } });
 function wgExit() {
   const f = document.getElementById('wgame-frame');
   try { f.contentWindow.speechSynthesis.cancel(); } catch (e) {}
-  f.src = 'about:blank';
+  try { f.contentWindow.location.replace('about:blank'); } catch (e) { f.src = 'about:blank'; }
   openChallenges();
 }
 
