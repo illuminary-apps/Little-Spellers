@@ -468,7 +468,13 @@ function claim(e) { const used = []; e.b.forEach(b => { let r = rocks.find(x => 
 function fill() {
   realloc();
   const cand = queue.filter(e => !A.includes(e));
-  while (A.length < ACTIVE && cand.length) claim(cand.shift());
+  /* never put two active words on the field that need the same block, or two identical rocks would sit side by side */
+  const inUse = new Set(); A.forEach(e => e.b.forEach(b => inUse.add(b)));
+  while (A.length < ACTIVE && cand.length) {
+    let i = cand.findIndex(e => !e.b.some(b => inUse.has(b)));
+    if (i < 0) { if (A.length) break; i = 0; }
+    const e = cand.splice(i, 1)[0]; claim(e); e.b.forEach(b => inUse.add(b));
+  }
   /* leftover rocks act as decoys, but keep only a few */
   let free = rocks.filter(r => !r.res && !sel.includes(r)); while (free.length > FREE_MAX) dropRock(free.shift());
   /* add a couple of look-alike decoys from the words' wrong blocks */

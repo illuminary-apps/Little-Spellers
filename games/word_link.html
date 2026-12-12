@@ -647,8 +647,9 @@ function newRound() {
     pair = makePair(L); chain = [pair[0]]; base = pair[0]; letters = base.split(''); moves = 0; rNew = 0; distT = bfsD(pair[1]); dTotal = distT[pair[0]] || 1;
     $('sky').innerHTML = sceneSVG(L, pair); say('Change one letter at a time to fly to ' + L.bname + '.', '');
   } else if (L.kind === 'swap') {
-    const ws = SW[L.len]; let w = ws[0], t = 0; do { w = ws[Math.floor(Math.random() * ws.length)]; t++; } while (nbs(w, L.k).length < 3 && t < 400);
-    if (isTut()) { const e0 = ws.filter(x => er(x) === 0 && nbs(x, L.k).filter(ez).length >= 2), e1 = ws.filter(x => ez(x) && nbs(x, L.k).filter(ez).length >= 2), e = e0.length ? e0 : e1; if (e.length) w = e[Math.floor(Math.random() * e.length)]; }
+    const ws = SW[L.len]; const recentSt = store.get('recentStart', []); let w = ws[0], t = 0; do { w = ws[Math.floor(Math.random() * ws.length)]; t++; } while ((nbs(w, L.k).length < 3 || (recentSt.includes(w) && t < 300)) && t < 400);
+    if (isTut()) { const e0 = ws.filter(x => er(x) === 0 && nbs(x, L.k).filter(ez).length >= 2), e1 = ws.filter(x => ez(x) && nbs(x, L.k).filter(ez).length >= 2), e = e0.length ? e0 : e1, e2 = e.filter(x => !recentSt.includes(x)), pick = e2.length ? e2 : e; if (pick.length) w = pick[Math.floor(Math.random() * pick.length)]; }
+    store.set('recentStart', recentSt.concat(w).slice(-30));
     chain = [w]; base = w; letters = w.split('');
     say((L.k === 1 ? 'Change one letter at a time' : 'Change up to ' + L.k + ' letters at a time') + ' to make ' + XL[L.xi].name + '.', '');
   } else {
