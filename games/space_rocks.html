@@ -460,32 +460,35 @@ function dropRock(r, quick) { rocks = rocks.filter(x => x !== r); sel = sel.filt
 })();
 
 /* ---------- which words are on the field ---------- */
-function realloc() {
-  rocks.forEach(r => r.res = null);
-  A = A.filter(e => { const used = []; for (const b of e.b) { const r = rocks.find(x => !x.res && !used.includes(x) && x.b === b); if (!r) return false; used.push(r); } used.forEach(u => u.res = e.w); return true; });
+/* One shared rock per block: slip, trip and grip need sl, tr, gr and just ONE "ip" rock.
+   When that rock is used up, another one appears if a word still needs it. */
+function needMap() { const m = {}; A.forEach(e => { const c = {}; e.b.forEach(b => c[b] = (c[b] || 0) + 1); for (const b in c) m[b] = Math.max(m[b] || 0, c[b]); }); return m; }
+function ensureRocks() {
+  const need = needMap();
+  for (const b in need) { let have = rocks.filter(r => r.b === b).length; while (have < need[b]) { spawn(b); have++; } }
+  return need;
 }
-function claim(e) { const used = []; e.b.forEach(b => { let r = rocks.find(x => !x.res && !used.includes(x) && x.b === b); if (!r) r = spawn(b); used.push(r); }); used.forEach(u => u.res = e.w); A.push(e); }
 function fill() {
-  realloc();
+  A = A.filter(e => queue.includes(e));
   const cand = queue.filter(e => !A.includes(e));
-  /* never put two active words on the field that need the same block, or two identical rocks would sit side by side */
-  const inUse = new Set(); A.forEach(e => e.b.forEach(b => inUse.add(b)));
-  while (A.length < ACTIVE && cand.length) {
-    let i = cand.findIndex(e => !e.b.some(b => inUse.has(b)));
-    if (i < 0) { if (A.length) break; i = 0; }
-    const e = cand.splice(i, 1)[0]; claim(e); e.b.forEach(b => inUse.add(b));
-  }
-  /* leftover rocks act as decoys, but keep only a few */
-  let free = rocks.filter(r => !r.res && !sel.includes(r)); while (free.length > FREE_MAX) dropRock(free.shift());
+  while (A.length < ACTIVE && cand.length) A.push(cand.shift());
+  const need = ensureRocks();
+  /* never keep extra copies of a needed block, and keep only a few leftover decoys */
+  const extra = []; const cnt = {};
+  rocks.forEach(r => { if (sel.includes(r)) { cnt[r.b] = (cnt[r.b] || 0) + 1; } });
+  rocks.forEach(r => { if (sel.includes(r)) return; cnt[r.b] = (cnt[r.b] || 0) + 1; if (cnt[r.b] > (need[r.b] || 0)) extra.push(r); });
+  const keep = extra.filter(r => !need[r.b]);
+  extra.filter(r => need[r.b]).forEach(r => dropRock(r));
+  while (keep.length > FREE_MAX) dropRock(keep.shift());
   /* add a couple of look-alike decoys from the words' wrong blocks */
   let tries = 0; const want = Math.min(2, FIELD_MAX - rocks.length);
   for (let i = 0; i < want && tries < 12; tries++) {
     const e = A[Math.floor(Math.random() * A.length)]; if (!e || !e.x.length) continue; const b = e.x[Math.floor(Math.random() * e.x.length)];
     if (rocks.some(r => r.b === b)) continue; spawn(b); i++;
   }
-  while (rocks.length > FIELD_MAX) { const f = rocks.filter(r => !r.res && !sel.includes(r)); if (!f.length) break; dropRock(f[0]); }
+  while (rocks.length > FIELD_MAX) { const f = rocks.filter(r => !need[r.b] && !sel.includes(r)); if (!f.length) break; dropRock(f[0]); }
 }
-const rocksFor = e => { const used = []; return e.b.map(b => { const r = rocks.find(x => x.res === e.w && x.b === b && !used.includes(x)); if (r) used.push(r); return r; }); };
+const rocksFor = e => { const used = []; return e.b.map(b => { const r = rocks.find(x => x.b === b && !used.includes(x)); if (r) used.push(r); return r; }); };
 
 /* ---------- picking ---------- */
 function drawSel() {
