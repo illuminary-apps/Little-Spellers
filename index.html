@@ -18871,7 +18871,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 178;
+const APP_VERSION = 179;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -20749,7 +20749,11 @@ function wbRenderCut(wrap, q, questions, body) {
   const fs = Math.max(20, Math.min(36, Math.floor(300 / L.length)));
   const mark = () => stage.style.setProperty('--sy-fs', fs + 'px');
   let letterEls = [];
-  function home() { scis.style.left = '50%'; line.style.left = '50%'; }
+  function home() {
+    const sr = stage.getBoundingClientRect(), last = letterEls[L.length - 1];
+    const x = last ? Math.min(sr.width - 20, last.getBoundingClientRect().right - sr.left + 34) : sr.width / 2;
+    scis.style.left = x + 'px'; line.style.left = x + 'px';
+  }
   function draw() {
     mark(); row.innerHTML = ''; letterEls = [];
     const bounds = [0, ...[...cuts].sort((x, y) => x - y), L.length];
@@ -20774,7 +20778,7 @@ function wbRenderCut(wrap, q, questions, body) {
       const bx = boundaryXs(); let best = -1, bd = 1e9;
       bx.forEach((x, i) => { if (x === undefined) return; const d = Math.abs(x - ev.clientX); if (d < bd) { bd = d; best = i; } });
       if (best > 0 && !cuts.has(best)) { cuts.add(best); draw(); }
-      home();
+      requestAnimationFrame(home);
     };
     scis.addEventListener('pointermove', mv); scis.addEventListener('pointerup', up); scis.addEventListener('pointercancel', up);
   });
@@ -20802,7 +20806,7 @@ function wbRenderCut(wrap, q, questions, body) {
   skipAllBtn.textContent = '⏭ Jump straight to the Quiz';
   skipAllBtn.addEventListener('click', () => { lessonPhase = 'quiz'; quizIndex = 0; renderPhase(); });
   wrap.appendChild(skipAllBtn);
-  body.appendChild(wrap); draw(); home();
+  body.appendChild(wrap); draw(); requestAnimationFrame(home);
   setTimeout(() => { spk.classList.add('playing'); wbSpeak(q, () => spk.classList.remove('playing')); }, 450);
 }
 
