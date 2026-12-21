@@ -844,6 +844,10 @@ html, body {
 .pp-cele.sad .cap { color:var(--teal2); }
 .pp-cele .sub { font-family:var(--ff-body); font-weight:800; font-size:1.05rem; color:#d9d2ff; text-align:center; max-width:300px; }
 .pp-cele .stars { font-size:2rem; letter-spacing:6px; }
+.pr-wrap { margin-top:6px; text-align:center; max-width:320px; }
+.pr-title { font-family:var(--ff-body); font-weight:800; font-size:.85rem; color:#a9c2de; margin-bottom:6px; }
+.pr-chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.pr-chip { background:rgba(255,255,255,.12); border:1px solid rgba(255,233,168,.5); color:#ffe9a8; border-radius:14px; padding:3px 10px; font-family:var(--ff-head); font-size:1rem; }
 .pp-cele .score { font-family:var(--ff-head); font-size:1.5rem; color:var(--teal2); }
 @keyframes pp-celein { from{opacity:0} to{opacity:1} }
 @keyframes pp-cheer { 0%,100%{transform:scale(1) rotate(0)} 30%{transform:scale(1.12) rotate(-6deg)} 60%{transform:scale(1.12) rotate(6deg)} }
@@ -17284,6 +17288,7 @@ let ppLives = 0, ppMaxLives = 0, ppEnded = false, ppGameToken = 0, ppSpare = 0;
 const PP_SPARE_CAP = 3;
 const PP_EASY_WORLDS = ['foundation', 'building']; // 5 hearts; later worlds get 3
 let ppMissedWorking = [];
+let ppRoundMissed = [];
 
 function ppLoadMissed(levelId) {
   const p = getProgress();
@@ -17400,6 +17405,7 @@ function openPlanetPatrol(level) {
 
   ppRoundWords = ppBuildRoundWords(level);
   ppMissedWorking = ppLoadMissed(level.id);
+  ppRoundMissed = [];
   ppSpawnIndex = 0;
   ppCaught = 0;
   ppActiveStars = 0;
@@ -17618,6 +17624,7 @@ function ppSpawnStar() {
     if (resolved) return;
     resolved = true;
     if (wordObj.isTarget) { bumpDailyLog({ ppTotal: 1 }); const _q = getProgress(); _q.ppTried = _q.ppTried || {}; _q.ppTried[wordObj.word.toLowerCase()] = 1; saveProgress(_q); }
+    if (wordObj.isTarget && !ppRoundMissed.includes(wordObj.word)) ppRoundMissed.push(wordObj.word);
     if (wordObj.isTarget && !ppMissedWorking.includes(wordObj.word)) {
       ppMissedWorking.push(wordObj.word);
     }
@@ -17730,6 +17737,11 @@ function ppCheckDone() {
   }
 }
 
+function practiseChips(words) {
+  const w = (words || []).filter((x, i, a) => a.indexOf(x) === i).slice(0, 8);
+  if (!w.length) return '';
+  return '<div class="pr-wrap"><div class="pr-title">Words to practise</div><div class="pr-chips">' + w.map(x => '<span class="pr-chip">' + x + '</span>').join('') + '</div></div>';
+}
 function ppShowResults() {
   if (ppSpawnInterval) { clearInterval(ppSpawnInterval); ppSpawnInterval = null; }
 
@@ -17772,7 +17784,7 @@ function ppShowResults() {
   const old = document.querySelector('.pp-cele'); if (old) old.remove();
   const lumi = document.querySelector('#hero-star .wondle-svg');
   const cele = document.createElement('div'); cele.className = 'pp-cele' + (ppPassed ? '' : ' sad'); cele.setAttribute('aria-live', 'assertive');
-  cele.innerHTML = '<div class="lumi">' + (lumi ? lumi.outerHTML.replace('class="wondle-svg"', '') : '⭐') + '</div><div class="cap">' + cap + '</div><div class="sub">' + sub + '</div>' + (ppPassed ? '<div class="stars">' + stars + '</div><div class="score">+<b>' + score + '</b> points</div>' + (earned ? '<div class="sub">💛 You earned a spare heart!</div>' : '') : '');
+  cele.innerHTML = '<div class="lumi">' + (lumi ? lumi.outerHTML.replace('class="wondle-svg"', '') : '⭐') + '</div><div class="cap">' + cap + '</div><div class="sub">' + sub + '</div>' + (ppPassed ? '<div class="stars">' + stars + '</div><div class="score">+<b>' + score + '</b> points</div>' + (earned ? '<div class="sub">💛 You earned a spare heart!</div>' : '') : '') + practiseChips(ppRoundMissed);
   document.body.appendChild(cele);
   const ptsEl = document.getElementById('pp-pts'); if (ptsEl) { ptsEl.innerHTML = '<span class="pp-lives-label" style="color:#ffe9a8">Points</span><b>' + ppShared('pts') + '</b>'; }
   if (ppCaught === PP_TARGET_COUNT && ppLives > 0) confetti();
@@ -18871,7 +18883,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 180;
+const APP_VERSION = 181;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -20180,6 +20192,7 @@ function chRenderReview() {
     list.appendChild(row);
   });
   body.appendChild(list);
+  { const miss = chRoundResults.filter(r => !r.correct).map(r => r.word); if (miss.length) body.insertAdjacentHTML('beforeend', practiseChips(miss)); }
 
   const catWrap = document.createElement('div');
   body.appendChild(catWrap);
