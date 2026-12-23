@@ -579,7 +579,7 @@ function verdict(w, list, fz) {
   }, 450);
 }
 function success(w, list, fz, cx, cy) {
-  madeSet.add(w); made++; queue = queue.filter(e => e.w !== w);
+  madeSet.add(w); made++; queue = queue.filter(e => e.w !== w); missSet(a => a.filter(x => x !== w));
   { const sec = Math.min(90, (Date.now() - tMark) / 1000); tMark = Date.now(); stat('ws', o => { const x = o[w] || (o[w] = { n: 0, t: 0, h: 0 }); x.n++; x.t += sec; }); }
   store.set('pts', store.get('pts', 0) + PTS_WORD); updPts(true);
   const seen = store.get('seen', {}); seen[w] = (seen[w] || 0) + 1; store.set('seen', seen);
@@ -626,7 +626,9 @@ function levelDone() {
   showCele(cap, '<div class="sub">' + sub + '</div>' + (earned ? '<div class="big" style="font-size:3rem">💛</div>' : ''), 5200, '', newLevel);
   speak(cap + ' ' + sub);
 }
+function missSet(f) { try { const k = 'wce_sr_miss'; let a = JSON.parse(localStorage.getItem(k) || '[]'); if (!Array.isArray(a)) a = []; a = f(a); localStorage.setItem(k, JSON.stringify(a.slice(-60))); } catch (e) {} }
 function levelFail() {
+  try { const ws = queue.map(e => e.w); missSet(a => a.concat(ws.filter(w => a.indexOf(w) < 0))); } catch (e) {}
   over = true; coach.stop(); tutMode = false; spareSettle(); stat('lvs', o => { const x = o[lvl] || (o[lvl] = { p: 0, c: 0, f: 0, bad: 0 }); x.f++; });
   showCele('Out of hearts!', '<div class="sub">You made ' + made + ' of ' + PER + ' words. Let\'s try this level again!</div>', 4600, 'sad', newLevel);
   speak('Out of hearts! You made ' + made + ' of ' + PER + ' words. Let\'s try this level again!');

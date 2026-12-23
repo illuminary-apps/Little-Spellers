@@ -18501,6 +18501,61 @@ function renderSkillsCheck(host,p,mode){mode=mode||'all';
   card.querySelectorAll('.sc-open').forEach(function(bn){bn.addEventListener('click',function(){var r=rows[+bn.dataset.i];goHome();openLearn();openLevel(r.x.lv.id);});});
   host.appendChild(card);
 }
+/* ── Words to practise: every game's misses merged, each word once, grouped by lesson ── */
+function pdWordsToPractise(p){
+  var G={pp:'🪐 Planet Patrol',sp:'🏆 Spell-a-thon',sl:'🚀 Sound Launch',sr:'☄️ Space Rocks'}, words={};
+  function add(w,g){ if(!w)return; var k=String(w).toLowerCase(); (words[k]=words[k]||{w:k,g:{}}).g[g]=1; }
+  var pm=p.ppMissed||{}; Object.keys(pm).forEach(function(l){(pm[l]||[]).forEach(function(w){add(w,'pp')})});
+  var mast=p.challengeMastery||{};
+  CHALLENGE_WORDS.forEach(function(w){var r=mast[chWordId(w.level,w.lesson,w.word)]; if(r&&r.needsReview)add(w.word,'sp');});
+  var rd=pdGameStore('wce_sound_redo')||{}; Object.keys(rd).forEach(function(l){(rd[l]||[]).forEach(function(w){add(w,'sl')})});
+  (pdGameStore('wce_sr_miss')||[]).forEach(function(w){add(w,'sr')});
+  var where={}; LEVELS.forEach(function(lv){lv.lessons.forEach(function(les){(les.families||[]).forEach(function(f){(f.words||[]).forEach(function(w){var k=String(w).toLowerCase(); if(!where[k])where[k]={lv:lv,les:les};});});});});
+  var groups=[],idx={},other=[];
+  Object.keys(words).sort().forEach(function(k){var x=words[k],wh=where[k];
+    if(!wh){other.push(x);return;}
+    var id=wh.les.id; if(!(id in idx)){idx[id]=groups.length;groups.push({lv:wh.lv,les:wh.les,items:[]});}
+    groups[idx[id]].items.push(x);});
+  var order=[]; LEVELS.forEach(function(lv){lv.lessons.forEach(function(l){order.push(l.id)})});
+  groups.sort(function(a,b){return order.indexOf(a.les.id)-order.indexOf(b.les.id)});
+  return {groups:groups,other:other,G:G,total:Object.keys(words).length};
+}
+function pdPractiseText(r){
+  var L=['Little Spellers - words to practise',''];
+  r.groups.forEach(function(g){L.push(g.lv.name+' - '+g.les.name+': '+g.items.map(function(x){return x.w}).join(', '));});
+  if(r.other.length)L.push('Other: '+r.other.map(function(x){return x.w}).join(', '));
+  return L.join('\n');
+}
+function pdPractiseCsv(r){
+  function q(v){return '"'+String(v).replace(/"/g,'""')+'"';}
+  var rows=[['World','Lesson','Word','Games']];
+  function gl(x){return Object.keys(x.g).map(function(k){return r.G[k].replace(/^\S+\s/,'')}).join(' + ');}
+  r.groups.forEach(function(g){g.items.forEach(function(x){rows.push([g.lv.name,g.les.name,x.w,gl(x)])})});
+  r.other.forEach(function(x){rows.push(['','Other',x.w,gl(x)])});
+  return rows.map(function(a){return a.map(q).join(',')}).join('\r\n');
+}
+function renderWordsToPractise(host,p){
+  var r=pdWordsToPractise(p);
+  var card=document.createElement('div');card.className='pd-section-card';
+  var h='<div class="pd-section-title">📝 Words to practise</div><div class="pd-sr-sub" style="margin-bottom:8px">Words your child missed in Planet Patrol, Spell-a-thon, Sound Launch or Space Rocks. Each word shows once, even if it came up in more than one game. A word leaves the list when your child gets it right again.</div>';
+  if(!r.total){card.innerHTML=h+'<div class="np-ok">✅ No missed words right now</div>';host.appendChild(card);return;}
+  function chips(items){return items.map(function(x){return '<span class="pr-chip" title="'+Object.keys(x.g).map(function(k){return r.G[k]}).join(' · ')+'">'+x.w+'</span>'}).join('');}
+  h+='<div class="np-fig" style="margin-bottom:6px"><b>'+r.total+'</b> word'+(r.total===1?'':'s')+' to practise</div>';
+  r.groups.forEach(function(g){h+='<div class="np-row"><div class="np-top"><span class="np-ic">'+lessonThemeIcon(g.les)+'</span><div class="np-info"><div class="np-name">'+g.les.name+' <span style="opacity:.6;font-size:.7rem">· '+g.lv.name+'</span></div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(g.items)+'</div></div>';});
+  if(r.other.length)h+='<div class="np-row"><div class="np-top"><div class="np-info"><div class="np-name">Other words</div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(r.other)+'</div></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pd-practice-btn" type="button" id="pr-csv">⬇ Download list</button><button class="pd-practice-btn" type="button" id="pr-copy">📋 Copy list</button></div><div class="pd-sr-sub" id="pr-msg" style="margin-top:6px"></div>';
+  card.innerHTML=h;
+  card.querySelector('#pr-csv').addEventListener('click',function(){
+    try{var b=new Blob(['\ufeff'+pdPractiseCsv(r)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='little-spellers-words-to-practise.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);card.querySelector('#pr-msg').textContent='Saved. Open it in Excel, Sheets or Numbers.';}catch(e){card.querySelector('#pr-msg').textContent='Could not save the file. Try Copy list.';}
+  });
+  card.querySelector('#pr-copy').addEventListener('click',function(){
+    var t=pdPractiseText(r),m=card.querySelector('#pr-msg');
+    function ok(){m.textContent='Copied. Paste it into a message or note.';}
+    function fb(){try{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok();}catch(e){m.textContent='Could not copy.';}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  });
+  host.appendChild(card);
+}
 function renderNeedsPractice(host,p){
   var ACHIEVE_LIMIT=100-NP_LIMIT; // 70% — below this, a lesson is flagged for more practice
   var st=needsPracticeStats(p), flagged=st.filter(function(x){x.qpct=x.qT?Math.round(x.qW/x.qT*100):0;x.lowQ=x.qpct>=NP_LIMIT;return x.pct>=NP_LIMIT||x.lowQ}).sort(function(a,b){return Math.max(b.pct,b.qpct)-Math.max(a.pct,a.qpct)});
@@ -18883,7 +18938,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 181;
+const APP_VERSION = 182;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19347,6 +19402,8 @@ function buildParentDashboard() {
     secHome.insertBefore(tiles, secHome.firstChild);
     const att = document.createElement('div'); renderSkillsCheck(att, p, 'attention');
     tiles.insertAdjacentElement('afterend', att);
+    const wtp = document.createElement('div'); renderWordsToPractise(wtp, p);
+    att.insertAdjacentElement('afterend', wtp);
   })();
 
   const V = window.pdView;
