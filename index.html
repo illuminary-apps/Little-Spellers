@@ -18458,7 +18458,7 @@ function evalBarsHtml(lessonId){
 }
 function evWorldPct(level,sec){var n=0,d=0;level.lessons.forEach(function(l){var m=evalMastery(l.id,sec);if(m.pct!==null){n+=m.pct*m.questions;d+=m.questions;}});return d?Math.round(n/d):null;}
 function renderSkillsCheck(host,p,mode){mode=mode||'all';
-  var log=p.evalLog||[],card=document.createElement('div');card.className='pd-section-card';
+  var log=p.evalLog||[],card=document.createElement('div');card.className='pd-section-card';if(mode==='attention')card.style.marginBottom='12px';
   var h=mode==='attention'?'':'<div class="pd-section-title">🎯 Skills Check<button class="pd-info-btn" type="button" aria-label="How Skills Check works" onclick="showCardInfo(\'skills\')">ⓘ</button></div>';
   if(!log.length){
     if(mode==='attention'){card.innerHTML='<div class="pd-section-title">👀 Worth your attention</div><div class="pd-sr-sub" style="margin-bottom:6px">Suggestions only. Nothing is ever locked for your child.</div>';renderWordsToPractise(card,p);host.appendChild(card);return;}
@@ -18537,16 +18537,16 @@ function pdPractiseCsv(r){
 }
 function renderWordsToPractise(host,p){
   var r=pdWordsToPractise(p);
-  var card=document.createElement('div');card.className='pd-wtp';card.style.marginTop='10px';
+  var card=document.createElement('div');card.className='pd-wtp';card.style.marginTop='14px';
   var open=!!window.pdOpen.att_words;
-  var h='<div class="pd-wtp-head" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><span class="pd-section-title" style="font-size:14px;margin:0;flex:1">📝 Words to practise'+(r.total?' · '+r.total:'')+'</span><span class="pd-wtp-chev" style="opacity:.7">'+(open?'⌄':'›')+'</span></div><div class="pd-wtp-body" style="display:'+(open?'block':'none')+'"><div class="pd-sr-sub" style="margin-bottom:8px">Words your child missed in Planet Patrol, Spell-a-thon, Sound Launch or Space Rocks. Each word shows once, even if it came up in more than one game. A word leaves the list when your child gets it right again.</div>';
-  function wire(){card.querySelector('.pd-wtp-head').addEventListener('click',function(){window.pdOpen.att_words=!window.pdOpen.att_words;var o=window.pdOpen.att_words;card.querySelector('.pd-wtp-body').style.display=o?'block':'none';card.querySelector('.pd-wtp-chev').textContent=o?'⌄':'›';});}
+  var h='<div class="pd-wtp-head" style="display:flex;align-items:center;gap:10px;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px"><span style="font-size:1.3rem">📝</span><span style="flex:1;font-family:var(--ff-head);font-size:.95rem">Words to practise<br><span style="font-size:.65rem;color:#7a9cc0;font-family:var(--ff-body)">Missed in games · tap to see</span></span><span style="font-family:var(--ff-head);font-size:.9rem;color:var(--gold)">'+r.total+'</span><span class="pd-world-chevron pd-wtp-chev'+(open?' open':'')+'">›</span></div><div class="pd-wtp-body" style="margin-top:10px;display:'+(open?'block':'none')+'">'+'<div class="pd-sr-sub" style="margin-bottom:8px">Missed in Planet Patrol, Spell-a-thon, Sound Launch or Space Rocks. Each word shows once. It leaves the list when your child gets it right again.</div>';
+  function wire(){card.querySelector('.pd-wtp-head').addEventListener('click',function(){window.pdOpen.att_words=!window.pdOpen.att_words;var o=window.pdOpen.att_words;card.querySelector('.pd-wtp-body').style.display=o?'block':'none';card.querySelector('.pd-wtp-chev').classList.toggle('open',o);});}
   if(!r.total){card.innerHTML=h+'<div class="np-ok">✅ No missed words right now</div></div>';wire();host.appendChild(card);return;}
   function chips(items){return items.map(function(x){return '<span class="pr-chip" title="'+Object.keys(x.g).map(function(k){return r.G[k]}).join(' · ')+'">'+x.w+'</span>'}).join('');}
-  h+='<div class="np-fig" style="margin-bottom:6px"><b>'+r.total+'</b> word'+(r.total===1?'':'s')+' to practise</div>';
+  h+='';
   r.groups.forEach(function(g){h+='<div class="np-row"><div class="np-top"><span class="np-ic">'+lessonThemeIcon(g.les)+'</span><div class="np-info"><div class="np-name">'+g.les.name+' <span style="opacity:.6;font-size:.7rem">· '+g.lv.name+'</span></div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(g.items)+'</div></div>';});
   if(r.other.length)h+='<div class="np-row"><div class="np-top"><div class="np-info"><div class="np-name">Other words</div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(r.other)+'</div></div>';
-  h+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pd-practice-btn" type="button" id="pr-csv">⬇ Download list</button><button class="pd-practice-btn" type="button" id="pr-copy">📋 Copy list</button></div><div class="pd-sr-sub" id="pr-msg" style="margin-top:6px"></div></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:flex-start"><button class="pd-practice-btn" style="margin:0;flex:1" type="button" id="pr-csv">⬇ Download list</button><button class="pd-practice-btn" style="margin:0;flex:1" type="button" id="pr-copy">📋 Copy list</button></div><div class="pd-sr-sub" id="pr-msg" style="margin-top:6px"></div></div>';
   card.innerHTML=h;wire();
   card.querySelector('#pr-csv').addEventListener('click',function(){
     try{var b=new Blob(['\ufeff'+pdPractiseCsv(r)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='little-spellers-words-to-practise.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);card.querySelector('#pr-msg').textContent='Saved. Open it in Excel, Sheets or Numbers.';}catch(e){card.querySelector('#pr-msg').textContent='Could not save the file. Try Copy list.';}
@@ -18941,7 +18941,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 183;
+const APP_VERSION = 184;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
