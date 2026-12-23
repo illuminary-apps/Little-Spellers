@@ -18461,7 +18461,7 @@ function renderSkillsCheck(host,p,mode){mode=mode||'all';
   var log=p.evalLog||[],card=document.createElement('div');card.className='pd-section-card';
   var h=mode==='attention'?'':'<div class="pd-section-title">🎯 Skills Check<button class="pd-info-btn" type="button" aria-label="How Skills Check works" onclick="showCardInfo(\'skills\')">ⓘ</button></div>';
   if(!log.length){
-    if(mode==='attention'){return;}
+    if(mode==='attention'){card.innerHTML='<div class="pd-section-title">👀 Worth your attention</div><div class="pd-sr-sub" style="margin-bottom:6px">Suggestions only. Nothing is ever locked for your child.</div>';renderWordsToPractise(card,p);host.appendChild(card);return;}
     h+='<div class="pd-sr-sub">No Evaluate results yet. They appear here after your child tries Evaluate (Evaluate on the home screen).</div>';
     card.innerHTML=h;host.appendChild(card);return;
   }
@@ -18499,6 +18499,7 @@ function renderSkillsCheck(host,p,mode){mode=mode||'all';
   }else h+='<div class="np-ok">✅ Nothing flagged — no section needs a revisit right now</div>';
   card.innerHTML=h;
   card.querySelectorAll('.sc-open').forEach(function(bn){bn.addEventListener('click',function(){var r=rows[+bn.dataset.i];goHome();openLearn();openLevel(r.x.lv.id);});});
+  if(mode==='attention')renderWordsToPractise(card,p);
   host.appendChild(card);
 }
 /* ── Words to practise: every game's misses merged, each word once, grouped by lesson ── */
@@ -18536,15 +18537,17 @@ function pdPractiseCsv(r){
 }
 function renderWordsToPractise(host,p){
   var r=pdWordsToPractise(p);
-  var card=document.createElement('div');card.className='pd-section-card';
-  var h='<div class="pd-section-title">📝 Words to practise</div><div class="pd-sr-sub" style="margin-bottom:8px">Words your child missed in Planet Patrol, Spell-a-thon, Sound Launch or Space Rocks. Each word shows once, even if it came up in more than one game. A word leaves the list when your child gets it right again.</div>';
-  if(!r.total){card.innerHTML=h+'<div class="np-ok">✅ No missed words right now</div>';host.appendChild(card);return;}
+  var card=document.createElement('div');card.className='pd-wtp';card.style.marginTop='10px';
+  var open=!!window.pdOpen.att_words;
+  var h='<div class="pd-wtp-head" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><span class="pd-section-title" style="font-size:14px;margin:0;flex:1">📝 Words to practise'+(r.total?' · '+r.total:'')+'</span><span class="pd-wtp-chev" style="opacity:.7">'+(open?'⌄':'›')+'</span></div><div class="pd-wtp-body" style="display:'+(open?'block':'none')+'"><div class="pd-sr-sub" style="margin-bottom:8px">Words your child missed in Planet Patrol, Spell-a-thon, Sound Launch or Space Rocks. Each word shows once, even if it came up in more than one game. A word leaves the list when your child gets it right again.</div>';
+  function wire(){card.querySelector('.pd-wtp-head').addEventListener('click',function(){window.pdOpen.att_words=!window.pdOpen.att_words;var o=window.pdOpen.att_words;card.querySelector('.pd-wtp-body').style.display=o?'block':'none';card.querySelector('.pd-wtp-chev').textContent=o?'⌄':'›';});}
+  if(!r.total){card.innerHTML=h+'<div class="np-ok">✅ No missed words right now</div></div>';wire();host.appendChild(card);return;}
   function chips(items){return items.map(function(x){return '<span class="pr-chip" title="'+Object.keys(x.g).map(function(k){return r.G[k]}).join(' · ')+'">'+x.w+'</span>'}).join('');}
   h+='<div class="np-fig" style="margin-bottom:6px"><b>'+r.total+'</b> word'+(r.total===1?'':'s')+' to practise</div>';
   r.groups.forEach(function(g){h+='<div class="np-row"><div class="np-top"><span class="np-ic">'+lessonThemeIcon(g.les)+'</span><div class="np-info"><div class="np-name">'+g.les.name+' <span style="opacity:.6;font-size:.7rem">· '+g.lv.name+'</span></div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(g.items)+'</div></div>';});
   if(r.other.length)h+='<div class="np-row"><div class="np-top"><div class="np-info"><div class="np-name">Other words</div></div></div><div class="pr-chips" style="justify-content:flex-start;margin-top:6px">'+chips(r.other)+'</div></div>';
-  h+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pd-practice-btn" type="button" id="pr-csv">⬇ Download list</button><button class="pd-practice-btn" type="button" id="pr-copy">📋 Copy list</button></div><div class="pd-sr-sub" id="pr-msg" style="margin-top:6px"></div>';
-  card.innerHTML=h;
+  h+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pd-practice-btn" type="button" id="pr-csv">⬇ Download list</button><button class="pd-practice-btn" type="button" id="pr-copy">📋 Copy list</button></div><div class="pd-sr-sub" id="pr-msg" style="margin-top:6px"></div></div>';
+  card.innerHTML=h;wire();
   card.querySelector('#pr-csv').addEventListener('click',function(){
     try{var b=new Blob(['\ufeff'+pdPractiseCsv(r)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='little-spellers-words-to-practise.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);card.querySelector('#pr-msg').textContent='Saved. Open it in Excel, Sheets or Numbers.';}catch(e){card.querySelector('#pr-msg').textContent='Could not save the file. Try Copy list.';}
   });
@@ -18938,7 +18941,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 182;
+const APP_VERSION = 183;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19402,8 +19405,6 @@ function buildParentDashboard() {
     secHome.insertBefore(tiles, secHome.firstChild);
     const att = document.createElement('div'); renderSkillsCheck(att, p, 'attention');
     tiles.insertAdjacentElement('afterend', att);
-    const wtp = document.createElement('div'); renderWordsToPractise(wtp, p);
-    att.insertAdjacentElement('afterend', wtp);
   })();
 
   const V = window.pdView;
