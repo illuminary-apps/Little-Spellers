@@ -18943,7 +18943,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 185;
+const APP_VERSION = 186;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19338,7 +19338,7 @@ function buildParentDashboard() {
     </div>
     <div class="tl-block">
       <div class="tl-block-h">🎯 Performance comparison</div>
-      <div class="tl-line">${!hasPrior ? (accuracy===null?'Not enough data yet.':`Accuracy so far: <strong>${accuracy}%</strong>.`) : accDelta===null ? 'Not enough data yet to compare accuracy.<div class="pd-sr-sub" style="margin-top:4px">Try a longer period, like Last 30 Days or All Time, or finish more lessons and games.</div>' : accDelta===0 ? `Accuracy held steady at ${accuracy}%.` : `Accuracy is <span style="color:${accDelta>0?'var(--teal)':'var(--coral)'}">${accDelta>0?'up':'down'} ${Math.abs(accDelta)} percentage point${Math.abs(accDelta)===1?'':'s'}</span> — ${accuracy}% now vs ${priorAcc}% before.`}</div>
+      <div class="tl-line">${!hasPrior ? (accuracy===null?'Not enough data yet.':`Accuracy so far: <strong>${accuracy}%</strong>.`) : accDelta===null ? (accuracy!==null ? `Accuracy ${periodLabel.toLowerCase()}: <strong>${accuracy}%</strong>. Nothing from ${priorPeriodLabel} to compare it with.` : 'Not enough data yet to compare accuracy.')+'<div class="pd-sr-sub" style="margin-top:4px">Try a longer period, like Last 30 Days or All Time, or finish more lessons and games.</div>' : accDelta===0 ? `Accuracy held steady at ${accuracy}%.` : `Accuracy is <span style="color:${accDelta>0?'var(--teal)':'var(--coral)'}">${accDelta>0?'up':'down'} ${Math.abs(accDelta)} percentage point${Math.abs(accDelta)===1?'':'s'}</span> — ${accuracy}% now vs ${priorAcc}% before.`}</div>
       ${hasPrior ? `<div class="tl-line">🌱 <strong>Most improved:</strong> ${mostImproved ? `${mostImproved.name} (+${mostImproved.delta} points)` : 'Not enough data yet. Try a longer period, or finish more lessons.'}</div>` : ''}
     </div>
   `;
