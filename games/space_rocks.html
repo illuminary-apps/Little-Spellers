@@ -570,7 +570,7 @@ function verdict(w, list, fz) {
   /* not a word: crack */
   fz.el.classList.add('crk'); const L = fz.el.cloneNode(true), R = fz.el.cloneNode(true); L.classList.add('half', 'hl'); R.classList.add('half', 'hr'); L.classList.remove('crk'); R.classList.remove('crk');
   stat('lvs', o => { const x = o[lvl] || (o[lvl] = { p: 0, c: 0, f: 0, bad: 0 }); x.bad++; });
-  hearts--; lastLost = hearts; lossFx(); drawHearts(); say(w.toUpperCase() + ' is not a word. The rock cracked!', 'bad'); speak(w + ' is not a word.');
+  gmRec(false); hearts--; lastLost = hearts; lossFx(); drawHearts(); say(w.toUpperCase() + ' is not a word. The rock cracked!', 'bad'); speak(w + ' is not a word.');
   const f = $('sky'); setTimeout(() => {
     fz.el.style.visibility = 'hidden'; f.appendChild(L); f.appendChild(R); burst(cx, cy, 10, '#8d8896');
     setTimeout(() => { L.remove(); R.remove(); fz.el.remove(); }, 900);
@@ -579,7 +579,7 @@ function verdict(w, list, fz) {
   }, 450);
 }
 function success(w, list, fz, cx, cy) {
-  madeSet.add(w); made++; queue = queue.filter(e => e.w !== w); missSet(a => a.filter(x => x !== w));
+  gmRec(true); madeSet.add(w); made++; queue = queue.filter(e => e.w !== w); missSet(a => a.filter(x => x !== w));
   { const sec = Math.min(90, (Date.now() - tMark) / 1000); tMark = Date.now(); stat('ws', o => { const x = o[w] || (o[w] = { n: 0, t: 0, h: 0 }); x.n++; x.t += sec; }); }
   store.set('pts', store.get('pts', 0) + PTS_WORD); updPts(true);
   const seen = store.get('seen', {}); seen[w] = (seen[w] || 0) + 1; store.set('seen', seen);
@@ -626,6 +626,7 @@ function levelDone() {
   showCele(cap, '<div class="sub">' + sub + '</div>' + (earned ? '<div class="big" style="font-size:3rem">💛</div>' : ''), 5200, '', newLevel);
   speak(cap + ' ' + sub);
 }
+function gmRec(ok) { try { if (parent !== window && parent.gmRecord) parent.gmRecord(ok); } catch (e) {} }
 function missSet(f) { try { const k = 'wce_sr_miss'; let a = JSON.parse(localStorage.getItem(k) || '[]'); if (!Array.isArray(a)) a = []; a = f(a); localStorage.setItem(k, JSON.stringify(a.slice(-60))); } catch (e) {} }
 function levelFail() {
   try { const ws = queue.map(e => e.w); missSet(a => a.concat(ws.filter(w => a.indexOf(w) < 0))); } catch (e) {}

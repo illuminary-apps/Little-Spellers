@@ -3357,8 +3357,10 @@ function getDailyLogRange(days) {
   return Object.entries(log).filter(([d]) => d >= cutoff).map(([, v]) => v);
 }
 
+/* First-try accuracy for games that don't have their own tally (Word Blocks, Space Rocks, Sound Launch). */
+function gmRecord(ok) { try { bumpDailyLog({ gmTotal: 1, gmCorrect: ok ? 1 : 0 }); } catch (e) {} }
 function sumDailyLog(entries) {
-  const totals = { lessonsCompleted: 0, wordsPractised: 0, starsEarned: 0, quizCorrect: 0, quizTotal: 0, dictCorrect: 0, dictTotal: 0, ppCorrect: 0, ppTotal: 0 };
+  const totals = { lessonsCompleted: 0, wordsPractised: 0, starsEarned: 0, quizCorrect: 0, quizTotal: 0, dictCorrect: 0, dictTotal: 0, ppCorrect: 0, ppTotal: 0, gmCorrect: 0, gmTotal: 0 };
   entries.forEach(e => { Object.keys(totals).forEach(k => totals[k] += (e[k] || 0)); });
   return totals;
 }
@@ -18941,7 +18943,7 @@ function openParentHub() {
   });
 }
 
-const APP_VERSION = 184;
+const APP_VERSION = 185;
 function buildParentHub() {
   const body = document.getElementById('parent-hub-body');
   body.innerHTML = '<div class="install-slot"></div>';
@@ -19158,11 +19160,11 @@ function buildParentDashboard() {
     Object.entries((p.dailyLog||{})).filter(([d]) => d >= daysAgoStr(days*2-1) && d < daysAgoStr(days-1)).map(([,v])=>v)
   ) : null;
 
-  const accNum = rangeTotals.quizTotal + rangeTotals.dictTotal + (rangeTotals.ppTotal||0);
-  const accDen = rangeTotals.quizCorrect + rangeTotals.dictCorrect + (rangeTotals.ppCorrect||0);
+  const accNum = rangeTotals.quizTotal + rangeTotals.dictTotal + (rangeTotals.ppTotal||0) + (rangeTotals.gmTotal||0);
+  const accDen = rangeTotals.quizCorrect + rangeTotals.dictCorrect + (rangeTotals.ppCorrect||0) + (rangeTotals.gmCorrect||0);
   const accuracy = accNum ? Math.round((accDen/accNum)*100) : null;
-  const priorAccNum = priorTotals ? priorTotals.quizTotal + priorTotals.dictTotal + (priorTotals.ppTotal||0) : 0;
-  const priorAcc = priorTotals && priorAccNum ? Math.round(((priorTotals.quizCorrect + priorTotals.dictCorrect + (priorTotals.ppCorrect||0))/priorAccNum)*100) : null;
+  const priorAccNum = priorTotals ? priorTotals.quizTotal + priorTotals.dictTotal + (priorTotals.ppTotal||0) + (priorTotals.gmTotal||0) : 0;
+  const priorAcc = priorTotals && priorAccNum ? Math.round(((priorTotals.quizCorrect + priorTotals.dictCorrect + (priorTotals.ppCorrect||0) + (priorTotals.gmCorrect||0))/priorAccNum)*100) : null;
 
   const accClass = accuracy === null ? '' : accuracy > 90 ? 'acc-green' : accuracy >= 75 ? 'acc-yellow' : 'acc-red';
   const streak = (p.streak && p.streak.current) || 0;
@@ -19336,8 +19338,8 @@ function buildParentDashboard() {
     </div>
     <div class="tl-block">
       <div class="tl-block-h">🎯 Performance comparison</div>
-      <div class="tl-line">${!hasPrior ? (accuracy===null?'Not enough data yet.':`Accuracy so far: <strong>${accuracy}%</strong>.`) : accDelta===null ? 'Not enough data yet to compare accuracy.' : accDelta===0 ? `Accuracy held steady at ${accuracy}%.` : `Accuracy is <span style="color:${accDelta>0?'var(--teal)':'var(--coral)'}">${accDelta>0?'up':'down'} ${Math.abs(accDelta)} percentage point${Math.abs(accDelta)===1?'':'s'}</span> — ${accuracy}% now vs ${priorAcc}% before.`}</div>
-      ${hasPrior ? `<div class="tl-line">🌱 <strong>Most improved:</strong> ${mostImproved ? `${mostImproved.name} (+${mostImproved.delta} points)` : 'Not enough data yet'}</div>` : ''}
+      <div class="tl-line">${!hasPrior ? (accuracy===null?'Not enough data yet.':`Accuracy so far: <strong>${accuracy}%</strong>.`) : accDelta===null ? 'Not enough data yet to compare accuracy.<div class="pd-sr-sub" style="margin-top:4px">Try a longer period, like Last 30 Days or All Time, or finish more lessons and games.</div>' : accDelta===0 ? `Accuracy held steady at ${accuracy}%.` : `Accuracy is <span style="color:${accDelta>0?'var(--teal)':'var(--coral)'}">${accDelta>0?'up':'down'} ${Math.abs(accDelta)} percentage point${Math.abs(accDelta)===1?'':'s'}</span> — ${accuracy}% now vs ${priorAcc}% before.`}</div>
+      ${hasPrior ? `<div class="tl-line">🌱 <strong>Most improved:</strong> ${mostImproved ? `${mostImproved.name} (+${mostImproved.delta} points)` : 'Not enough data yet. Try a longer period, or finish more lessons.'}</div>` : ''}
     </div>
   `;
   secHome.appendChild(compareCard);
@@ -20598,6 +20600,7 @@ function wbRenderContract(wrap, q, questions, body) {
     if (done) return;
     const w = T.map((t, i) => t.sp ? '' : (!t.d ? t.ch : (apAt === i ? AP : ''))).join('');
     attempts++;
+    if (attempts === 1) gmRecord(w === q.word);
     if (w === q.word) {
       done = true; wbLessonCorrect++;
       draw();
@@ -20755,6 +20758,7 @@ function wbRenderModify(wrap, q, questions, body) {
   checkBtn.addEventListener('click', () => {
     if (done) return;
     attempts++;
+    if (attempts === 1) gmRecord(build() === q.word);
     if (build() === q.word) {
       done = true; wbLessonCorrect++; draw();
       fb.className = 'wb-feedback correct'; fb.textContent = '🌟 Brilliant!';
@@ -20857,6 +20861,8 @@ function wbRenderCut(wrap, q, questions, body) {
   checkBtn.addEventListener('click', () => {
     if (done) return;
     const mine = [...cuts].sort((a, b) => a - b);
+    const _ok = mine.length === want.length && mine.every((v, i) => v === want[i]);
+    if (!q._rec) { q._rec = 1; gmRecord(_ok); }
     if (mine.length === want.length && mine.every((v, i) => v === want[i])) {
       done = true; wbLessonCorrect++; draw(); row.classList.add('sy-done'); scis.style.display = 'none'; line.style.display = 'none';
       fb.className = 'wb-feedback correct'; fb.textContent = '🌟 Brilliant! ' + q.syl.join(' · ');
@@ -21027,6 +21033,7 @@ function wbRenderLessonQ(body, questions) {
     const correct = q.correctBlocks;
     const isOk    = chosen.length === correct.length && chosen.every((b, i) => b === correct[i]);
     attemptsOnQ++;
+    if (attemptsOnQ === 1) gmRecord(isOk);
 
     const aa = document.getElementById('wb-ans-area') || document.getElementById('wb-ans-inline');
     const fbEl = document.getElementById('wb-les-fb');
